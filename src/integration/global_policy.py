@@ -67,10 +67,10 @@ class PolicyStore:
             except (OSError,ValueError,TypeError,KeyError) as exc:
                 if self.active is None:raise
                 error=True
-                # Emit only the error class/errno, not file contents or credentials.
-                detail=(type(exc).__name__,getattr(exc,"errno",None))
+                # Include the failing file operation without logging policy contents.
+                detail=f"{type(exc).__name__}: {exc}" if isinstance(exc,OSError) else type(exc).__name__
                 if detail!=self.last_reload_error:
-                    logging.getLogger(__name__).warning("Policy reload rejected: %s errno=%s; retaining revision %s",detail[0],detail[1],self.active["revision"])
+                    logging.getLogger(__name__).warning("Policy reload rejected: %s; retaining revision %s",detail,self.active["revision"])
                 self.last_reload_error=detail
             return self.active,error
 

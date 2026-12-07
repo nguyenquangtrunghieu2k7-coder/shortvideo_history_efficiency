@@ -19,6 +19,28 @@ SCENARIOS=(
     ("remote_constrained",10.,10.),
 )
 
+# Docker Desktop's bind mount can briefly return ENOENT after host rename.
+# Wait on the bytes in the container namespace, without calling the service.
+WAIT_FOR_POLICY = """
+import hashlib
+from pathlib import Path
+import sys
+import time
+
+path = Path("/benchmark-policy/business.json")
+expected = sys.argv[1]
+deadline = time.monotonic() + 5
+while time.monotonic() < deadline:
+    try:
+        if hashlib.sha256(path.read_bytes()).hexdigest() == expected:
+            break
+    except FileNotFoundError:
+        pass
+    time.sleep(0.01)
+else:
+    sys.exit(f"Policy mount visibility timed out: {path} did not expose SHA-256 {expected}")
+"""
+
 
 def cmd(args, env=None, capture=False):
     return subprocess.run(args,cwd=ROOT,env=env,check=True,text=True,
@@ -100,10 +122,18 @@ def main():
                 built=True
                 endpoint=cmd(base+["port","recommender","8778"],env,capture=True).strip()
                 port=int(endpoint.rsplit(":",1)[1])
-                summary=benchmark(runtime,workload,policy,output/name,port,token,a.workers,a.repeats,name,a.suite,rtt,mbps)
+                cid=cmd(base+["ps","-q","recommender"],env,capture=True).strip()
+
+                def wait_for_policy():
+                    subprocess.run(
+                        ["docker","exec",cid,"python","-c",WAIT_FOR_POLICY,digest(policy)],
+                        cwd=ROOT,check=True,timeout=15,
+                    )
+
+                summary=benchmark(runtime,workload,policy,output/name,port,token,a.workers,a.repeats,
+                                  name,a.suite,rtt,mbps,wait_for_policy=wait_for_policy)
                 summaries.append(summary)
                 # Record actual immutable image ID and observed platform.
-                cid=cmd(base+["ps","-q","recommender"],env,capture=True).strip()
                 image=cmd(["docker","inspect","--format","{{.Image}}",cid],capture=True).strip()
                 image_platform=cmd(["docker","image","inspect","--format","{{.Os}}/{{.Architecture}}",image],capture=True).strip()
                 summary.update(image_id=image,image_platform=image_platform)

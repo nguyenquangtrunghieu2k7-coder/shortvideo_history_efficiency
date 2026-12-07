@@ -231,7 +231,7 @@ def replace_policy_bytes(path, data):
             os.unlink(tmp)
 
 
-def gate(rows, table, policy_file, port, token, remote, publish):
+def gate(rows, table, policy_file, port, token, remote, publish, wait_for_policy):
     from src.integration.global_policy import compile_policy
     row = rows[0]
     revision = json.loads(policy_file.read_text())["revision"]
@@ -240,6 +240,7 @@ def gate(rows, table, policy_file, port, token, remote, publish):
         revision += 1
         doc = dict(revision=revision, preferences=pref, average_tokens=budget)
         publish(policy_file, table, doc)
+        wait_for_policy()
         return compile_policy(table, doc)
     zero = activate({"quality_weight":0.})
     with Client(port,token) as c:
@@ -255,6 +256,7 @@ def gate(rows, table, policy_file, port, token, remote, publish):
         check(out,row,cap,revision,remote)
         # Atomic replacement; invalid revision remains last-known-good.
         replace_policy_bytes(policy_file, b"{")
+        wait_for_policy()
         status,out,_ = c.send(row["request"])
         if status != 200:
             raise RuntimeError("Fallback gate HTTP " + str(status))
@@ -262,6 +264,7 @@ def gate(rows, table, policy_file, port, token, remote, publish):
     # Repair the intentionally malformed test policy before using publish.
     # The policy directory is isolated from the original runtime.
     replace_policy_bytes(policy_file, json.dumps(dict(revision=revision+1, preferences={"quality_weight":.9}, average_tokens=None)).encode())
+    wait_for_policy()
     revision += 1
     with Client(port,token) as c:
         status,out,_ = c.send(row["request"])
@@ -314,7 +317,8 @@ def compare(agg):
     return rows
 
 
-def benchmark(runtime, workload, policy_file, output, port, token, workers, repeats, environment, suite, rtt_ms=0., mbps=None):
+def benchmark(runtime, workload, policy_file, output, port, token, workers, repeats, environment, suite,
+              rtt_ms=0., mbps=None, *, wait_for_policy):
     from src.integration.global_policy import publish
     table=json.loads((runtime/"calibration.json").read_text())
     data=json.loads(workload.read_text())
@@ -332,7 +336,7 @@ def benchmark(runtime, workload, policy_file, output, port, token, workers, repe
     output.mkdir(parents=True,exist_ok=False)
     remote=environment!="local_direct"
     ready(port,token,table["snapshot_id"])
-    revision=gate(rows,table,policy_file,port,token,remote,publish)
+    revision=gate(rows,table,policy_file,port,token,remote,publish,wait_for_policy)
     plans=profiles(table,suite)
     trials=[]
     for w in workers:
@@ -343,6 +347,7 @@ def benchmark(runtime, workload, policy_file, output, port, token, workers, repe
                 doc,plan=plans[name]
                 revision+=1
                 publish(policy_file,table,dict(doc,revision=revision))
+                wait_for_policy()
                 row=run_trial(rows,plan,revision,port,token,w,remote)
                 row.update(environment=environment,workers=w,repeat=rep+1,profile=name,rtt_ms=rtt_ms,mbps=mbps)
                 trials.append(row)
