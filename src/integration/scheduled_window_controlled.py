@@ -144,6 +144,6 @@ def main():
     p.add_argument("--batch-size",type=int,default=512)
     p.add_argument("--bootstrap",type=int,default=400)
     p.add_argument("--seed",type=int,default=42)
-    p.add_argument("--output",type=Path,default=Path("reports/experiments/scheduled_window_controlled.json"))
+    p.add_argument("--output",type=Path,default=Path("reports/experiments/scheduled_window/scheduled_window_controlled.json"))
     run(p.parse_args())
 if __name__=="__main__":main()

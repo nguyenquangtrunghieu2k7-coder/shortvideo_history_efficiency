@@ -23,7 +23,7 @@ from src.policy.adaptive_v4_features import FEATURE_NAMES,history_features
 from src.policy.adaptive_v4_policy import K_VALUES,apply_selected_policy_from_lengths
 
 ROOT=e2e.ROOT
-BASE=ROOT/"reports/experiments"
+BASE=ROOT/"reports/experiments/policy_refresh"
 def measured(fn):
     tracemalloc.start()
     cpu=time.process_time()
@@ -48,7 +48,7 @@ def main():
     source=pd.read_csv(BASE/"policy_refresh_matrix.csv")
     if len(source)!=36 or source[["scenario","policy"]].duplicated().any():
         raise RuntimeError("Need exact 36-row policy matrix")
-    stage=json.loads((BASE/"scheduled_window_v4_e2e.json").read_text())
+    stage=json.loads((BASE.parent/"scheduled_window/scheduled_window_v4_e2e.json").read_text())
     work={x["scenario"]:x for x in stage["scenarios"]}
     vocab,vmap=e2e.baseline.load_video_vocab()
     ds=e2e.baseline.KuaiRandDataset("test","Full",vmap)

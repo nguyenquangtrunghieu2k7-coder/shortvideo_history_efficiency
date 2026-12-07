@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT=Path(__file__).resolve().parents[2]
-BASE=ROOT/"reports/experiments"
+BASE=ROOT/"reports/experiments/policy_refresh"
 OUT=BASE/"figures"
 COSTS={
     "mean_selected_history_length":"Mean selected history interactions/request",

@@ -1,43 +1,46 @@
-# Python
+# Python and local environments
 __pycache__/
 *.py[cod]
 .pytest_cache/
-
-# Virtual environment
 .venv/
 venv/
-
-# Jupyter
+*.egg-info/
 .ipynb_checkpoints/
-
-# Data
-data/raw/
-data/interim/
-data/processed/
-
-# Generated reports
-reports/eda/
-reports/phase5/
-
-
-# IDE
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 
-# Python tooling
-*.egg-info/models/*.pth
-models/*.pth
+# Local data, artifacts, secrets and generated runtime
+/data/
+/models/
+*.joblib
+*.pt
+*.pth
+*.sqlite
+*.sqlite3
+*.db
+.env
+.env.*
+!.env.example
+*.env
+/reports/**/runtime/
+/reports/**/runtime.tmp/
+/reports/**/snapshots/
+/reports/m6_cache_v1/
+/reports/eda/
+/reports/phase5/
+/reports/**/predictions.npz
+/reports/**/validation_features.npz
+/reports/**/test_features.npz
 
-BLOOM-FaaS-BLOOMFaaS.2025/
-data/
-Documents/
-
-.txt
-.csv
-.parquet
-.log
-.out
-.aux
+# Generated TeX and local diagnostics
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/audit_report.txt
+/phase8_context.txt
+/poc_adaptive_history_budget.pdf
+/BLOOM-FaaS-BLOOMFaaS.2025/

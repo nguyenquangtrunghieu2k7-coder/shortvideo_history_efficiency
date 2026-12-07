@@ -150,7 +150,7 @@ def main():
     p.add_argument("--policy-path",type=Path)
     p.add_argument("--batch-size",type=int,default=512)
     p.add_argument("--max-requests",type=int)
-    p.add_argument("--output",type=Path,default=Path("reports/experiments/scheduled_window_v4_e2e.json"))
+    p.add_argument("--output",type=Path,default=Path("reports/experiments/scheduled_window/scheduled_window_v4_e2e.json"))
     args=p.parse_args()
     if args.batch_size<1:p.error("batch-size must be positive")
     run(args)

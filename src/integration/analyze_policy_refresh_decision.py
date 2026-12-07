@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT=Path(__file__).resolve().parents[2]
-BASE=ROOT/"reports/experiments"
+BASE=ROOT/"reports/experiments/policy_refresh"
 OUT=BASE/"figures"
 
 def dominates(a,b):
@@ -24,7 +24,7 @@ def dominates(a,b):
 
 def main():
     matrix=pd.read_csv(BASE/"policy_refresh_matrix.csv")
-    stage=json.loads((BASE/"scheduled_window_v4_e2e.json").read_text())
+    stage=json.loads((BASE.parent/"scheduled_window/scheduled_window_v4_e2e.json").read_text())
     if len(matrix)!=36 or matrix[["scenario","policy"]].duplicated().any():
         raise RuntimeError("Expected 36 unique scenario/policy configurations")
     ratios={x["scenario"]:x["batch_workload_ratio_vs_S0"] for x in stage["scenarios"]}

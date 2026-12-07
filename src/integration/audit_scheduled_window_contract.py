@@ -79,7 +79,7 @@ def main():
         "event_time_reconstruction_parity":dict(parity),
         "mismatch_examples":mismatch_examples,"scheduled_windows":scenarios,
         "warning":"Audit does not change frozen artifacts; original Stage2 OOV removal changes window contents and must not be considered baseline-equivalent."}
-    dest=e2e.ROOT/"reports/experiments/scheduled_window_contract_audit.json"
+    dest=e2e.ROOT/"reports/experiments/scheduled_window/scheduled_window_contract_audit.json"
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))

@@ -1,10 +1,10 @@
 """Create reproducible diagnostic figures from local experiment reports.
 
 Run: PYTHONPATH=. python -m src.integration.plot_scheduled_window_results
-Input: reports/experiments/scheduled_window_v4_e2e.json
-       reports/experiments/scheduled_window_contract_audit.json
-       reports/experiments/scheduled_window_controlled.json
-Output: reports/experiments/figures/*.png, *.svg and summary.json
+Input: reports/experiments/scheduled_window/scheduled_window_v4_e2e.json
+       reports/experiments/scheduled_window/scheduled_window_contract_audit.json
+       reports/experiments/scheduled_window/scheduled_window_controlled.json
+Output: reports/experiments/scheduled_window/figures/*.png, *.svg and summary.json
 """
 from pathlib import Path
 import json
@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT=Path(__file__).resolve().parents[2]
-BASE=ROOT/"reports/experiments"
+BASE=ROOT/"reports/experiments/scheduled_window"
 FIG=BASE/"figures"
 
 def read(name):

@@ -1,0 +1,16 @@
+# Only source and deployment definitions are needed by either image.
+**
+!src/
+!src/**
+!deploy/
+!deploy/**
+**/__pycache__/
+**/*.pyc
+**/.env
+**/.env.*
+**/*.env
+**/*.pt
+**/*.pth
+**/*.joblib
+**/*.sqlite*
+**/*.db

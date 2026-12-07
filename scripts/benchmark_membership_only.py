@@ -24,7 +24,7 @@ from bloom_pipeline.calibration import (
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "processed"
-REPORT_DIR = ROOT / "reports"
+REPORT_DIR = ROOT / "reports" / "experiments" / "bloom"
 
 
 def normalize_id(value) -> str:

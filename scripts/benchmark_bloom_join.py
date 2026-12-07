@@ -12,7 +12,7 @@ import pandas as pd
 
 EVENTS_PATH = Path("data/processed/evaluation_events.parquet")
 HISTORY_PATH = Path("data/processed/evaluation_history.parquet")
-OUTPUT_PATH = Path("reports/bloom_join_benchmark.csv")
+OUTPUT_PATH = Path("reports/experiments/bloom/bloom_join_benchmark.csv")
 
 TARGET_FPR = 0.01
 MASK64 = (1 << 64) - 1

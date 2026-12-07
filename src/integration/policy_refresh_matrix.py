@@ -94,7 +94,7 @@ def run(args):
             print(f"{key}: AUC={rows[-1]['auc']:.6f}, mean_K={rows[-1]['mean_selected_history_length']:.2f}",flush=True)
     # Three-objective Pareto: quality up, selected history down, refresh workload down.
     # Refresh workload from original full-cohort audit is a proxy and cohort mismatch.
-    stage_path=e2e.ROOT/"reports/experiments/scheduled_window_v4_e2e.json"
+    stage_path=e2e.ROOT/"reports/experiments/scheduled_window/scheduled_window_v4_e2e.json"
     workload={}
     if stage_path.exists():
         stage=json.loads(stage_path.read_text())
@@ -142,6 +142,6 @@ def main():
     p.add_argument("--batch-size",type=int,default=512)
     p.add_argument("--bootstrap",type=int,default=400)
     p.add_argument("--seed",type=int,default=42)
-    p.add_argument("--output",type=Path,default=Path("reports/experiments/policy_refresh_matrix.json"))
+    p.add_argument("--output",type=Path,default=Path("reports/experiments/policy_refresh/policy_refresh_matrix.json"))
     run(p.parse_args())
 if __name__=="__main__":main()

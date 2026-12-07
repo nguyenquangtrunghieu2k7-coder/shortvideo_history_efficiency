@@ -138,7 +138,7 @@ def main():
     p.add_argument("--utc-offset-hours", type=int, default=7)
     p.add_argument("--max-events", type=int)
     p.add_argument("--output", type=Path,
-                   default=ROOT / "reports/experiments/scheduled_window_ablation.json")
+                   default=ROOT / "reports/experiments/scheduled_window/scheduled_window_ablation.json")
     args = p.parse_args()
     start = perf_counter()
     events = pd.read_parquet(args.events, columns=[
