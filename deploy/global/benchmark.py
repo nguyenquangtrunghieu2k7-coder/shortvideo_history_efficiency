@@ -139,27 +139,40 @@ def check(out, row, plan, revision, remote=False, reload_error=False):
     expected = row["scores"][KS.index(k)]
     st = out["storage"]
     macs = HEAD_MACS + TOKEN_MACS * max(eff, 1)
-    valid = (
-        out["policy_revision"] == revision and out["policy_reload_error"] == reload_error
-        and out["budget"] == k and out["action"] == "recent_" + str(k)
-        and out["history_length"] == n and out["read_tokens"] == eff
-        and out["model_tokens"] == eff and out["linear_macs"] == macs
-        and st["sqlite_lookups"] == 1 and st["summary_rows"] == 0
-        and st["token_rows"] == eff and st["logical_payload_bytes"] == 16 * eff
-        and st.get("rpc_calls", 0) == int(remote)
-        and math.isfinite(out["score"]) and abs(out["score"] - expected) <= 2e-5
-    )
+    mismatches = []
+    def equal(name, actual, expected_value):
+        if actual != expected_value:
+            mismatches.append(f"{name}: actual={actual!r}, expected={expected_value!r}")
+
+    for name, value in {
+        "policy_revision": revision, "policy_reload_error": reload_error,
+        "budget": k, "action": "recent_" + str(k), "history_length": n,
+        "read_tokens": eff, "model_tokens": eff, "linear_macs": macs,
+    }.items():
+        equal(name, out.get(name), value)
+    for name, value in {"sqlite_lookups": 1, "summary_rows": 0,
+                        "token_rows": eff, "logical_payload_bytes": 16 * eff}.items():
+        equal("storage." + name, st.get(name), value)
+    equal("storage.rpc_calls", st.get("rpc_calls", 0), int(remote))
+    delta = abs(out["score"] - expected)
+    if not math.isfinite(out["score"]) or delta > 2e-5:
+        mismatches.append(f"score_parity: absolute_delta={delta:.9g}, tolerance=2e-5")
     pref = plan["preferences"]
-    valid = valid and eff <= pref["max_read_tokens"]
-    if pref["max_logical_bytes"] is not None:
-        valid = valid and 16 * eff <= pref["max_logical_bytes"]
-    if pref["max_linear_macs"] is not None:
-        valid = valid and macs <= pref["max_linear_macs"]
+    for name, value, limit in (
+        ("max_read_tokens", eff, pref["max_read_tokens"]),
+        ("max_logical_bytes", 16 * eff, pref["max_logical_bytes"]),
+        ("max_linear_macs", macs, pref["max_linear_macs"]),
+    ):
+        if limit is not None and value > limit:
+            mismatches.append(f"{name}: actual={value}, limit={limit}")
     if remote:
-        valid = valid and st["rpc_body_bytes"] > 0 and st["injected_delay_us"] >= 0
-    if not valid:
-        # Do not emit private IDs or scores in error logs.
-        raise RuntimeError("Global parity, budget, policy or retrieval invariant failed")
+        if st.get("rpc_body_bytes", 0) <= 0:
+            mismatches.append("storage.rpc_body_bytes must be positive")
+        if st.get("injected_delay_us", -1) < 0:
+            mismatches.append("storage.injected_delay_us must be nonnegative")
+    if mismatches:
+        # Keep user IDs, scores and credentials out of error logs.
+        raise RuntimeError("Global invariant failed: " + "; ".join(mismatches))
     return abs(out["score"] - expected)
 
 

@@ -100,7 +100,12 @@ class BenchmarkTests(unittest.TestCase):
                  storage=dict(sqlite_lookups=1,summary_rows=0,token_rows=50,logical_payload_bytes=800))
         self.assertEqual(b.check(out,row,plan,2),0)
         out["score"]=.21
-        with self.assertRaises(RuntimeError):
+        with self.assertRaisesRegex(RuntimeError, "score_parity: absolute_delta="):
+            b.check(out,row,plan,2)
+        out["score"]=.2
+        out["policy_revision"]=1
+        out["storage"]["summary_rows"]=1
+        with self.assertRaisesRegex(RuntimeError, r"policy_revision: actual=1, expected=2; storage\.summary_rows: actual=1, expected=0"):
             b.check(out,row,plan,2)
 
     def test_quantile(self):
