@@ -62,11 +62,14 @@ def profiles(table, suite):
     from src.integration.global_policy import compile_policy
     configs = {
         "q0": ({"quality_weight": 0.}, None),
+        "q0.25": ({"quality_weight": .25}, None),
+        "q0.75": ({"quality_weight": .75}, None),
         "q0.5": ({"quality_weight": .5}, None),
         "q0.9": ({"quality_weight": .9}, None),
         "q0.95": ({"quality_weight": .95}, None),
         "q0.99": ({"quality_weight": .99}, None),
         "q1": ({"quality_weight": 1.}, None),
+        "budget_5": ({"quality_weight": 1.}, 5),
         "budget_10": ({"quality_weight": 1.}, 10),
         "budget_20": ({"quality_weight": 1.}, 20),
         "budget_30": ({"quality_weight": 1.}, 30),

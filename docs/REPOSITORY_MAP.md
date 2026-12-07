@@ -20,3 +20,11 @@
 | Tests | `tests/`, `deploy/m5/tests/` | Existing regression and historical policy tests |
 
 Python module locations are deliberately retained to avoid breaking imports and archived reproduction commands. Only output-directory defaults for relocated experiment families were updated. See [the evidence catalog](../reports/README.md) and [historical documents](history/README.md).
+
+## Global benchmark and link sensitivity
+
+- `deploy/global/prepare_benchmark.py`: private paired workload, cached-score provenance.
+- `deploy/global/benchmark.py`: parity, policy gates, closed-loop trials and aggregate metrics.
+- `deploy/global/run_benchmarks.py`: isolated Compose orchestration and reports.
+- `src/integration/global_cloud_storage.py`: bounded recent RPC and link delay adapter.
+- `src/integration/global_cloud_serving.py`: same Global engine with remote online storage.

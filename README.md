@@ -64,8 +64,8 @@ The runtime, data, model binaries and credentials are not distributed with this 
 | --- | --- |
 | Native Global HTTP, caps, parity, reload and authorization | Recorded PASS |
 | Global Docker | Recorded single-request smoke PASS (2026-11-27) |
-| Full Global Docker load benchmark | Not established |
-| Global cloud sensitivity | Not established; the existing M5 cloud lab is historical |
+| Full Global Docker load benchmark | Runner implemented; real-runtime execution pending |
+| Global cloud sensitivity | Global RPC lab implemented; real-runtime execution pending |
 | Actual cloud deployment / billing | Not established |
 
 The native report and summary are original outputs of the native gate, so their Docker-pending flag is historical; the subsequent smoke evidence is separate. The reused KuaiRand test results are exploratory, not independent prospective evaluation. Logical bytes, linear MACs and measured local latency are distinct metrics and do not constitute cloud billing measurements.
@@ -73,3 +73,7 @@ The native report and summary are original outputs of the native gate, so their 
 ## Historical reproducibility
 
 This branch is a layout/documentation cleanup of [the previous main snapshot](https://github.com/nguyenquangtrunghieu2k7-coder/shortvideo_history_efficiency/tree/5011c8247ebcfb46a6eed28aeafb73ecd6d72a1e). It does not change the Global serving algorithm or model. Historical experiment report paths are cataloged in [reports/README.md](reports/README.md). Old selector binaries can be restored locally from that snapshot when needed; see [artifact recovery](docs/history/README.md).
+
+## Global benchmark suites
+
+See [benchmark protocol](deploy/global/BENCHMARKS.md). The Docker suite exercises the canonical Global service; the cloud suite uses the same engine with a separate bounded-recent storage RPC and controlled link delays. Neither suite retrains the model. No new performance results are claimed until the real-runtime gates pass.

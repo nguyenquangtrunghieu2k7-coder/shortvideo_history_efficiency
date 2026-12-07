@@ -15,3 +15,10 @@ Use the final Global results for the current architecture. Upstream experiments 
 M4, M5 and Global directories retain their existing names because release builders and runtime provenance checks use them. M6 cache, native data, model weights and signed snapshots are external/generated inputs. The M5 network sensitivity script is `src.integration.m5_cloud_lab`, not a Global benchmark; no tracked Global cloud result is claimed.
 
 The grouped reports and figures were moved byte-for-byte. Absolute paths in historical measurement metadata describe the original run. Generated runtime and private data must stay out of Git.
+
+## New Global serving benchmark families
+
+- `global_release_v1/docker_benchmark/`: canonical local Docker serving, matched Global profiles and fixed baselines.
+- `global_release_v1/cloud_sensitivity/`: actual container HTTP with controlled storage RPC delays, not measured public-cloud results.
+
+Both are generated only by successful runs (see [protocol](../deploy/global/BENCHMARKS.md)). Do not commit the private workload or runtime. A RUNNING summary is not passing evidence.

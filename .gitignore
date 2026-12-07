@@ -44,3 +44,7 @@ venv/
 /phase8_context.txt
 /poc_adaptive_history_budget.pdf
 /BLOOM-FaaS-BLOOMFaaS.2025/
+
+# Private benchmark request fixtures (never publish)
+/reports/**/private/
+benchmark_workload.json

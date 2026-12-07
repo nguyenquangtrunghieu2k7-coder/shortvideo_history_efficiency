@@ -6,7 +6,6 @@ from pathlib import Path
 import platform
 import subprocess
 import tempfile
-import time
 from importlib import import_module
 _bench=import_module("deploy.global.benchmark")
 benchmark,digest,write_csv,aggregate,compare=(_bench.benchmark,_bench.digest,_bench.write_csv,_bench.aggregate,_bench.compare)
@@ -42,6 +41,8 @@ def main():
         ap.error("Prepare frozen workload first")
     if output.exists():
         ap.error("Use a new output directory")
+    if min(a.workers)<1 or a.repeats<1:
+        ap.error("Positive workers and repeats required")
     table=json.loads((runtime/"calibration.json").read_text())
     token=os.environ["M23_API_TOKEN"]
     envfile=Path(os.environ["GLOBAL_ENV_FILE"]).expanduser().resolve()
@@ -111,7 +112,7 @@ def main():
                         for k in row:
                             if k in ("environment","profile","action_counts"):
                                 continue
-                            row[k]=None if row[k]=="" else float(row[k])
+                            row[k]=None if row[k]=="" else (int(row[k]) if k in ("workers","repeat","requests","errors") else float(row[k]))
                         all_rows.append(row)
             finally:
                 # No environment dump or raw request logs.

@@ -49,3 +49,7 @@ Smoke fixture assumes initial revision-1 policy; run before editing it.
 Manifest records initial package state; policy is intentionally mutable.
 The HTTP server is loopback-only on host, not internet-facing production.
 No cloud deployment or Docker certification is claimed until verified.
+
+## Full benchmark and cloud sensitivity
+
+See [BENCHMARKS.md](BENCHMARKS.md). These new suites are separate from the historical native gate and single-request Docker smoke. Their execution on the frozen real-data runtime is pending; they do not rewrite the original evidence.

@@ -43,7 +43,9 @@ def prepare(runtime, m5, cache, output, sample, seed):
             "calibration_sha256": _sha(runtime / "calibration.json"), "predictions_sha256": _sha(pred),
             "seed": seed, "source_count": len(ids), "budgets": list(KS), "rows": rows}
     output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("x") as f:
+    import os
+    fd = os.open(output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w") as f:
         json.dump(data, f, separators=(",", ":"), allow_nan=False)
     print("WORKLOAD_READY", len(rows), output)
 
