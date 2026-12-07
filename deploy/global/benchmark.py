@@ -16,6 +16,8 @@ from pathlib import Path
 import random
 import socket
 import statistics
+import stat
+import tempfile
 import time
 
 KS = (0, 1, 5, 10, 20, 50, 100, 2048)
@@ -213,6 +215,22 @@ def run_trial(rows, plan, revision, port, token, workers, remote):
                 action_counts=json.dumps(actions, sort_keys=True))
 
 
+def replace_policy_bytes(path, data):
+    """Atomic test-only invalid/recovery update; retain the readable mode."""
+    mode = stat.S_IMODE(path.stat().st_mode) & 0o666
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".gate-")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fchmod(f.fileno(), mode)
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
 def gate(rows, table, policy_file, port, token, remote, publish):
     from src.integration.global_policy import compile_policy
     row = rows[0]
@@ -236,18 +254,14 @@ def gate(rows, table, policy_file, port, token, remote, publish):
             raise RuntimeError("Cap gate HTTP " + str(status))
         check(out,row,cap,revision,remote)
         # Atomic replacement; invalid revision remains last-known-good.
-        tmp = policy_file.with_suffix(".invalid")
-        tmp.write_text("{")
-        os.replace(tmp, policy_file)
+        replace_policy_bytes(policy_file, b"{")
         status,out,_ = c.send(row["request"])
         if status != 200:
             raise RuntimeError("Fallback gate HTTP " + str(status))
         check(out,row,cap,revision,remote,reload_error=True)
     # Repair the intentionally malformed test policy before using publish.
     # The policy directory is isolated from the original runtime.
-    tmp = policy_file.with_suffix(".repair")
-    tmp.write_text(json.dumps(dict(revision=revision+1, preferences={"quality_weight":.9}, average_tokens=None)))
-    os.replace(tmp,policy_file)
+    replace_policy_bytes(policy_file, json.dumps(dict(revision=revision+1, preferences={"quality_weight":.9}, average_tokens=None)).encode())
     revision += 1
     with Client(port,token) as c:
         status,out,_ = c.send(row["request"])

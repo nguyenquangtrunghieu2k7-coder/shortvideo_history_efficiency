@@ -96,3 +96,7 @@ has its own CPU and memory allowance; total resources are not matched
 between local and remote deployments. Model lock serializes inference.
 No measured cloud price, energy, autoscaling, or production guarantee.
 The real-runtime full benchmarks have not yet been executed in this branch.
+
+### Docker policy reload permissions
+
+The isolated benchmark policy directory and its non-secret JSON are given explicit read permissions (0755/0644), independent of host umask. Atomic policy publishing preserves existing read permissions; a newly created policy remains private (0600). The malformed/recovery gates also preserve permissions, so they test parsing/revision fallback rather than accidentally changing readability. The original runtime and credentials are not chmod'ed. On failure the runner prints recommender logs before removing its containers.

@@ -6,6 +6,8 @@ import hashlib
 import json
 import math
 import os
+import stat
+import logging
 from pathlib import Path
 import tempfile
 import threading
@@ -50,7 +52,7 @@ def select(plan,key):
 
 class PolicyStore:
     def __init__(self,path,table):
-        self.path=Path(path);self.table=table;self.lock=threading.Lock();self.active=None;self.digest=None
+        self.path=Path(path);self.table=table;self.lock=threading.Lock();self.active=None;self.digest=None;self.last_reload_error=None
         self.get()
     def get(self):
         with self.lock:
@@ -61,17 +63,31 @@ class PolicyStore:
                     plan=compile_policy(self.table,json.loads(raw))
                     if self.active is not None and plan["revision"]<=self.active["revision"]:raise ValueError("Revision must increase")
                     self.active=plan;self.digest=digest
-            except (OSError,ValueError,TypeError,KeyError):
+                self.last_reload_error=None
+            except (OSError,ValueError,TypeError,KeyError) as exc:
                 if self.active is None:raise
                 error=True
+                # Emit only the error class/errno, not file contents or credentials.
+                detail=(type(exc).__name__,getattr(exc,"errno",None))
+                if detail!=self.last_reload_error:
+                    logging.getLogger(__name__).warning("Policy reload rejected: %s errno=%s; retaining revision %s",detail[0],detail[1],self.active["revision"])
+                self.last_reload_error=detail
             return self.active,error
 
 def publish(path,table,doc):
     compile_policy(table,doc);path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
-    if path.exists() and doc["revision"]<=json.loads(path.read_text())["revision"]:raise ValueError("Revision must increase")
+    # mkstemp creates mode 0600; preserve the existing policy's read permissions
+    # when atomically replacing it, including across a read-only Docker bind mount.
+    mode=0o600
+    if path.exists():
+        if doc["revision"]<=json.loads(path.read_text())["revision"]:raise ValueError("Revision must increase")
+        mode=stat.S_IMODE(path.stat().st_mode) & 0o666
     fd,tmp=tempfile.mkstemp(dir=path.parent,prefix=".policy-")
     try:
-        with os.fdopen(fd,"w") as f:json.dump(doc,f,indent=2);f.flush();os.fsync(f.fileno())
+        with os.fdopen(fd,"w") as f:
+            json.dump(doc,f,indent=2);f.flush()
+            os.fchmod(f.fileno(),mode)
+            os.fsync(f.fileno())
         os.replace(tmp,path)
     finally:
         if os.path.exists(tmp):os.unlink(tmp)

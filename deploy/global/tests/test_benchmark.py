@@ -1,5 +1,7 @@
 import importlib
 import json
+import os
+import stat
 from pathlib import Path
 import tempfile
 import threading
@@ -107,6 +109,36 @@ class BenchmarkTests(unittest.TestCase):
         out["storage"]["summary_rows"]=1
         with self.assertRaisesRegex(RuntimeError, r"policy_revision: actual=1, expected=2; storage\.summary_rows: actual=1, expected=0"):
             b.check(out,row,plan,2)
+
+    def test_atomic_policy_replacement_preserves_readability(self):
+        from src.integration.global_policy import publish, PolicyStore
+        table=json.loads(Path("reports/global_release_v1/calibration.json").read_text())
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"business.json"
+            old_umask=os.umask(0o077)
+            try:
+                doc=lambda rev,q: dict(revision=rev,preferences={"quality_weight":q},average_tokens=None)
+                publish(path,table,doc(1,.9))
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode),0o600)
+                path.chmod(0o644)
+                store=PolicyStore(path,table)
+                publish(path,table,doc(2,0.))
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode),0o644)
+                plan,error=store.get()
+                self.assertFalse(error)
+                self.assertEqual((plan["revision"],plan["k_a"]),(2,0))
+                b.replace_policy_bytes(path,b"{")
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode),0o644)
+                plan,error=store.get()
+                self.assertTrue(error)
+                self.assertEqual(plan["revision"],2)
+                b.replace_policy_bytes(path,json.dumps(doc(3,.9)).encode())
+                self.assertEqual(stat.S_IMODE(path.stat().st_mode),0o644)
+                plan,error=store.get()
+                self.assertFalse(error)
+                self.assertEqual(plan["revision"],3)
+            finally:
+                os.umask(old_umask)
 
     def test_quantile(self):
         self.assertAlmostEqual(b.quantile([1,2,3,4],.5),2.5)

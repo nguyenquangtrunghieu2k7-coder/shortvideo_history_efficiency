@@ -68,13 +68,19 @@ def main():
     built=False
     with tempfile.TemporaryDirectory(prefix="global-bench-") as td:
         work=Path(td)
-        policy=work/"business.json"
-        env["GLOBAL_BENCH_POLICY_DIR"]=str(work)
+        # Only this non-secret policy directory is readable across container UIDs.
+        # Keep the outer temporary directory and all credentials private.
+        policy_dir=work/"policy"
+        policy_dir.mkdir()
+        policy_dir.chmod(0o755)
+        policy=policy_dir/"business.json"
+        env["GLOBAL_BENCH_POLICY_DIR"]=str(policy_dir)
         # Compose override replaces base host mapping (requires Compose >=2.24.4).
         ports=work/"ports.yaml"
         ports.write_text('services:\n  recommender:\n    ports: !override\n      - "127.0.0.1::8778"\n')
         for name,rtt,mbps in scenarios:
             policy.write_text(json.dumps(dict(revision=1,preferences=dict(quality_weight=.9),average_tokens=None)))
+            policy.chmod(0o644)
             base=["docker","compose","-p",project,"-f",str(ROOT/"deploy/global/compose.yaml"),
                   "-f",str(ROOT/"deploy/global/compose.benchmark.yaml"),"-f",str(ports)]
             if name!="local_direct":
@@ -114,6 +120,11 @@ def main():
                                 continue
                             row[k]=None if row[k]=="" else (int(row[k]) if k in ("workers","repeat","requests","errors") else float(row[k]))
                         all_rows.append(row)
+            except Exception:
+                # Preserve service-side reload diagnostics before the cleanup.
+                # Only service logs, never docker inspect/config environment dumps.
+                subprocess.run(base+["logs","--no-color","--tail","40","recommender"],cwd=ROOT,env=env,check=False)
+                raise
             finally:
                 # No environment dump or raw request logs.
                 subprocess.run(base+["down","--remove-orphans"],cwd=ROOT,env=env,check=False)
