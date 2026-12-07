@@ -1,0 +1,5 @@
+services:
+  recommender:
+    volumes:
+      - ${GLOBAL_BENCH_POLICY_DIR:?Set isolated policy directory}:/benchmark-policy:ro
+    command: ["--checkpoint","/runtime/ranker.pt","--root","/runtime/snapshots","--table","/runtime/calibration.json","--policy-file","/benchmark-policy/business.json","--bind","0.0.0.0","--port","8778"]

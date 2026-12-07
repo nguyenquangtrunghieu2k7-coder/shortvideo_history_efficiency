@@ -1,0 +1,27 @@
+services:
+  recommender:
+    entrypoint: ["python","-m","src.integration.global_cloud_serving"]
+    command: ["--checkpoint","/runtime/ranker.pt","--root","/runtime/snapshots","--table","/runtime/calibration.json","--policy-file","/benchmark-policy/business.json","--bind","0.0.0.0","--port","8778","--storage-host","storage","--storage-port","8779"]
+    depends_on:
+      storage:
+        condition: service_healthy
+  storage:
+    build:
+      context: ../..
+      dockerfile: deploy/global/Dockerfile
+    entrypoint: ["python","-m","src.integration.global_cloud_storage"]
+    command: ["--root","/runtime/snapshots","--snapshot","${GLOBAL_SNAPSHOT_ID:?Set snapshot}","--bind","0.0.0.0","--port","8779"]
+    env_file:
+      - ${GLOBAL_ENV_FILE:?Set GLOBAL_ENV_FILE}
+    volumes:
+      - ${GLOBAL_RUNTIME_DIR:?Set GLOBAL_RUNTIME_DIR}:/runtime:ro
+    healthcheck:
+      test: ["CMD","python","-c","import http.client,os; c=http.client.HTTPConnection('127.0.0.1',8779,timeout=3); c.request('GET','/ready',headers={'Authorization':'Bearer '+os.environ['M23_API_TOKEN']}); r=c.getresponse(); assert r.status==200"]
+      interval: 3s
+      timeout: 5s
+      retries: 100
+    cpus: 2
+    mem_limit: 2g
+    init: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
