@@ -1,0 +1,14 @@
+% ============================================================================
+% sections/03_dataset_problem.tex — Chapter 3. Dataset and Problem Formulation
+% Provisional allocation: 3 pages
+% ============================================================================
+\section{Dataset and Problem Formulation}
+\label{sec:dataset_problem}
+
+\subsection{Dataset Construction and History Statistics}
+\label{sec:dataset}
+\skeletonnote{Document KuaiRand-1K raw interaction logs, eligible labeled examples (\code{long\_view}), causal 24-hour history construction ($\hist$, length $\Nlen \le 2048$), frozen vocabulary, snapshot structure, and split-key audit scope from \code{EVIDENCE\_REGISTRY.md}.}
+
+\subsection{Problem Formulation}
+\label{sec:problem_formulation}
+\skeletonnote{Formally define scoring candidate item $\cand$ for user $\usr$ at target timestamp $\ts$ using a frozen ranker parameterized by $\rparam$ under a history-management policy $\policy$, nominal budget $\Kbud$, effective length $\Keff$, and operator quality preference weight $\prefw$ (consistent with \code{NOTATION.md}). Distinguish general formulation from exact implemented objectives in \cref{sec:proposed_framework}.}

@@ -1,0 +1,118 @@
+# EVIDENCE_REGISTRY.md — Verified Scientific Evidence & Terminology Registry
+
+- **Authoritative repository:** `~/shortvideo_history_efficiency`
+- **Canonical release branch:** `release/global-policy-v1-clean`
+- **Verified evidence revision:** `8561ac6790066b39171c30f026ad4118644eda8d`
+- **Audit status (Batch 00):** All 18 authoritative source artifacts verified present at commit `8561ac6790066b39171c30f026ad4118644eda8d`. All seeded metrics cross-checked against committed reports and `unified_policies.csv` with **zero discrepancies**.
+
+---
+
+## 1. Terminology-to-Implementation Mapping
+
+| Approved Report Term | Internal Repository Identifier(s) | Primary Source Module(s) | Role in Report |
+|---|---|---|---|
+| **Shared Behavioral Ranker** | `M4 Behavior` (`behavior`, epoch 1) | `src/integration/m4_ranker.py`, `src/integration/m4_behavior.py` | Frozen shared variable-budget scoring backbone |
+| **Full History** | `full`, `recent_2048`, `fixed_2048` | `src/integration/global_serving.py`, `src/integration/m3_store.py` | Unconstrained upper-context reference ($K = 2048$) |
+| **Fixed-K** (e.g., Fixed-50) | `recent_<K>`, `fixed_<K>` (14-point grid) | `src/integration/global_serving.py`, `src/integration/m3_store.py` | Simple truncation baseline ($K_{\mathrm{eff}} = \min(K, N)$) |
+| **Random Selection** | `random50` (`M4 Random-50`) | `src/integration/m3_product.py` | Deterministic seeded sampling baseline |
+| **Semantic Selection** | `semantic_<K>` (`M4 Semantic-50`, M5 semantic actions) | `src/integration/m3_product.py`, `src/integration/m3_store.py` | Block-summary semantic selection baseline |
+| **Lazy Adaptive Selection** | `M4 adaptive` (INT8 lazy fused Ridge selector) | `src/integration/m3_product.py` | Historical lazy adaptive comparator and optimization ablation |
+| **Learned Adaptive Selection** | `M5` ExtraTrees (`FastPredictor`, shortcuts) & `M6` winner (`m5_extra_trees`) | `src/integration/m5_selector.py`, `src/integration/m5_fast_predictor.py` | Strong preference-conditioned contextual comparator |
+| **Global History Policy (GHP)** | `Global Policy v1` (`global_budget_*`, `global_q*`, `cap*`) | `src/integration/global_policy.py`, `src/integration/global_serving.py` | **Central proposed method** (compiled fixed or deterministic two-budget hash mixture; zero summary reads, one indexed lookup) |
+
+---
+
+## 2. Authoritative Source Artifact Index
+
+All paths are relative to `~/shortvideo_history_efficiency` at revision `8561ac6790066b39171c30f026ad4118644eda8d`:
+
+### Scientific & Benchmark Reports
+- `reports/global_release_v1/scientific_evaluation/SCIENTIFIC_EVALUATION.md` — Verified present
+- `reports/global_release_v1/scientific_evaluation/CANONICAL_CONFIGURATIONS.md` — Verified present
+- `reports/global_release_v1/scientific_evaluation/COVERAGE.md` — Verified present
+- `reports/global_release_v1/scientific_evaluation/scalability/verified_measurements.json` — Verified present
+- `reports/global_release_v1/scientific_evaluation/policy_comparison/unified_policies.csv` — Verified present (125 policy rows)
+- `reports/global_release_v1/scientific_evaluation/frontier/` — Verified present
+- `reports/global_release_v1/scientific_evaluation/figures/` — Verified present
+- `reports/global_release_v1/BENCHMARK_RESULTS.md` — Verified present
+- `reports/m4_research_v3/REPORT.md` — Verified present
+- `reports/m5_release_v1/REPORT.md` — Verified present
+
+### Implementation Source Modules
+- `src/integration/m4_ranker.py` — Verified present
+- `src/integration/m4_behavior.py` — Verified present
+- `src/integration/m3_store.py` — Verified present
+- `src/integration/m3_product.py` — Verified present
+- `src/integration/m5_fast_predictor.py` — Verified present
+- `src/integration/m5_selector.py` — Verified present
+- `src/integration/global_policy.py` — Verified present
+- `src/integration/global_serving.py` — Verified present
+
+---
+
+## 3. Registered Scientific Claims (Seeded & Cross-Checked in Batch 00)
+
+### 3.1 Dataset & History Construction
+
+| Claim ID | Artifact & Revision | Experimental Configuration | Metric & Denominator | Numerical Result | Supported Interpretation | Scientific Scope / Caveats |
+|---|---|---|---|---|---|---|
+| `EV-DATA-01` | `SCIENTIFIC_EVALUATION.md` (`8561ac6`) | KuaiRand-1K raw interaction logs (2022-04-07 to 2022-05-08 UTC) | Counts across raw logs | 11,756,073 raw interactions; 1,000 distinct users; 4,371,868 distinct items; 1,868,274 frozen vocabulary items (excl. padding index 0); 0 OOV in eligible evaluation set | Establishes raw log scale and frozen vocabulary coverage | Raw interaction counts are distinct from eligible labeled examples and stored snapshot rows |
+| `EV-DATA-02` | `SCIENTIFIC_EVALUATION.md` (`8561ac6`) | Eligible `long_view` examples from random log (1 duplicate key removed); consumed splits | Example counts & history lengths (`[t-24h, t)`, cap 2,048) | 43,027 eligible total (30,118 train / 6,454 val / 6,455 test); test history length mean = 562.832223, median = 411, max = 2,048 | Defines the exact frozen evaluation cohort and heavy-tailed history-length distribution | Quality on this split is exploratory due to the temporal split-key discrepancy (open for targeted verification in a later batch) |
+| `EV-DATA-03` | `SCIENTIFIC_EVALUATION.md` (`8561ac6`) | Independent causal reconstruction of all 43,027 histories from standard logs | Exact sequence & length match rate across 43,027 examples | 43,027 / 43,027 matched; 216,223 exact target-timestamp interactions excluded by strict upper bound `[t-24h, t)` | Verifies causal input history construction contract | Establishes causal history input construction only; does **not** by itself establish point-in-time validity of split membership |
+
+### 3.2 Canonical Ranker & Components
+
+| Claim ID | Artifact & Revision | Experimental Configuration | Metric & Denominator | Numerical Result | Supported Interpretation | Scientific Scope / Caveats |
+|---|---|---|---|---|---|---|
+| `EV-RANK-01` | `CANONICAL_CONFIGURATIONS.md`, `m4_research_v3/REPORT.md` (`8561ac6`) | Shared variable-budget ranker architecture selection on validation across 7 predeclared operations | Mean validation AUC across 7 operations | Residual-only: 0.724048; Behavior: 0.728833; Behavior+Distill: 0.728833 (Behavior retained at epoch 1) | Behavioral co-occurrence representations improved validation selection score over residual-only; Behavior was retained by ordered selection | Do not claim distillation universally offers no benefit; applies to this training protocol |
+| `EV-RANK-02` | `CANONICAL_CONFIGURATIONS.md`, `src/integration/m4_ranker.py` (`8561ac6`) | Canonical Shared Behavioral Ranker (`M4 Behavior`) | Architecture dimensions | Embedding dim = 32; candidate-aware 2-head attention aggregation; 225-feature interaction prediction head; single shared checkpoint across budgets | Single frozen ranker supports variable-budget history policies without retraining | Exact layer equations to be verified directly against `m4_ranker.py` / `m4_behavior.py` in Batch 03/04 |
+| `EV-COMP-01` | `CANONICAL_CONFIGURATIONS.md` (`8561ac6`) | Canonical serving & selector stack | Component inventory & validation selection | 8 signed sharded SQLite files (`b69bcdb96caf49bab627a1ce580c002c`), INT8 summaries where needed; M5 ExtraTrees + `FastPredictor` + zero-quality/zero-cap shortcut; recovered M6 winner is `m5_extra_trees` (same serving architecture); Global uses 1 indexed lookup and 0 summary reads | Establishes final canonical stack and clarifies M6 winner identity | Global compiles preferences offline/at update time into fixed or hash-mixture actions; no per-request learned contextual inference |
+
+### 3.3 History Policy & Quality–Resource Evaluation
+
+| Claim ID | Artifact & Revision | Experimental Configuration | Metric & Denominator | Numerical Result | Supported Interpretation | Scientific Scope / Caveats |
+|---|---|---|---|---|---|---|
+| `EV-POL-01` | `SCIENTIFIC_EVALUATION.md`, `unified_policies.csv` (`8561ac6`) | Unified frozen test evaluation (6,455 examples, 922 users); 14 fixed-$K$ grid `{0, 1, 5, 10, 16, 20, 32, 50, 64, 100, 128, 256, 512, 2048}` | Scope & statistical design | 125 named policies, 97 exact paired-score & aggregate-resource equivalence classes; 500 paired user-cluster bootstrap replicates (seed 42, 95% CI) | Comprehensive controlled policy comparison on shared ranker and snapshot | Pointwise CIs conditional on frozen cohort; do not adjust for prior test inspection, multiple testing, or split overlap |
+| `EV-POL-02` | `unified_policies.csv` (`8561ac6`) | Frozen test cohort (6,455 examples): **Full History** (`recent_2048`) | AUC, mean read tokens, mean linear MACs, logical bytes | AUC = 0.707887093; read tokens = 562.832223; linear MACs = 3,560,792.812; logical bytes = 9,005.32 | Unconstrained context reference | Exploratory frozen split; linear MACs exclude non-linear ops |
+| `EV-POL-03` | `unified_policies.csv` (`8561ac6`) | Frozen test cohort (6,455 examples): **Fixed-50** (`recent_50`) / **Global q0.9** (`global_q0.9`) | AUC, mean read tokens, mean linear MACs, ΔAUC vs Full | AUC = 0.707099646; read tokens = 48.838575 (−91.32% vs Full); linear MACs = 328,800.751; ΔAUC = −0.000787 (95% CI [−0.003615, 0.002125]) | Strong low-cost baseline; Global `q0.9` selects equivalent actions on KuaiRand | Does not formally establish non-inferiority margin |
+| `EV-POL-04` | `unified_policies.csv`, `SCIENTIFIC_EVALUATION.md` (`8561ac6`) | Frozen test cohort (6,455 examples): **Global Budget-30** (`global_budget_30`, deterministic $K=0$/$K=50$ mixture) | AUC, mean read tokens, mean linear MACs, ΔAUC vs Full | AUC = 0.703636019; read tokens = 29.926569 (−94.68% vs Full); linear MACs = 212,309.585; ΔAUC = −0.004251 (95% CI [−0.009217, 0.000729]) | Demonstrates substantial read-token and linear-MAC reduction with compact observed AUC gap | Exploratory frozen cohort; deterministic hash mixture trades small AUC gap for lower expected retrieval |
+| `EV-POL-05` | `unified_policies.csv` (`8561ac6`) | Frozen test cohort (6,455 examples): **Global Budget-50** (`global_budget_50`, deterministic $K=50$/$K=100$ mixture) | AUC, mean read tokens, mean linear MACs, ΔAUC vs Full | AUC = 0.707183632; read tokens = 49.842912; linear MACs = 335,116.027; ΔAUC = −0.000703 (95% CI [−0.003573, 0.002190]) | Matches expected 50-token budget closely with quality near Full History | Same exploratory frozen cohort scope |
+| `EV-POL-06` | `unified_policies.csv`, `m4_research_v3/REPORT.md` (`8561ac6`) | Frozen test cohort (6,455 examples): **Optimized Lazy Adaptive** (`m4_adaptive`, INT8 fused Ridge) | AUC, mean read tokens, mean linear MACs, logical bytes | AUC = 0.703051907; read tokens = 15.897909; linear MACs = 121,669.842; logical bytes = 1,121.05 (includes compact summaries) | Low token count but carries summary retrieval overhead in logical bytes | Summary reads increase logical payload relative to summary-free recent policies |
+
+### 3.4 Retrieval & Selector Optimization Evidence
+
+| Claim ID | Artifact & Revision | Experimental Configuration | Metric & Denominator | Numerical Result | Supported Interpretation | Scientific Scope / Caveats |
+|---|---|---|---|---|---|---|
+| `EV-OPT-01` | `m4_research_v3/REPORT.md` (`8561ac6`) | Historical matched INT8 native single-client HTTP ablation (6,455 test examples) | Read tokens, AUC, p95 latency, mean selector time | Eager vs Lazy: 562.832223 vs 15.897909 read tokens; identical AUC = 0.703052; p95 = 1.847575 ms vs 1.572406 ms; pipeline vs fused selector = 0.158412 ms vs 0.055217 ms | Isolates benefits of lazy physical retrieval and fused linear selector arithmetic | Native single-client HTTP conditions only; **do not** transfer timings directly to Docker runtime |
+
+### 3.5 Scalability, Concurrency, and Network Sensitivity
+
+| Claim ID | Artifact & Revision | Experimental Configuration | Metric & Denominator | Numerical Result | Supported Interpretation | Scientific Scope / Caveats |
+|---|---|---|---|---|---|---|
+| `EV-SCALE-01` | `SCIENTIFIC_EVALUATION.md`, `BENCHMARK_RESULTS.md`, `verified_measurements.json` (`8561ac6`) | Host: Mac16,8 (12 logical CPUs, 24 GiB RAM), Linux ARM64 Docker; recommender container: 2 CPUs, 6 GiB RAM | Suite scale, errors, parity | Full Docker (41,472) + Full Cloud Sensitivity (80,640) = 122,112 measured HTTP requests across 5 controlled storage environments; 0 errors; max score delta ≈ 1.19e−7 (tolerance 2e−5) | Verifies serving correctness, parity, and error-free execution across environments | Single-host container lab with controlled network emulation; replayed 256-request set is not 122,112 independent examples |
+| `EV-SCALE-02` | `SCIENTIFIC_EVALUATION.md` (`8561ac6`) | Full-test diversity replay: 6,455 unique frozen test examples × 4 policies, 8 workers, Docker (2 CPUs / 6 GiB) | Measured requests, parity, lookups | 25,820 successful measured requests; 1 indexed lookup and 0 summary reads per request; max delta ≤ 1.49e−7 | Confirms serving behavior and parity across the full distinct test cohort | Reuses the same frozen test set and checkpoint |
+| `EV-SCALE-03` | `SCIENTIFIC_EVALUATION.md` (`8561ac6`) | Matched closed-loop concurrency sweep (256-example workload, 3 repeats, 1–32 workers, Docker 2 CPUs / 6 GiB) | Median trial throughput (req/s) | Workers [1, 4, 8, 16, 32] — Full History: [19.6, 88.2, 177.5, 196.1, 56.5]; Fixed-50: [20.2, 81.6, 179.6, 348.0, 522.9]; Global Budget-30: [20.3, 81.1, 179.8, 352.5, 578.9] | Bounded-history policies scale through 32 workers whereas Full History saturates and degrades past 16 workers under 2-CPU container limits | Single-host 2-CPU Docker configuration; instrumentation does not separate lock vs. filesystem vs. scheduler causality |
+| `EV-SCALE-04` | `SCIENTIFIC_EVALUATION.md` (`8561ac6`) | Matched closed-loop concurrency at 32 workers (Docker 2 CPUs / 6 GiB) | Median trial p95 latency (ms) | Full History: 1,430.6 ms; Fixed-50: 74.0 ms; Global Budget-30: 70.1 ms | Truncated/Global policies avoid severe tail-latency collapse under concurrency | Same single-host container scope |
+| `EV-SCALE-05` | `SCIENTIFIC_EVALUATION.md` (`8561ac6`) | Open-loop offered-load sweep (32 workers, 64-slot FIFO) & 300 s sustained runs | Scheduled/completed arrivals, drops, timeouts | Sweep: 235,242 scheduled, 208,160 completed, 27,082 pre-admission drops (0 admitted timeouts/errors); Sustained 300 s: Fixed-50 (444.5 req/s offered, 133,265 completed, 0.059% dropped, p95 resp 43.90 ms); Global Budget-30 (347.3 req/s offered, 104,174 completed, 0.024% dropped, p95 resp 3.18 ms) | Characterizes saturation, queue-drop behavior, and 300 s stability | Never sum offered arrivals with completed counts or add queue p95 to response p95 |
+| `EV-SCALE-06` | `BENCHMARK_RESULTS.md` (`8561ac6`) | 5-environment controlled storage network sensitivity (8 workers, Docker RPC lab) | 8-worker median p95 & RPC JSON body bytes | Under `remote_constrained` (10 ms / 10 Mbps): Fixed-50 p95 = 62.87 ms (921 RPC bytes), Full-2048 p95 = 77.99 ms (7,816 RPC bytes), Budget-30 p95 = 58.12 ms | Bounded history limits network payload and latency sensitivity under constrained remote storage links | Controlled local Docker RPC lab; remote storage runs in separate container |
+
+### 3.6 Storage Scalability
+
+| Claim ID | Artifact & Revision | Experimental Configuration | Metric & Denominator | Numerical Result | Supported Interpretation | Scientific Scope / Caveats |
+|---|---|---|---|---|---|---|
+| `EV-STOR-01` | `SCIENTIFIC_EVALUATION.md` (`8561ac6`) | Original immutable signed snapshot (8 SQLite shards + Bloom sidecars + manifest) | Stored cardinality & byte footprint | 12,909 histories; 7,343,971 history-token rows; 235,529 compact summary rows; 153,780,948 bytes total (~146.66 MiB) | Documents exact shipped storage layout and compactness | Stored rows represent validation+test snapshot |
+| `EV-STOR-02` | `SCIENTIFIC_EVALUATION.md` (`8561ac6`) | Isolated synthetic storage expansion (1× rebuild vs 10× replica keyspace, warm native indexed lookup) | Scale & warm spanning Fixed-50 lookup p95 | 10× snapshot: 129,090 histories, 73,439,710 token rows, ~2,358.2 MiB; native Fixed-50 spanning p95: 0.119 ms (1× rebuild) vs 0.122 ms (10×) | Indexed B-tree lookup latency remains nearly flat across 10× keyspace expansion under warm sampled working sets | Synthetic replicas (not independent real users); warm-cache small working set; physical disk I/O and cold-cache behavior unmeasured |
+
+### 3.7 Cross-Dataset Framework Evaluation
+
+| Claim ID | Artifact & Revision | Experimental Configuration | Metric & Denominator | Numerical Result | Supported Interpretation | Scientific Scope / Caveats |
+|---|---|---|---|---|---|---|
+| `EV-XDATA-01` | `SCIENTIFIC_EVALUATION.md`, `scalability/framework_generalization.json` (`8561ac6`) | Dataset-specific Behavior ranker, vocabulary, and calibration across KuaiRand-1K, KuaiRec 2.0, VK-LSVD, and WeChat D2Co (6,455 test examples each on external branches) | Full / Fixed-50 / Global q0.9 / ExtraTrees q0.9 AUC | KuaiRec: 0.588628 / 0.577472 / 0.576702 / 0.587118; VK-LSVD: 0.616639 / 0.601945 / 0.601945 / 0.615770; WeChat: 0.604149 / 0.598923 / 0.598923 / 0.596663 | Demonstrates framework portability across short-video datasets while showing policy rankings vary by dataset | Dataset-specific training and distinct labels/exposures; **not** zero-shot transfer of a frozen KuaiRand checkpoint |
+
+---
+
+## 4. Open Verification Items (Scheduled for Later Batches)
+
+1. **Temporal split-key discrepancy (targeted audit):** `SCIENTIFIC_EVALUATION.md` documents timestamp/key mismatch between consumed legacy split indices and Phase 7 chronological evaluation IDs (train shares 922 users with test; 898 have a training event at or after earliest test event). Requires careful, neutral framing and targeted verification in the designated methodology/data batch without prematurely claiming total invalidity or validity.
+2. **Exact source-code equations:** Verify exact ranker attention/interaction equations (`m4_ranker.py`, `m4_behavior.py`), GHP compilation objective (`global_policy.py`), and selector regret objective (`m5_selector.py`) before drafting Chapter 4.
+3. **Matched native CPU pilot details:** Expand registry with exact 256-key native CPU telemetry rows when drafting Chapters 6 and 7.

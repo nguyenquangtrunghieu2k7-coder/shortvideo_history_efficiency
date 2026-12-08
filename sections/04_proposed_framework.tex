@@ -1,0 +1,22 @@
+% ============================================================================
+% sections/04_proposed_framework.tex — Chapter 4. Proposed Framework (Core)
+% Provisional allocation: 5 pages
+% ============================================================================
+\section{Proposed Framework}
+\label{sec:proposed_framework}
+
+\subsection{System Overview}
+\label{sec:framework_overview}
+\skeletonnote{Present the end-to-end architecture connecting sharded indexed storage, Global History Policy (GHP) compilation and serving, and the frozen Shared Behavioral Ranker. Include illustrative system diagram (\code{FIG-03}) in a later batch.}
+
+\subsection{Shared Behavioral Ranker}
+\label{sec:shared_ranker}
+\skeletonnote{Detail the Shared Behavioral Ranker (shared history/candidate representation combining behavioral vectors and learned hashed residuals, user embeddings, candidate-aware two-head attention aggregation, and 225-feature prediction head). Verify equations against \code{m4\_ranker.py} and \code{m4\_behavior.py} and include \code{FIG-02} in a later batch.}
+
+\subsection{Indexed Storage and Bounded Retrieval}
+\label{sec:indexed_storage}
+\skeletonnote{Detail the signed eight-shard SQLite snapshot, indexed key/position lookup, compact INT8 summaries for summary-dependent comparators, and the zero-summary single-lookup serving path of Global History Policy.}
+
+\subsection{Global History Policy Compilation and Serving}
+\label{sec:ghp_compiler}
+\skeletonnote{Formulate operator preference compilation ($\prefw$, hard caps, expected budgets) into fixed or deterministic two-budget hash-mixture assignments without retraining $\rparam$. State explicitly that GHP does not perform learned per-request contextual selection. Contrast proportionally with Lazy Adaptive Selection and Learned Adaptive Selection design alternatives.}

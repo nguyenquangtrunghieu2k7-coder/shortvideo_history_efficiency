@@ -1,0 +1,18 @@
+% ============================================================================
+% sections/07_scalability.tex — Chapter 7. System Performance and Scalability
+% Provisional allocation: 4 pages
+% ============================================================================
+\section{System Performance and Scalability}
+\label{sec:scalability}
+
+\subsection{Serving Concurrency, Offered Load, and Sustained Operation (RQ4)}
+\label{sec:scale_concurrency}
+\skeletonnote{Present full-test request diversity (6,455 examples $\times$ 4 policies = 25,820 measured requests), closed-loop concurrency (1--32 workers), open-loop offered-load sweeps, and 300-second sustained runs under the 2-CPU / 6 GiB Docker container allocation.}
+
+\subsection{Storage Cardinality and Network Sensitivity (RQ4)}
+\label{sec:scale_storage_network}
+\skeletonnote{Present 1x--10x isolated storage cardinality scaling (warm sampled lookups, 12,909 to 129,090 histories) and 5-environment controlled storage network sensitivity (RPC JSON payload and latency under link delay/bandwidth limits).}
+
+\subsection{Matched Measured System Frontier and Optimization Ablation}
+\label{sec:scale_measured_frontier}
+\skeletonnote{Report matched native CPU pilot telemetry (optimized implementations only) and historical matched INT8 eager-vs-lazy / fused-selector ablations, strictly separated from Docker timing suites.}

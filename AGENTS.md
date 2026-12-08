@@ -1,0 +1,39 @@
+# AGENTS.md — Technical Report Workspace Instructions
+
+This file governs all AI agents and automated contributors operating in:
+
+`~/Documents/ShortVideo-Technical-Report`
+
+## Mandatory Pre-Task Reading
+
+Before performing **any** planning, writing, plotting, editing, or verification task in this workspace, you **must** read:
+
+1. `REPORT_CONTRACT.md` — persistent scientific, stylistic, structural, mathematical, and visual rules.
+2. `PROGRESS.md` — current batch status, verified build state, open issues, and author decisions.
+3. The registries relevant to the current batch:
+   - `EVIDENCE_REGISTRY.md` (claims, exact artifact metrics, terminology mapping, scope limits)
+   - `NOTATION.md` (authoritative mathematical symbols and LaTeX macros)
+   - `FIGURE_TABLE_REGISTRY.md` (planned/completed figures, tables, styling, provenance)
+   - `LITERATURE_MATRIX.md` and `references.bib` (verified citations and literature comparison)
+
+## Workspace Separation & Repository Safety
+
+- **Research repository (read-only evidence source):** `~/shortvideo_history_efficiency`
+  - Canonical release branch: `release/global-policy-v1-clean`
+  - Verified evidence revision: `8561ac6790066b39171c30f026ad4118644eda8d`
+- **Never** modify, overwrite, retrain, or rerun experiments inside `~/shortvideo_history_efficiency` unless an approved batch explicitly authorizes a targeted experiment or dashboard update.
+- **Git publishing rule (author-approved):** This report workspace is version-controlled on its own dedicated orphan branch `report/technical-report` pushed to `https://github.com/nguyenquangtrunghieu2k7-coder/shortvideo_history_efficiency`, keeping the local workspace separate and leaving `release/global-policy-v1-clean` completely untouched.
+- **Backup before edit:** Never overwrite existing files in this workspace without first saving a timestamped backup copy in `backups/`.
+
+## Batch Execution Discipline
+
+1. Work on **one explicitly requested batch at a time**. Do not automatically start the next batch.
+2. Inspect only the source files and artifacts required for the current batch; reuse previously verified entries in `EVIDENCE_REGISTRY.md`.
+3. Preserve approved content and terminology; do not redesign completed chapters without a concrete reason.
+4. Keep detailed execution audits, scratch checks, and debugging notes out of the reader-facing LaTeX report.
+5. After every writing or structural batch:
+   - Compile the document with `latexmk`.
+   - Resolve all LaTeX, BibLaTeX/Biber, and cross-reference errors introduced by the batch.
+   - Verify A4 page geometry, layout readability, and actual PDF page count (target 27–29 pages; hard maximum 30 pages).
+   - Update `PROGRESS.md` and the affected registries.
+   - Report the page count, unresolved issues, and decisions requiring author input, then **stop and wait** for the next explicit batch instruction.

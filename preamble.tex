@@ -1,0 +1,191 @@
+% ============================================================================
+% preamble.tex — Typography, Layout, Visual Identity, and Notation Macros
+% Technical Report: Adaptive Behavioral History Management for
+% Resource-Efficient Short-Video Recommendation
+% ============================================================================
+
+% --- Encoding and Font System -----------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[final]{microtype}
+
+% --- Page Geometry (A4, single-column, balanced academic margins) -----------
+\usepackage[
+  a4paper,
+  left=24mm,
+  right=24mm,
+  top=25mm,
+  bottom=25mm,
+  headheight=22pt,
+  headsep=7mm,
+  footskip=10mm
+]{geometry}
+
+\usepackage{setspace}
+\setstretch{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1.5pt minus 1pt}
+
+% --- Color Palette (Restrained Black / Navy / Teal Academic Identity) -------
+\usepackage{xcolor}
+\definecolor{InkBlack}{HTML}{111827}
+\definecolor{DeepNavy}{HTML}{1B365D}
+\definecolor{MutedTeal}{HTML}{0F766E}
+\definecolor{SlateGray}{HTML}{4B5563}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{SoftTint}{HTML}{F8FAFC}
+
+% --- Mathematics and Units --------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\numberwithin{equation}{section}
+
+\usepackage{siunitx}
+\sisetup{
+  detect-all,
+  group-separator={,},
+  group-minimum-digits=4,
+  table-number-alignment=right,
+  table-auto-round=false,
+  uncertainty-mode=separate
+}
+
+% --- Graphics, Floats, and Tables -------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+\captionsetup{
+  font={small},
+  labelfont={bf,color=DeepNavy},
+  textfont={color=InkBlack},
+  skip=6pt
+}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+
+% --- Lists and Code ---------------------------------------------------------
+\usepackage{enumitem}
+\setlist{topsep=4pt, itemsep=2pt, parsep=0pt}
+
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{RuleGray},
+  backgroundcolor=\color{SoftTint},
+  xleftmargin=4pt,
+  xrightmargin=4pt
+}
+
+% --- Section Heading Styling (No forced page breaks between body sections) --
+\usepackage{titlesec}
+\titleformat{\section}
+  {\large\bfseries\color{DeepNavy}}
+  {\thesection}{0.75em}{}
+  [\vspace{2pt}{\color{RuleGray}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{8pt plus 2pt minus 1pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{InkBlack}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 1pt}{4pt plus 1pt minus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\itshape\color{SlateGray}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
+
+% --- Headers and Footers ----------------------------------------------------
+\usepackage{fancyhdr}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateGray}\ReportShortTitle}
+\fancyhead[R]{\footnotesize\color{SlateGray}\nouppercase{\leftmark}}
+\fancyfoot[C]{\footnotesize\color{SlateGray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Bibliography (BibLaTeX + Biber) ----------------------------------------
+\usepackage{csquotes}
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=none,
+  maxbibnames=6,
+  giveninits=true,
+  doi=true,
+  url=true,
+  eprint=true
+]{biblatex}
+\addbibresource{references.bib}
+
+% --- Hyperlinks and Smart Cross-References ----------------------------------
+\usepackage[
+  colorlinks=true,
+  linkcolor=DeepNavy,
+  citecolor=MutedTeal,
+  urlcolor=MutedTeal,
+  bookmarksnumbered=true,
+  plainpages=false,
+  pdfpagelabels=true,
+  pdfborder={0 0 0}
+]{hyperref}
+\usepackage{bookmark}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\hypersetup{
+  pdftitle={Adaptive Behavioral History Management for Resource-Efficient Short-Video Recommendation},
+  pdfauthor={Nguyen Quang Trung Hieu},
+  pdfsubject={Technical Research Report},
+  pdfcreator={LaTeX with hyperref}
+}
+
+% --- Document Metadata Macros -----------------------------------------------
+\newcommand{\ReportTitle}{Adaptive Behavioral History Management for Resource-Efficient Short-Video Recommendation}
+\newcommand{\ReportShortTitle}{Short-Video Behavioral History Management}
+\newcommand{\ReportAuthor}{Nguyen Quang Trung Hieu}
+\newcommand{\ReportInstitution}{Hanoi University of Science and Technology}
+\newcommand{\EvidenceBranch}{\texttt{release/global-policy-v1-clean}}
+\newcommand{\EvidenceCommit}{\texttt{\footnotesize 8561ac6790066b39171c30f026ad4118644eda8d}}
+\newcommand{\EvidenceCommitShort}{\texttt{8561ac6}}
+
+% --- Authoritative Mathematical Notation Macros (synced with NOTATION.md) ---
+\newcommand{\usr}{u}
+\newcommand{\cand}{c}
+\newcommand{\ts}{t}
+\newcommand{\hist}{H_{\usr}(\ts)}
+\newcommand{\Nlen}{N}
+\newcommand{\Kbud}{K}
+\newcommand{\Keff}{K_{\mathrm{eff}}}
+\newcommand{\rparam}{\theta}
+\newcommand{\policy}{\pi}
+\newcommand{\prefw}{\alpha}
+
+% --- Table and Formatting Helpers -------------------------------------------
+\newcommand{\tabhead}[1]{\multicolumn{1}{c}{\textbf{#1}}}
+\newcommand{\tabheadl}[1]{\multicolumn{1}{l}{\textbf{#1}}}
+\newcommand{\tabheadr}[1]{\multicolumn{1}{r}{\textbf{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% --- Batch 00 Structural Skeleton Marker (removed as chapters are drafted) --
+\newcommand{\skeletonnote}[1]{%
+  \par\vspace{2pt}%
+  {\small\color{SlateGray}\textit{[Batch 00 structural placeholder: #1]}}%
+  \par\vspace{2pt}%
+}

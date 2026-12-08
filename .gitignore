@@ -1,0 +1,25 @@
+# LaTeX build outputs (keep directory tracked via .gitkeep)
+build/*
+!build/.gitkeep
+
+# Local pre-edit backups (keep directory tracked via .gitkeep)
+backups/*
+!backups/.gitkeep
+
+# Stray TeX auxiliary files if compiled outside latexmkrc
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# macOS metadata
+.DS_Store

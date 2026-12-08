@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper,oneside]{article}
+
+\input{preamble}
+
+\begin{document}
+
+% ============================================================================
+% COVER PAGE (Provisional allocation: 1 page)
+% ============================================================================
+\pagenumbering{Alph}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \vspace*{8mm}
+
+  {\small\bfseries\color{MutedTeal}\MakeUppercase{Technical Research Report}}\\[4pt]
+  {\small\color{SlateGray}\ReportInstitution}\\[10pt]
+  {\color{DeepNavy}\rule{\textwidth}{1.4pt}}
+
+  \vspace{22mm}
+
+  {\LARGE\bfseries\color{DeepNavy}\raggedright\ReportTitle\par}
+
+  \vspace{10mm}
+  {\normalsize\color{SlateGray}
+    A Technical Investigation of Variable-Budget History Retrieval, Policy Compilation,\\
+    Quality--Resource Frontiers, and Serving Scalability
+  \par}
+
+  \vspace{22mm}
+
+  \begin{tabular}{@{}p{0.28\textwidth}p{0.68\textwidth}@{}}
+    \textbf{\color{DeepNavy}Author} & \ReportAuthor \\[6pt]
+    \textbf{\color{DeepNavy}Institution} & \ReportInstitution \\[6pt]
+    \textbf{\color{DeepNavy}School / Department} & \textit{[Placeholder: Confirm School / Department / Laboratory]} \\[6pt]
+    \textbf{\color{DeepNavy}Supervisor(s)} & \textit{[Placeholder: Confirm Academic Supervisor Name(s) and Title(s)]} \\[6pt]
+    \textbf{\color{DeepNavy}Research Partner} & \textit{[Placeholder: Confirm Research Partner / Organization, or remove if not applicable]} \\[6pt]
+    \textbf{\color{DeepNavy}Date} & \textit{[Placeholder: Submission Month and Year]} \\
+  \end{tabular}
+
+  \vfill
+
+  {\color{RuleGray}\rule{\textwidth}{0.6pt}}\\[8pt]
+  {\footnotesize\color{SlateGray}
+    \textbf{Evidence Provenance:} Canonical release branch \EvidenceBranch, verified commit \EvidenceCommitShort.\\
+    \textbf{Document Status:} Batch 00 Workspace Initialization Skeleton (awaiting substantive drafting in Batches 01--09).
+  }
+\end{titlepage}
+
+% ============================================================================
+% FRONT MATTER: ABSTRACT & EXECUTIVE OVERVIEW (Provisional allocation: 1 page)
+% ============================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+\input{sections/00_abstract}
+\clearpage
+
+% ============================================================================
+% FRONT MATTER: TABLE OF CONTENTS (Provisional allocation: 1 page)
+% ============================================================================
+{\setlength{\parskip}{1.2pt}\tableofcontents}
+\clearpage
+
+% ============================================================================
+% MAIN REPORT BODY (Chapters 1--9; no forced page breaks between chapters)
+% ============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_dataset_problem}
+\input{sections/04_proposed_framework}
+\input{sections/05_methodology}
+\input{sections/06_quality_resource}
+\input{sections/07_scalability}
+\input{sections/08_visualization}
+\input{sections/09_conclusion}
+
+% ============================================================================
+% REFERENCES AND REPRODUCIBILITY (Provisional allocation: 2 pages)
+% ============================================================================
+\printbibliography[heading=bibintoc, title={References}]
+\input{sections/10_reproducibility}
+
+\end{document}

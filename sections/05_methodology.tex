@@ -1,0 +1,14 @@
+% ============================================================================
+% sections/05_methodology.tex — Chapter 5. Experimental Methodology
+% Provisional allocation: 2 pages
+% ============================================================================
+\section{Experimental Methodology}
+\label{sec:methodology}
+
+\subsection{Evaluation Protocol and Metrics}
+\label{sec:eval_protocol}
+\skeletonnote{Describe offline policy replay (14 fixed budgets, 125 named policies, 97 equivalence classes), paired user-cluster bootstrap (500 replicates, 95\% CI), quality metrics (AUC, gAUC, log loss), and explicit resource accounting distinctions (read tokens, model tokens, linear MACs, summary payload, logical bytes, RPC bytes).}
+
+\subsection{Serving, Storage, and Cross-Dataset Benchmark Design}
+\label{sec:benchmark_design}
+\skeletonnote{Specify the single-host Mac16,8 Linux/ARM64 Docker setup (2 CPUs, 6 GiB recommender allocation), full-test diversity replay, closed-loop concurrency, open-loop offered/sustained load, controlled 5-environment storage network sensitivity, isolated 1x--10x storage cardinality builds, matched native CPU pilot, and dataset-specific cross-dataset evaluation (KuaiRec, VK-LSVD, WeChat D2Co). Keep incompatible suites strictly separated.}
