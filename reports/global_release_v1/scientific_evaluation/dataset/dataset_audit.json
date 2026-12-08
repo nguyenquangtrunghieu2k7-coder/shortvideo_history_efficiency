@@ -1,0 +1,151 @@
+{
+  "protocol": {
+    "window": "[t-86400000, t)",
+    "cap": 2048,
+    "source": "standard logs only",
+    "ties": "original CSV file and row order within equal (user,time) keys"
+  },
+  "causal_reconstruction": {
+    "checked": 43027,
+    "ordered_mismatch": 0,
+    "multiset_mismatch": 0,
+    "declared_length_mismatch": 0,
+    "availability_flag_mismatch": 0,
+    "events_exactly_at_target_excluded": 216223,
+    "events_at_lower_boundary_included_before_cap": 0,
+    "cases_cutting_equal_timestamp_tie": 1273,
+    "distinct_id_windows_with_ties": 42872
+  },
+  "eligible_random_examples": 43027,
+  "raw_random_duplicate_target_rows": 1,
+  "vocabulary": {
+    "items": 1868274,
+    "padding_index": 0,
+    "raw_unique_items_outside_vocab": 2503594,
+    "raw_rows_outside_vocab": 4316981
+  },
+  "snapshot": {
+    "snapshot_id": "b69bcdb96caf49bab627a1ce580c002c",
+    "manifest_bytes": 1838,
+    "manifest_signature_present": true,
+    "hmac_reverified": false,
+    "sqlite_and_bloom_checksums_verified": true,
+    "exact_mapped_history_sequences_verified": 12909,
+    "included_splits": [
+      "validation",
+      "test"
+    ],
+    "histories": 12909,
+    "history_token_rows": 7343971,
+    "summary_block_rows": 235529,
+    "sqlite_bytes": 153759744,
+    "bloom_bytes": 19366,
+    "meta_table_bytes": 229376,
+    "meta_key_index_bytes": 225280,
+    "token_table_primary_btree_bytes": 139202560,
+    "block_table_primary_btree_bytes": 14069760,
+    "snapshot_total_bytes": 153780948
+  },
+  "split_overlap": [
+    {
+      "protocol": "ranker_consumed",
+      "earlier_split": "train",
+      "later_split": "validation",
+      "shared_evaluation_ids": 0,
+      "shared_users": 915,
+      "strict_global_time_order": false,
+      "between_split_gap_ms": -1415392764,
+      "shared_users_not_strictly_ordered": 893
+    },
+    {
+      "protocol": "ranker_consumed",
+      "earlier_split": "train",
+      "later_split": "test",
+      "shared_evaluation_ids": 0,
+      "shared_users": 922,
+      "strict_global_time_order": false,
+      "between_split_gap_ms": -1413222805,
+      "shared_users_not_strictly_ordered": 898
+    },
+    {
+      "protocol": "ranker_consumed",
+      "earlier_split": "validation",
+      "later_split": "test",
+      "shared_evaluation_ids": 0,
+      "shared_users": 850,
+      "strict_global_time_order": false,
+      "between_split_gap_ms": -1413495380,
+      "shared_users_not_strictly_ordered": 757
+    },
+    {
+      "protocol": "chronological_phase7",
+      "earlier_split": "train",
+      "later_split": "validation",
+      "shared_evaluation_ids": 0,
+      "shared_users": 683,
+      "strict_global_time_order": true,
+      "between_split_gap_ms": 6177,
+      "shared_users_not_strictly_ordered": 0
+    },
+    {
+      "protocol": "chronological_phase7",
+      "earlier_split": "train",
+      "later_split": "test",
+      "shared_evaluation_ids": 0,
+      "shared_users": 740,
+      "strict_global_time_order": true,
+      "between_split_gap_ms": 143428791,
+      "shared_users_not_strictly_ordered": 0
+    },
+    {
+      "protocol": "chronological_phase7",
+      "earlier_split": "validation",
+      "later_split": "test",
+      "shared_evaluation_ids": 0,
+      "shared_users": 604,
+      "strict_global_time_order": true,
+      "between_split_gap_ms": 7434,
+      "shared_users_not_strictly_ordered": 0
+    }
+  ],
+  "legacy_split_columns_disagree_with_key_join": {
+    "train": {
+      "user_id": 30018,
+      "video_id": 30115,
+      "time_ms": 30118,
+      "history_len_full": 30117,
+      "history_full_len": 30117
+    },
+    "validation": {
+      "user_id": 6432,
+      "video_id": 6454,
+      "time_ms": 6454,
+      "history_len_full": 6454,
+      "history_full_len": 6454
+    },
+    "test": {
+      "user_id": 6435,
+      "video_id": 6455,
+      "time_ms": 6455,
+      "history_len_full": 6455,
+      "history_full_len": 6455
+    }
+  },
+  "membership_intersection_by_split": {
+    "train": {
+      "train": 21250,
+      "validation": 4483,
+      "test": 4385
+    },
+    "validation": {
+      "train": 4539,
+      "validation": 980,
+      "test": 935
+    },
+    "test": {
+      "train": 4329,
+      "validation": 991,
+      "test": 1135
+    }
+  }
+}

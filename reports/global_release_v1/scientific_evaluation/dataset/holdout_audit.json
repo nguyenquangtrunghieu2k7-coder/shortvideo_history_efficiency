@@ -1,0 +1,104 @@
+{
+  "status": "No verified unused frozen-compatible holdout",
+  "rolling_tests": [
+    {
+      "name": "fold_000",
+      "test_examples": 2129,
+      "overlap": {
+        "train": 1552,
+        "validation": 303,
+        "test": 274
+      }
+    },
+    {
+      "name": "fold_001",
+      "test_examples": 2031,
+      "overlap": {
+        "train": 1548,
+        "validation": 240,
+        "test": 243
+      }
+    },
+    {
+      "name": "fold_002",
+      "test_examples": 3444,
+      "overlap": {
+        "train": 2296,
+        "validation": 714,
+        "test": 434
+      }
+    },
+    {
+      "name": "fold_003",
+      "test_examples": 3978,
+      "overlap": {
+        "train": 2746,
+        "validation": 625,
+        "test": 607
+      }
+    },
+    {
+      "name": "fold_004",
+      "test_examples": 3592,
+      "overlap": {
+        "train": 2476,
+        "validation": 547,
+        "test": 569
+      }
+    },
+    {
+      "name": "fold_005",
+      "test_examples": 3928,
+      "overlap": {
+        "train": 2949,
+        "validation": 460,
+        "test": 519
+      }
+    },
+    {
+      "name": "fold_006",
+      "test_examples": 4208,
+      "overlap": {
+        "train": 2942,
+        "validation": 647,
+        "test": 619
+      }
+    },
+    {
+      "name": "fold_007",
+      "test_examples": 3859,
+      "overlap": {
+        "train": 2430,
+        "validation": 622,
+        "test": 807
+      }
+    }
+  ],
+  "external_local_artifacts": [
+    {
+      "dataset": "kuairec",
+      "checkpoint_sha256": "27f0c044be1a169003b35adb9292e97e8bbbcb7074a1eeaec8e9b39729b710eb",
+      "vocabulary_sha256": "e4cec32541f370d4f2f3e12968e80c55d437ff7d402e80266df21cdd746ffa0b",
+      "matches_global_checkpoint": false,
+      "matches_global_vocabulary": false,
+      "frozen_transfer_eligible": false
+    },
+    {
+      "dataset": "vklsvd",
+      "checkpoint_sha256": "a744996c2c3d0d7dcf12dfdc7c62fcceed31d556e1f82ced77883981f61666bb",
+      "vocabulary_sha256": "261d58571bf7207de379d22c11b006fd98ee8b58cba82e21e154f2dc3f20c67b",
+      "matches_global_checkpoint": false,
+      "matches_global_vocabulary": false,
+      "frozen_transfer_eligible": false
+    },
+    {
+      "dataset": "wechat",
+      "checkpoint_sha256": "09b44bdaf644c82bb9cf3b21c9171c0c1e886855de043745f691c8d0aa34b698",
+      "vocabulary_sha256": "244ac4646feeaf87dc389814f8142b8725c512bf715f8e2ace68f696c76ddca8",
+      "matches_global_checkpoint": false,
+      "matches_global_vocabulary": false,
+      "frozen_transfer_eligible": false
+    }
+  ],
+  "notes": "All currently eligible KuaiRand evaluation IDs occur in the consumed splits. External checkpoint and vocabulary mismatches rule out direct frozen replay. The external label mapping and point-in-time protocol need separate verification."
+}
