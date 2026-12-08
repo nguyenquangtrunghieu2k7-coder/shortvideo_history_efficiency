@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "protocol": "strict_chronological_phase7_train_only_vocab",
+  "checkpoint_sha256": "e0c56aa732861ee9f5d8fa0bfa6dd431f47d7d0acc66a0bf77cdb57fcc3af1fa",
+  "vocab_sha256": "53b9dc9e75c792c1d6fb83211547e8da1ccbce90691df2e2cbbbb085fd3be30e",
+  "fit_requests": 4219,
+  "fit_users": 457,
+  "rows": [
+    {
+      "k": 0,
+      "mean_tokens": 0.0,
+      "mean_bce": 0.3043122883253284,
+      "mean_macs": 27984.0
+    },
+    {
+      "k": 1,
+      "mean_tokens": 0.9973927470964684,
+      "mean_bce": 0.3121960825462149,
+      "mean_macs": 27984.0
+    },
+    {
+      "k": 5,
+      "mean_tokens": 4.975349608912064,
+      "mean_bce": 0.30580592283447855,
+      "mean_macs": 52997.39274709647
+    },
+    {
+      "k": 10,
+      "mean_tokens": 9.926759895709884,
+      "mean_bce": 0.30481305059357117,
+      "mean_macs": 84131.86063048115
+    },
+    {
+      "k": 20,
+      "mean_tokens": 19.76439914671723,
+      "mean_bce": 0.30681500513140336,
+      "mean_macs": 145990.93624081535
+    },
+    {
+      "k": 50,
+      "mean_tokens": 48.71912775539227,
+      "mean_bce": 0.3021250973095532,
+      "mean_macs": 328058.26973216404
+    },
+    {
+      "k": 100,
+      "mean_tokens": 94.37615548708224,
+      "mean_bce": 0.30133833396837684,
+      "mean_macs": 615149.6601090305
+    },
+    {
+      "k": 2048,
+      "mean_tokens": 549.7134392036028,
+      "mean_bce": 0.2984998924880712,
+      "mean_macs": 3478310.5001185113
+    }
+  ]
+}

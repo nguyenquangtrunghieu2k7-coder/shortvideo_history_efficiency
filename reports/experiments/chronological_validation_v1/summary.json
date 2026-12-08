@@ -1,0 +1,85 @@
+{
+  "protocol": "strict_chronological_phase7_train_only_vocab",
+  "device": "mps",
+  "seed": 42,
+  "train_seconds": 73.85,
+  "total_seconds": 156.97,
+  "best_epoch": 2,
+  "best_val_selection_score": 0.6774004472278211,
+  "best_val_auc_by_condition": {
+    "recent_50": 0.6816663257246015,
+    "recent_2048": 0.6779327861337617,
+    "semantic_50": 0.675066782338106,
+    "semantic_128": 0.6783286273373819,
+    "prune_50": 0.675136364382952,
+    "merge_50": 0.6780941985596816,
+    "hybrid_50": 0.6755780461182626
+  },
+  "behavioral_stats": {
+    "active_items": 1454866,
+    "context_buckets": 2048,
+    "nonzero_ppmi": 17535167
+  },
+  "vocab_size_incl_unk": 1460194,
+  "train_vocab_items": 1460193,
+  "unk_model_idx": 1460194,
+  "splits": {
+    "train": {
+      "rows": 30118,
+      "users": 977,
+      "candidate_oov_rows": 0,
+      "candidate_oov_fraction": 0.0,
+      "history_total_tokens": 17174382,
+      "history_oov_tokens": 0,
+      "history_oov_fraction": 0.0,
+      "start_ms": 1650600645720,
+      "end_ms": 1651756712186,
+      "positive_count": 2537,
+      "positive_rate": 0.08423534099209774,
+      "mean_history_len": 570.2364698851185,
+      "median_history_len": 426.0
+    },
+    "validation": {
+      "rows": 6454,
+      "users": 704,
+      "candidate_oov_rows": 56,
+      "candidate_oov_fraction": 0.008676789587852495,
+      "history_total_tokens": 3682135,
+      "history_oov_tokens": 1785893,
+      "history_oov_fraction": 0.4850156227297478,
+      "start_ms": 1651756718363,
+      "end_ms": 1651900133543,
+      "positive_count": 569,
+      "positive_rate": 0.08816237991942981,
+      "mean_history_len": 570.5198326619151,
+      "median_history_len": 401.5
+    },
+    "test": {
+      "rows": 6455,
+      "users": 761,
+      "candidate_oov_rows": 76,
+      "candidate_oov_fraction": 0.011773818745158792,
+      "history_total_tokens": 3864518,
+      "history_oov_tokens": 2775418,
+      "history_oov_fraction": 0.718179602216887,
+      "start_ms": 1651900140977,
+      "end_ms": 1652025123404,
+      "positive_count": 515,
+      "positive_rate": 0.07978311386522076,
+      "mean_history_len": 598.6859798605732,
+      "median_history_len": 405.0
+    }
+  },
+  "artifacts": {
+    "checkpoint_sha256": "e0c56aa732861ee9f5d8fa0bfa6dd431f47d7d0acc66a0bf77cdb57fcc3af1fa",
+    "vocab_sha256": "53b9dc9e75c792c1d6fb83211547e8da1ccbce90691df2e2cbbbb085fd3be30e",
+    "predictions_sha256": "c46f4a53c7b0fdd6ebf0cb36a5adede91df9bf14e6e3714bd61e6679ecf912da",
+    "calibration_sha256": "abea908b714d88544bde6ca73b4132c06b4dad699902f928c02839f3979eca43",
+    "policy_results_sha256": "a1bc4ba049a32b177891c435d932c6f3e1129830d6715403ef214e1148a25432"
+  },
+  "bootstrap": {
+    "replicates": 500,
+    "seed": 42,
+    "clusters": 761
+  }
+}
