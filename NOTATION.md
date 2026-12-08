@@ -53,3 +53,4 @@ Every equation, table, and prose claim must preserve the following distinctions 
 - Define every symbol near its first appearance in prose.
 - Keep equation explanations integrated into surrounding paragraphs rather than long bulleted symbol glossaries.
 - Reference equations uniformly using `\cref{eq:...}`.
+

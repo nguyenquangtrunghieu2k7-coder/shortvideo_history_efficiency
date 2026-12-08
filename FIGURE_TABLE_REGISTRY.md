@@ -40,7 +40,7 @@ This registry tracks all planned and generated figures and tables, enforces the 
 
 | Tab ID | Label | Target Chapter | Content Summary | Authoritative Data Source | Status |
 |---|---|---|---|---|---|
-| `TAB-01` | `tab:literature_comparison` | Ch. 2 | Structured comparison of closest literature methods vs. proposed framework | `LITERATURE_MATRIX.md` (Batch 01) | PLANNED |
+| `TAB-01` | `tab:literature_comparison` | Ch. 2 | **Compact related-work comparison (~0.5 A4 page, 9 rows × 6 cols):** SIM/TWIN/TWIN V2, Make It Long/SequenceO1, TransAct V2, SAR, Rendle & Zhang (2023), LAIN, DP-Rec, RecPipe/ESP, and GHP + Shared Ranker across mechanism, budget granularity, retraining-free budget change, retrieval vs. reduction order, and system evaluation | `LITERATURE_MATRIX.md` (§5), `RESEARCH_GAP_DRAFT.md` (§3.4), `references.bib` | DESIGNED (Batch 01) |
 | `TAB-02` | `tab:dataset_splits` | Ch. 3 | KuaiRand-1K raw counts, eligible splits, history-length statistics, and snapshot cardinality | `SCIENTIFIC_EVALUATION.md`, `dataset/split_statistics.csv` | PLANNED |
 | `TAB-03` | `tab:ranker_ablation` | Ch. 4 | Shared Behavioral Ranker validation architecture selection & shared vs. specialist comparison | `m4_research_v3/REPORT.md`, `CANONICAL_CONFIGURATIONS.md` | PLANNED |
 | `TAB-04` | `tab:policy_taxonomy` | Ch. 4 / Ch. 5 | Approved policy families, mechanisms, summary reads, and implementation mappings | `EVIDENCE_REGISTRY.md`, `CANONICAL_CONFIGURATIONS.md` | PLANNED |
@@ -49,3 +49,4 @@ This registry tracks all planned and generated figures and tables, enforces the 
 | `TAB-07` | `tab:concurrency_and_network` | Ch. 7 | Closed-loop 1–32 worker throughput/p95, full-test 6,455-example parity, and 5-environment network sensitivity | `scalability/concurrency_summary.csv`, `BENCHMARK_RESULTS.md` | PLANNED |
 | `TAB-08` | `tab:storage_and_native_pilot` | Ch. 7 | 1×–10× storage cardinality table and matched native CPU pilot telemetry (kept separate from Docker) | `scalability/storage_summary.csv`, `scalability/native_matched_summary.csv` | PLANNED |
 | `TAB-09` | `tab:reproducibility_artifacts` | Ch. 10 | Canonical git revision, artifact hashes, container image digests, and reproduction entrypoints | `CANONICAL_CONFIGURATIONS.md`, `canonical_artifact_hashes.json` | PLANNED |
+

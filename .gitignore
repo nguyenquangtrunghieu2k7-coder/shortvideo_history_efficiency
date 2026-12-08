@@ -1,6 +1,7 @@
-# LaTeX build outputs (keep directory tracked via .gitkeep)
+# LaTeX build outputs (keep directory and compiled PDF tracked per author approval)
 build/*
 !build/.gitkeep
+!build/main.pdf
 
 # Local pre-edit backups (keep directory tracked via .gitkeep)
 backups/*
@@ -23,3 +24,4 @@ backups/*
 
 # macOS metadata
 .DS_Store
+

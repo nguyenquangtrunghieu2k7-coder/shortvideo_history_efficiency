@@ -77,3 +77,4 @@ pdfinfo build/main.pdf | grep -E "Pages|Page size"
 ## Editing and Backup Policy
 
 Before modifying any existing `.tex`, `.bib`, `.md`, or script file, copy the current version into `backups/` with a timestamped name. Follow the batch workflow documented in `AGENTS.md` and `REPORT_CONTRACT.md`.
+

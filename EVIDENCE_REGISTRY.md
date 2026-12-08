@@ -109,6 +109,13 @@ All paths are relative to `~/shortvideo_history_efficiency` at revision `8561ac6
 |---|---|---|---|---|---|---|
 | `EV-XDATA-01` | `SCIENTIFIC_EVALUATION.md`, `scalability/framework_generalization.json` (`8561ac6`) | Dataset-specific Behavior ranker, vocabulary, and calibration across KuaiRand-1K, KuaiRec 2.0, VK-LSVD, and WeChat D2Co (6,455 test examples each on external branches) | Full / Fixed-50 / Global q0.9 / ExtraTrees q0.9 AUC | KuaiRec: 0.588628 / 0.577472 / 0.576702 / 0.587118; VK-LSVD: 0.616639 / 0.601945 / 0.601945 / 0.615770; WeChat: 0.604149 / 0.598923 / 0.598923 / 0.596663 | Demonstrates framework portability across short-video datasets while showing policy rankings vary by dataset | Dataset-specific training and distinct labels/exposures; **not** zero-shot transfer of a frozen KuaiRand checkpoint |
 
+### 3.8 Literature-Supported Dataset Provenance & Evaluation Boundaries (Added in Batch 01)
+
+| Claim ID | Artifact & Citation | Scope / Context | Verified Primary Provenance | Supported Interpretation | Scientific Scope / Caveats |
+|---|---|---|---|---|---|
+| `EV-LIT-01` | `framework_generalization.json` (`8561ac6`), `gao2022kuairand`, `gao2022kuairec`, `poslavsky2026vklsvd`, `zhao2023d2co` | Dataset provenance across all 4 evaluated short-video benchmarks | KuaiRand-1K (`10.1145/3511808.3557624`, CIKM '22); KuaiRec 2.0 big matrix (`10.1145/3511808.3557220`, CIKM '22); VK-LSVD `up0.001_ip0.001` weeks 20–25 (`10.1145/3774904.3792933`, WWW '26); WeChat D2Co days 1–14 (`10.1145/3604915.3608797`, RecSys '23 — preprocessed WeChat Channels / Big Data Challenge exposure logs, not an independent platform name) | Grounds dataset naming, label definitions, and exposure differences across benchmarks | Do not treat `D2Co` as an independent platform dataset or equate exposure/label protocols across benchmarks |
+| `EV-LIT-02` | `SCIENTIFIC_EVALUATION.md` (`8561ac6`), `ji2023leakage`, `sun2023evaluation` | Temporal offline evaluation integrity | `ji2023leakage` (`10.1145/3569930`, ACM TOIS '23) and `sun2023evaluation` (`10.1145/3539618.3591931`, SIGIR '23) establish that global-timeline violations and future-interaction overlap can distort offline model comparisons | Provides authoritative methodological grounding for distinguishing legitimate user/window overlap from temporal split-membership leakage | Targeted audit and final interpretation of the KuaiRand split-key discrepancy remain scheduled for Batch 02; do not finalize validity conclusions in Batch 01 |
+
 ---
 
 ## 4. Open Verification Items (Scheduled for Later Batches)
@@ -116,3 +123,4 @@ All paths are relative to `~/shortvideo_history_efficiency` at revision `8561ac6
 1. **Temporal split-key discrepancy (targeted audit):** `SCIENTIFIC_EVALUATION.md` documents timestamp/key mismatch between consumed legacy split indices and Phase 7 chronological evaluation IDs (train shares 922 users with test; 898 have a training event at or after earliest test event). Requires careful, neutral framing and targeted verification in the designated methodology/data batch without prematurely claiming total invalidity or validity.
 2. **Exact source-code equations:** Verify exact ranker attention/interaction equations (`m4_ranker.py`, `m4_behavior.py`), GHP compilation objective (`global_policy.py`), and selector regret objective (`m5_selector.py`) before drafting Chapter 4.
 3. **Matched native CPU pilot details:** Expand registry with exact 256-key native CPU telemetry rows when drafting Chapters 6 and 7.
+

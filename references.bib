@@ -1,8 +1,302 @@
 % ============================================================================
 % references.bib — Verified Bibliography for ShortVideo-Technical-Report
+% Verified in Batch 01 (2026-12-08) against doi.org CSL metadata and arXiv API.
+% Total entries: 24 (23 peer-reviewed publications, 1 preprint: chen2021eta).
 % ============================================================================
-% Batch 00 initialization: intentionally empty of unverified entries.
-% Populate exclusively with verified primary publications, official dataset
-% papers, and reliable publisher metadata (titles, authors, years, venues,
-% DOIs, arXiv IDs, and peer-reviewed vs. preprint status) during Batch 01.
-% ============================================================================
+
+% --- Category A: Behavioral Recommendation & Foundational Long-History ------
+
+@inproceedings{zhou2018din,
+  author       = {Guorui Zhou and Xiaoqiang Zhu and Chenru Song and Ying Fan and Han Zhu and Xiao Ma and Yanghui Yan and Junqi Jin and Han Li and Kun Gai},
+  title        = {Deep Interest Network for Click-Through Rate Prediction},
+  booktitle    = {Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining (KDD '18)},
+  year         = {2018},
+  pages        = {1059--1068},
+  publisher    = {ACM},
+  doi          = {10.1145/3219819.3219823},
+  eprint       = {1706.06978},
+  eprinttype   = {arXiv},
+  eprintclass  = {stat.ML}
+}
+
+@inproceedings{he2023ubmsurvey,
+  author       = {Zhicheng He and Weiwen Liu and Wei Guo and Jiarui Qin and Yingxue Zhang and Yaochen Hu and Ruiming Tang},
+  title        = {A Survey on User Behavior Modeling in Recommender Systems},
+  booktitle    = {Proceedings of the Thirty-Second International Joint Conference on Artificial Intelligence (IJCAI-23)},
+  year         = {2023},
+  pages        = {6656--6664},
+  publisher    = {IJCAI},
+  doi          = {10.24963/ijcai.2023/746},
+  eprint       = {2302.11087},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.IR}
+}
+
+% --- Category B: Efficient Long-History Retrieval, Search & Compression -----
+
+@inproceedings{pi2020sim,
+  author       = {Qi Pi and Guorui Zhou and Yujing Zhang and Zhe Wang and Lejian Ren and Ying Fan and Xiaoqiang Zhu and Kun Gai},
+  title        = {Search-based User Interest Modeling with Lifelong Sequential Behavior Data for Click-Through Rate Prediction},
+  booktitle    = {Proceedings of the 29th ACM International Conference on Information \& Knowledge Management (CIKM '20)},
+  year         = {2020},
+  pages        = {2685--2692},
+  publisher    = {ACM},
+  doi          = {10.1145/3340531.3412744},
+  eprint       = {2006.05639},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.IR}
+}
+
+@inproceedings{qin2020ubr4ctr,
+  author       = {Jiarui Qin and Weinan Zhang and Xin Wu and Jiarui Jin and Yuchen Fang and Yong Yu},
+  title        = {User Behavior Retrieval for Click-Through Rate Prediction},
+  booktitle    = {Proceedings of the 43rd International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '20)},
+  year         = {2020},
+  pages        = {2347--2356},
+  publisher    = {ACM},
+  doi          = {10.1145/3397271.3401440}
+}
+
+@misc{chen2021eta,
+  author       = {Qiwei Chen and Changhua Pei and Shanshan Lv and Chao Li and Junfeng Ge and Wenwu Ou},
+  title        = {End-to-End User Behavior Retrieval in Click-Through Rate Prediction Model},
+  year         = {2021},
+  eprint       = {2108.04468},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.IR},
+  note         = {Preprint}
+}
+
+@inproceedings{cao2022sdim,
+  author       = {Yue Cao and Xiaojiang Zhou and Jiaqi Feng and Peihao Huang and Yao Xiao and Dayao Chen and Sheng Chen},
+  title        = {Sampling Is All You Need on Modeling Long-Term User Behaviors for {CTR} Prediction},
+  booktitle    = {Proceedings of the 31st ACM International Conference on Information \& Knowledge Management (CIKM '22)},
+  year         = {2022},
+  pages        = {2974--2983},
+  publisher    = {ACM},
+  doi          = {10.1145/3511808.3557082}
+}
+
+@inproceedings{chang2023twin,
+  author       = {Jianxin Chang and Chenbin Zhang and Zhiyi Fu and Xiaoxue Zang and Lin Guan and Jing Lu and Yiqun Hui and Dewei Leng and Yanan Niu and Yang Song and Kun Gai},
+  title        = {{TWIN}: {TWo}-stage Interest Network for Lifelong User Behavior Modeling in {CTR} Prediction at Kuaishou},
+  booktitle    = {Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '23)},
+  year         = {2023},
+  pages        = {3785--3794},
+  publisher    = {ACM},
+  doi          = {10.1145/3580305.3599922},
+  eprint       = {2302.02352},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.IR}
+}
+
+@inproceedings{si2024twinv2,
+  author       = {Zihua Si and Lin Guan and Zhongxiang Sun and Xiaoxue Zang and Jing Lu and Yiqun Hui and Xingchao Cao and Zeyu Yang and Yichen Zheng and Dewei Leng and Kai Zheng and Chenbin Zhang and Yanan Niu and Yang Song and Kun Gai},
+  title        = {{TWIN V2}: Scaling Ultra-Long User Behavior Sequence Modeling for Enhanced {CTR} Prediction at Kuaishou},
+  booktitle    = {Proceedings of the 33rd ACM International Conference on Information and Knowledge Management (CIKM '24)},
+  year         = {2024},
+  pages        = {4890--4897},
+  publisher    = {ACM},
+  doi          = {10.1145/3627673.3680030},
+  eprint       = {2407.16357},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.IR}
+}
+
+@inproceedings{guan2026makeitlong,
+  author       = {Lin Guan and Jia-Qi Yang and Zhishan Zhao and Beichuan Zhang and Bo Sun and Xuanyuan Luo and Jinan Ni and Xiaowen Li and Yuhang Qi and Zhifang Fan and Hangyu Wang and Qiwei Chen and Yi Cheng and Feng Zhang and Xiao Yang},
+  title        = {Make It Long, Keep It Fast: End-to-End 10k-Sequence Modeling at Billion Scale on Douyin},
+  booktitle    = {Proceedings of the ACM Web Conference 2026 (WWW '26)},
+  year         = {2026},
+  pages        = {7989--7998},
+  publisher    = {ACM},
+  doi          = {10.1145/3774904.3792811},
+  eprint       = {2511.06077},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.LG}
+}
+
+@inproceedings{guan2026sequenceo1,
+  author       = {Lin Guan and Jia-Qi Yang and Zhishan Zhao and Jiaqi Huang and Hangyu Wang and Longbin Li and Beichuan Zhang and Haonan Jiang and Jinan Ni and Xiangyu Fan and Xiaowen Li and Ziyao Ren and Yuhang Qi and Xiaolong Zhu and Xuanyuan Luo and Qiwei Chen and Yi Cheng and Lele Yu},
+  title        = {{SequenceO1}: End-to-End Ultra-Long ({100K}) Sequence Modeling in Recommendation with Low-Rank Caching},
+  booktitle    = {Proceedings of the 20th ACM Conference on Recommender Systems (RecSys '26)},
+  year         = {2026},
+  pages        = {1471--1480},
+  publisher    = {ACM},
+  doi          = {10.1145/3773078.3831864},
+  eprint       = {2609.08443},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.IR}
+}
+
+@inproceedings{xia2026transactv2,
+  author       = {Xue Xia and Saurabh Joshi and Kousik Rajesh and Kangnan Li and Yangyi Lu and Nikil Pancha and Dhruvil Badani and Jiajing Xu and Pong Eksombatchai},
+  title        = {{TransAct V2}: Production System for Lifelong User Sequence Modeling at Scale},
+  booktitle    = {Proceedings of the 20th ACM Conference on Recommender Systems (RecSys '26)},
+  year         = {2026},
+  pages        = {1576--1585},
+  publisher    = {ACM},
+  doi          = {10.1145/3773078.3831868},
+  eprint       = {2506.02267},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.IR}
+}
+
+% --- Category C: Adaptive History Management & Data Reduction ---------------
+
+@inproceedings{antaris2021sar,
+  author       = {Stefanos Antaris and Dimitrios Rafailidis},
+  title        = {Sequence Adaptation via Reinforcement Learning in Recommender Systems},
+  booktitle    = {Proceedings of the 15th ACM Conference on Recommender Systems (RecSys '21)},
+  year         = {2021},
+  pages        = {714--718},
+  publisher    = {ACM},
+  doi          = {10.1145/3460231.3478864},
+  eprint       = {2108.01442},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.IR}
+}
+
+@article{rendle2023reducing,
+  author       = {Steffen Rendle and Li Zhang},
+  title        = {On Reducing User Interaction Data for Personalization},
+  journaltitle = {ACM Transactions on Recommender Systems},
+  year         = {2023},
+  volume       = {1},
+  number       = {3},
+  eid          = {14},
+  pages        = {1--28},
+  doi          = {10.1145/3600097}
+}
+
+@article{zhang2026lain,
+  author       = {Zhicheng Zhang and Zhaocheng Du and Jieming Zhu and Jiwei Tang and Fengyuan Lu and Wang Jiaheng and Song-Li Wu and Qianhui Zhu and Jingyu Li and Hai-Tao Zheng and Zhenhua Dong},
+  title        = {Length-Adaptive Interest Network for Balancing Long and Short Sequence Modeling in {CTR} Prediction},
+  journaltitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year         = {2026},
+  volume       = {40},
+  number       = {34},
+  pages        = {28627--28635},
+  doi          = {10.1609/aaai.v40i34.40094},
+  eprint       = {2601.19142},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.AI}
+}
+
+@inproceedings{katariya2026dprec,
+  author       = {Dwipam Katariya and Thomas Caputo and Akshat Shreemali and Juan Manuel Origgi and Nikita Seleznev and Pranab Mohanty and Kalanand Mishra and Nam Nguyen and James Montgomery},
+  title        = {{DP-Rec}: Towards Dynamic Patching for Efficient Long-Sequence Recommendation},
+  booktitle    = {Proceedings of the 20th ACM Conference on Recommender Systems (RecSys '26)},
+  year         = {2026},
+  pages        = {182--191},
+  publisher    = {ACM},
+  doi          = {10.1145/3773078.3831823},
+  eprint       = {2609.32215},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.LG}
+}
+
+% --- Category D: Resource-Aware Inference & Serving Without Retraining ------
+
+@inproceedings{gupta2020deeprecsys,
+  author       = {Udit Gupta and Samuel Hsia and Vikram Saraph and Xiaodong Wang and Brandon Reagen and Gu-Yeon Wei and Hsien-Hsin S. Lee and David Brooks and Carole-Jean Wu},
+  title        = {{DeepRecSys}: A System for Optimizing End-To-End At-Scale Neural Recommendation Inference},
+  booktitle    = {2020 ACM/IEEE 47th Annual International Symposium on Computer Architecture (ISCA)},
+  year         = {2020},
+  pages        = {982--995},
+  publisher    = {IEEE},
+  doi          = {10.1109/ISCA45697.2020.00084}
+}
+
+@inproceedings{gupta2021recpipe,
+  author       = {Udit Gupta and Samuel Hsia and Jeff Zhang and Mark Wilkening and Javin Pombra and Hsien-Hsin S. Lee and Gu-Yeon Wei and Carole-Jean Wu and David Brooks},
+  title        = {{RecPipe}: Co-designing Models and Hardware to Jointly Optimize Recommendation Quality and Performance},
+  booktitle    = {MICRO-54: 54th Annual IEEE/ACM International Symposium on Microarchitecture},
+  year         = {2021},
+  pages        = {870--884},
+  publisher    = {ACM},
+  doi          = {10.1145/3466752.3480127},
+  eprint       = {2105.08820},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.AR}
+}
+
+@inproceedings{zhang2026esp,
+  author       = {Shaobo Zhang and Alice Leung and Yunxiang Ren and Ping Liu and Yuchin Juan and Qianqi Shen and Benjamin Le and Jianqiang Shen and Chengming Jiang and Ko-Cheng Wang and Vidya Krishnamurthy and Caleb Johnson and Fedor Borisyuk and Luke Simon and Jingwei Wu and Wenjing Zhang},
+  title        = {Embedding Subspace Partitioning for Dynamic Multi-Objective Retrieval},
+  booktitle    = {Proceedings of the 20th ACM Conference on Recommender Systems (RecSys '26)},
+  year         = {2026},
+  pages        = {1064--1073},
+  publisher    = {ACM},
+  doi          = {10.1145/3773078.3831892},
+  eprint       = {2609.30601},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.IR}
+}
+
+% --- Category E: Official Datasets & Temporal Evaluation Methodology --------
+
+@inproceedings{gao2022kuairand,
+  author       = {Chongming Gao and Shijun Li and Yuan Zhang and Jiawei Chen and Biao Li and Wenqiang Lei and Peng Jiang and Xiangnan He},
+  title        = {{KuaiRand}: An Unbiased Sequential Recommendation Dataset with Randomly Exposed Videos},
+  booktitle    = {Proceedings of the 31st ACM International Conference on Information \& Knowledge Management (CIKM '22)},
+  year         = {2022},
+  pages        = {3953--3957},
+  publisher    = {ACM},
+  doi          = {10.1145/3511808.3557624}
+}
+
+@inproceedings{gao2022kuairec,
+  author       = {Chongming Gao and Shijun Li and Wenqiang Lei and Jiawei Chen and Biao Li and Peng Jiang and Xiangnan He and Jiaxin Mao and Tat-Seng Chua},
+  title        = {{KuaiRec}: A Fully-observed Dataset and Insights for Evaluating Recommender Systems},
+  booktitle    = {Proceedings of the 31st ACM International Conference on Information \& Knowledge Management (CIKM '22)},
+  year         = {2022},
+  pages        = {540--550},
+  publisher    = {ACM},
+  doi          = {10.1145/3511808.3557220}
+}
+
+@inproceedings{poslavsky2026vklsvd,
+  author       = {Aleksandr Poslavsky and Alexander D'yakonov and Yuriy Dorn and Andrey Zimovnov},
+  title        = {{VK-LSVD}: A Large-Scale Industrial Dataset for Short-Video Recommendation},
+  booktitle    = {Proceedings of the ACM Web Conference 2026 (WWW '26)},
+  year         = {2026},
+  pages        = {8657--8660},
+  publisher    = {ACM},
+  doi          = {10.1145/3774904.3792933},
+  eprint       = {2602.04567},
+  eprinttype   = {arXiv},
+  eprintclass  = {cs.IR}
+}
+
+@inproceedings{zhao2023d2co,
+  author       = {Haiyuan Zhao and Lei Zhang and Jun Xu and Guohao Cai and Zhenhua Dong and Ji-Rong Wen},
+  title        = {Uncovering User Interest from Biased and Noised Watch Time in Video Recommendation},
+  booktitle    = {Proceedings of the 17th ACM Conference on Recommender Systems (RecSys '23)},
+  year         = {2023},
+  pages        = {528--539},
+  publisher    = {ACM},
+  doi          = {10.1145/3604915.3608797}
+}
+
+@article{ji2023leakage,
+  author       = {Yitong Ji and Aixin Sun and Jie Zhang and Chenliang Li},
+  title        = {A Critical Study on Data Leakage in Recommender System Offline Evaluation},
+  journaltitle = {ACM Transactions on Information Systems},
+  year         = {2023},
+  volume       = {41},
+  number       = {3},
+  eid          = {75},
+  pages        = {1--27},
+  doi          = {10.1145/3569930}
+}
+
+@inproceedings{sun2023evaluation,
+  author       = {Aixin Sun},
+  title        = {Take a Fresh Look at Recommender Systems from an Evaluation Standpoint},
+  booktitle    = {Proceedings of the 46th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '23)},
+  year         = {2023},
+  pages        = {2629--2638},
+  publisher    = {ACM},
+  doi          = {10.1145/3539618.3591931}
+}

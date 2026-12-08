@@ -220,3 +220,4 @@ Maintain `EVIDENCE_REGISTRY.md`. For every material scientific claim, record: Cl
 2. Verify layout, typography, cross-references, and actual PDF page count.
 3. Update registries and `PROGRESS.md`.
 4. Report the actual PDF page count, open issues, and decisions needing author approval, then stop.
+

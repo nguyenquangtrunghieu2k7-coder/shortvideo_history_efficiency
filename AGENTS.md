@@ -37,3 +37,4 @@ Before performing **any** planning, writing, plotting, editing, or verification 
    - Verify A4 page geometry, layout readability, and actual PDF page count (target 27–29 pages; hard maximum 30 pages).
    - Update `PROGRESS.md` and the affected registries.
    - Report the page count, unresolved issues, and decisions requiring author input, then **stop and wait** for the next explicit batch instruction.
+
