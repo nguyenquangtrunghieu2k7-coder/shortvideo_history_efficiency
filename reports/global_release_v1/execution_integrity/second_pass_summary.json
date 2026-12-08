@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "trials": 25,
+  "requests": 6400,
+  "errors": 0,
+  "observed_sleep_events": 0,
+  "utc_first_warmup": "2026-12-08T04:10:21.247822+00:00",
+  "utc_last_end": "2026-12-08T04:11:42.716382+00:00",
+  "max_score_delta": 1.1920928955078125e-07,
+  "original_snapshot_of_reports": "302da16",
+  "ledger_sha256": "cf0d7edd1177d491cacd96f8cd76fcf4fb6786a8c6041b1e18407c5ece17e34e",
+  "provenance": {
+    "image_id": "sha256:c9b32e25bb0fcc28820fb0d67efc4e8d2f629c67d336387511d08458408a2fb4",
+    "image_platform": "linux/arm64",
+    "image_manifests": [],
+    "snapshot_id": "b69bcdb96caf49bab627a1ce580c002c",
+    "checkpoint_sha256": "92e5b1da3385295b650eea592bb1e0107a9a17bb554c050eec8232b6a42c3449",
+    "docker": "29.9.3",
+    "compose": "5.7.1",
+    "host": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "hardware": "Mac16,8",
+    "host_logical_cpus": 12,
+    "host_memory_bytes": 25769803776,
+    "limit_cpus": 2,
+    "limit_memory_bytes": 6442450944,
+    "workload_sha256": "63ef926e35445b3155b7c19e001a128b96a9dc4830d68bcf43ffc51a3d489196",
+    "workload_examples": 256,
+    "ranker_protocol": "Global release; same frozen keyed membership",
+    "parity_tolerance": 2e-05
+  }
+}

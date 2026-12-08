@@ -1,0 +1,337 @@
+{
+  "scope": "Previously trained local dataset-specific artifacts",
+  "datasets": [
+    {
+      "dataset": "KuaiRec 2.0 big matrix",
+      "label": "repeat-watch proxy",
+      "git_ref": "research/kuairec-generalization",
+      "git_commit": "678188c71582ed9f4dc47cc93f75df79eba56ea2",
+      "snapshot_id": "5efe103f181f4aee8e3877c8e6c70aff",
+      "snapshot_manifest_sha256": "1e5cf0ff6ad5bd8d6779d7332781f02d01ac33c844bf25146b9485f64bb632da",
+      "checkpoint_sha256": "27f0c044be1a169003b35adb9292e97e8bbbcb7074a1eeaec8e9b39729b710eb",
+      "vocabulary_sha256": "e4cec32541f370d4f2f3e12968e80c55d437ff7d402e80266df21cdd746ffa0b",
+      "examples": {
+        "train_requests": 30118,
+        "validation_requests": 6454,
+        "test_requests": 6455,
+        "positive_rate": 0.06940356312935708
+      },
+      "training": {
+        "adapter_sha256": "822bc812333d6d551a81666d8faff0cdde542e9216e0b49ee6847209aca30df4",
+        "trainer_sha256": "d6a1892a8b740b69ff34917e3c0bbc02c1e5c7278bcc6b201c30adb1060624b2",
+        "ranker_sha256": "5dcd61a64e3b0dcdaede496309042eb118540ea8dba9a766bf1641b2707a676b",
+        "behavior_sha256": "a1dbebcaaf96e17d36535aa9c86206d74af25f23f7c723e5fe78f05c8249ac0b",
+        "epochs": 12,
+        "batch_size": 32,
+        "seed": 42,
+        "behavior": true,
+        "distill": false
+      },
+      "quality": {
+        "fixed50": {
+          "auc": 0.5774723016599681,
+          "gauc": 0.5355871474803513,
+          "bce": 0.39715701057312736,
+          "mean_k": 50.0,
+          "mean_bytes": 800.0
+        },
+        "full": {
+          "auc": 0.5886283710670883,
+          "gauc": 0.5372727673005064,
+          "bce": 0.37468771103343784,
+          "mean_k": 1637.7766072811773,
+          "mean_bytes": 26204.425716498838
+        },
+        "global_q0.9": {
+          "auc": 0.5767023665842232,
+          "gauc": 0.5422185496734733,
+          "bce": 0.3946952010873263,
+          "mean_k": 99.9982958946553,
+          "mean_bytes": 1599.9727343144848
+        },
+        "extra_trees_q0.9": {
+          "auc": 0.587118413933744,
+          "gauc": 0.5165628946488863,
+          "bce": 0.3761112959785915,
+          "mean_k": 98.34577846630519,
+          "mean_bytes": 4045.3428350116187
+        }
+      },
+      "comparisons": {
+        "fixed50_vs_full": {
+          "delta_auc": -0.011156069407120217,
+          "user_cluster_ci95": [
+            -0.01916199501780066,
+            -0.003657252654098793
+          ]
+        },
+        "global_q90_vs_full": {
+          "delta_auc": -0.011926004482865071,
+          "user_cluster_ci95": [
+            -0.01888141662406439,
+            -0.005259907951917809
+          ]
+        },
+        "extra_trees_q90_vs_global": {
+          "delta_auc": 0.01041604734952073,
+          "user_cluster_ci95": [
+            -0.0006434834957821928,
+            0.021348422389862197
+          ]
+        }
+      },
+      "native_http_requests": 7680,
+      "native_scope": "Local raw Global Policy only; not contextual serving, calibrated serving, Docker, or cloud; snapshot contains test histories only",
+      "native_gates": {
+        "parity": true,
+        "single_lookup": true,
+        "policy_reload": true,
+        "invalid_policy_fallback": true,
+        "authorization": true,
+        "override_rejection": true,
+        "hard_caps": true
+      },
+      "snapshot_contract_fields": [
+        "contract",
+        "snapshot_id"
+      ],
+      "limitations": [
+        "Warm-item targets only; cold-item exclusion reported.",
+        "Observed exposure replay, not randomized exposure or small-matrix protocol.",
+        "Prior validation/test exposures are available only after their timestamps; no labels in history.",
+        "Label is repeat-watch proxy, not KuaiRand long_view.",
+        "Single trained checkpoint; no new specialist-model comparison.",
+        "M4 training protocol reused including variable history operators.",
+        "Original action grid only; no new model search.",
+        "Average precision is reported as AUPRC.",
+        "Expected cost excludes selector CPU and RPC overhead.",
+        "Mixtures matched on validation, not necessarily test; seed variation is not a confidence interval.",
+        "Checkpoint selection and calibration reuse validation; KuaiRec test not used for policy selection.",
+        "No serving measurements in this offline report."
+      ]
+    },
+    {
+      "dataset": "VK-LSVD up0.001_ip0.001 weeks 20-25",
+      "label": "watch time \u226510 seconds",
+      "git_ref": "research/vklsvd-generalization",
+      "git_commit": "dbe9655f40a2cf9f24ae566a3cabe312e076b55d",
+      "snapshot_id": "d464de9f9db145ca893ddaa6785afcc3",
+      "snapshot_manifest_sha256": "3b6341778f692fe81bca01c2bf76eddf7c3997007e075cd6cf116334858fc370",
+      "checkpoint_sha256": "a744996c2c3d0d7dcf12dfdc7c62fcceed31d556e1f82ced77883981f61666bb",
+      "vocabulary_sha256": "261d58571bf7207de379d22c11b006fd98ee8b58cba82e21e154f2dc3f20c67b",
+      "examples": {
+        "train_requests": 30118,
+        "validation_requests": 6454,
+        "test_requests": 6455,
+        "positive_rate": 0.4113090627420604
+      },
+      "training": {
+        "adapter_sha256": "8ce753de2ea06dcff9661168a28b32378b672c2076a238c4ac5c3fad3d177bc1",
+        "trainer_sha256": "d6a1892a8b740b69ff34917e3c0bbc02c1e5c7278bcc6b201c30adb1060624b2",
+        "ranker_sha256": "5dcd61a64e3b0dcdaede496309042eb118540ea8dba9a766bf1641b2707a676b",
+        "behavior_sha256": "a1dbebcaaf96e17d36535aa9c86206d74af25f23f7c723e5fe78f05c8249ac0b",
+        "epochs": 12,
+        "batch_size": 32,
+        "seed": 42,
+        "behavior": true,
+        "distill": false
+      },
+      "quality": {
+        "fixed50": {
+          "auc": 0.6019454356229557,
+          "gauc": 0.5954184532316976,
+          "bce": 0.6612247454652233,
+          "mean_k": 49.9993803253292,
+          "mean_bytes": 799.9900852052672
+        },
+        "full": {
+          "auc": 0.616639310139756,
+          "gauc": 0.5827378116563444,
+          "bce": 0.658556979995205,
+          "mean_k": 894.9013168086755,
+          "mean_bytes": 14318.421068938807
+        },
+        "global_q0.9": {
+          "auc": 0.6019454356229557,
+          "gauc": 0.5954184532316976,
+          "bce": 0.6612247454652233,
+          "mean_k": 49.9993803253292,
+          "mean_bytes": 799.9900852052672
+        },
+        "extra_trees_q0.9": {
+          "auc": 0.6157704926157201,
+          "gauc": 0.5797205018262666,
+          "bce": 0.6586245733373587,
+          "mean_k": 29.550580945003873,
+          "mean_bytes": 1838.4780790085206
+        }
+      },
+      "comparisons": {
+        "fixed50_vs_full": {
+          "delta_auc": -0.014693874516800376,
+          "user_cluster_ci95": [
+            -0.01949311083980721,
+            -0.010359252475054738
+          ]
+        },
+        "global_q90_vs_full": {
+          "delta_auc": -0.014693874516800376,
+          "user_cluster_ci95": [
+            -0.01949311083980721,
+            -0.010359252475054738
+          ]
+        },
+        "extra_trees_q90_vs_global": {
+          "delta_auc": 0.013825056992764484,
+          "user_cluster_ci95": [
+            0.006990251386104693,
+            0.021033332577341465
+          ]
+        }
+      },
+      "native_http_requests": 7680,
+      "native_scope": "Local raw Global Policy only; not contextual serving, calibrated serving, Docker, or cloud; snapshot contains test histories only",
+      "native_gates": {
+        "parity": true,
+        "single_lookup": true,
+        "policy_reload": true,
+        "invalid_policy_fallback": true,
+        "authorization": true,
+        "override_rejection": true,
+        "hard_caps": true
+      },
+      "snapshot_contract_fields": [
+        "contract",
+        "snapshot_id"
+      ],
+      "limitations": [
+        "Popular-user/item official subset; six weeks only; not representative of all VK.",
+        "Warm-item targets only; cold-item exclusion reported.",
+        "Official validation week divided into two ordered halves, not the official test benchmark.",
+        "Row order is documented chronological; exact timestamps and ties unavailable. time_ms is a compatibility ordinal, not a real timestamp.",
+        "Prior exposures enter history by row order; no labels in history.",
+        "Absolute ten-second watch threshold is a distinct engagement proxy, not KuaiRand or KuaiRec label.",
+        "Single trained checkpoint; no new specialist-model comparison.",
+        "M4 training protocol reused including variable history operators.",
+        "Original action grid only; no new model search.",
+        "Average precision is reported as AUPRC.",
+        "Expected cost excludes selector CPU and RPC overhead.",
+        "Mixtures matched on validation, not necessarily test; seed variation is not a confidence interval.",
+        "Checkpoint selection and calibration reuse validation; test not used for policy selection.",
+        "No serving measurements in this offline report."
+      ]
+    },
+    {
+      "dataset": "WeChat D2Co days 1-14",
+      "label": "watch ratio \u22650.8",
+      "git_ref": "research/wechat-generalization",
+      "git_commit": "d51c41d6cded904eea4a80f844dc0aaeb50f1740",
+      "snapshot_id": "41485f06149146cfb7431d9e60de7dae",
+      "snapshot_manifest_sha256": "bcfc620f035426dd2e6718b96d847173869a67108e5b6d3fd9175e2050b253e5",
+      "checkpoint_sha256": "09b44bdaf644c82bb9cf3b21c9171c0c1e886855de043745f691c8d0aa34b698",
+      "vocabulary_sha256": "244ac4646feeaf87dc389814f8142b8725c512bf715f8e2ace68f696c76ddca8",
+      "examples": {
+        "train_requests": 30118,
+        "validation_requests": 6454,
+        "test_requests": 6455,
+        "positive_rate": 0.4844306738962045
+      },
+      "training": {
+        "adapter_sha256": "80c1f160e2916c89d7e1e47a113abd40592c71ecd5d649c7b63f15e07045c2ca",
+        "trainer_sha256": "d6a1892a8b740b69ff34917e3c0bbc02c1e5c7278bcc6b201c30adb1060624b2",
+        "ranker_sha256": "5dcd61a64e3b0dcdaede496309042eb118540ea8dba9a766bf1641b2707a676b",
+        "behavior_sha256": "a1dbebcaaf96e17d36535aa9c86206d74af25f23f7c723e5fe78f05c8249ac0b",
+        "epochs": 12,
+        "batch_size": 32,
+        "seed": 42,
+        "behavior": true,
+        "distill": false
+      },
+      "quality": {
+        "fixed50": {
+          "auc": 0.5989233236882241,
+          "gauc": 0.5201056652169064,
+          "bce": 0.6774431151381192,
+          "mean_k": 47.32935708752905,
+          "mean_bytes": 757.2697134004648
+        },
+        "full": {
+          "auc": 0.604149065751765,
+          "gauc": 0.5156769265083082,
+          "bce": 0.6759928831158153,
+          "mean_k": 332.9154144074361,
+          "mean_bytes": 5326.646630518978
+        },
+        "global_q0.9": {
+          "auc": 0.5989233236882241,
+          "gauc": 0.5201056652169064,
+          "bce": 0.6774431151381192,
+          "mean_k": 47.32935708752905,
+          "mean_bytes": 757.2697134004648
+        },
+        "extra_trees_q0.9": {
+          "auc": 0.5966627992700057,
+          "gauc": 0.5221743615478978,
+          "bce": 0.6788849824830037,
+          "mean_k": 53.24802478698683,
+          "mean_bytes": 1373.9451587916344
+        }
+      },
+      "comparisons": {
+        "fixed50_vs_full": {
+          "delta_auc": -0.0052257420635408725,
+          "user_cluster_ci95": [
+            -0.010230765393085118,
+            -0.0006550605139595102
+          ]
+        },
+        "global_q90_vs_full": {
+          "delta_auc": -0.0052257420635408725,
+          "user_cluster_ci95": [
+            -0.010230765393085118,
+            -0.0006550605139595102
+          ]
+        },
+        "extra_trees_q90_vs_global": {
+          "delta_auc": -0.002260524418218446,
+          "user_cluster_ci95": [
+            -0.007704397127010121,
+            0.0039626058834154095
+          ]
+        }
+      },
+      "native_http_requests": 7680,
+      "native_scope": "Local raw Global Policy only; not contextual serving, calibrated serving, Docker, or cloud; snapshot contains test histories only",
+      "native_gates": {
+        "parity": true,
+        "single_lookup": true,
+        "policy_reload": true,
+        "invalid_policy_fallback": true,
+        "authorization": true,
+        "override_rejection": true,
+        "hard_caps": true
+      },
+      "snapshot_contract_fields": [
+        "contract",
+        "snapshot_id"
+      ],
+      "limitations": [
+        "D2Co WeChat preprocessed exposure dataset, not original full platform logs.",
+        "Day-level ordering only; same-day exposures excluded and prior within-day order approximated by deterministic video hash.",
+        "time_ms encodes relative day, not real timestamp.",
+        "Warm-item targets only; cold-item exclusion reported.",
+        "Prior observed exposures enter histories without labels.",
+        "Watch ratio >= 0.8 is a distinct engagement proxy; no aggregate watch statistics used.",
+        "Conflicting same-user/day/item binary labels removed; agreeing duplicate keys collapsed.",
+        "Single trained checkpoint; no new specialist-model comparison.",
+        "M4 training protocol reused including variable history operators.",
+        "Original action grid only; no new model search.",
+        "Average precision is reported as AUPRC.",
+        "Expected cost excludes selector CPU and RPC overhead.",
+        "Mixtures matched on validation, not necessarily test; seed variation is not a confidence interval.",
+        "Checkpoint selection and calibration reuse validation; test not used for policy selection.",
+        "No serving measurements in this offline report."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "selected": {
+    "m4": "behavior",
+    "m5": "extra_trees",
+    "m6": "m5_extra_trees"
+  },
+  "hashes": {
+    "reports/m4_research_v3/behavior.pt": "92e5b1da3385295b650eea592bb1e0107a9a17bb554c050eec8232b6a42c3449",
+    "reports/m4_research_v3/int8.joblib": "da282fc0800a3ec31c80d022befff1716756e239f17c71bf446ef7fd0b5dbe8c",
+    "reports/m5_release_v1/selector.joblib": "99da2f14356de4944c3653085eadd20c21a05c8ad9b2e5c91d4e9270f98a3db6",
+    "reports/m6_selector_v1/selector_alternatives.joblib": "a10136dbbecafcd0532b8dd43b6068764deec8bef36549e78b9bc0972f1f2bf7",
+    "reports/m6_selector_v1/selected_actions.npz": "0abee101aa265c56b6c857e2369d51bceaf5f5714562ace6f5d95cd8760ed042",
+    "reports/m5_release_v1/predictions.npz": "2af4536515df36395e90ba1f8687fbcea894767b42012298e4737382a570dfa9",
+    "reports/global_release_v1/calibration.json": "562517985c1fc7fdea5809b0655c5765b9990a1137ba5c8c0e2a09cfc3b543e6",
+    "reports/global_release_v1/compiled_plans.json": "bbf6ffc72bb2c693432932eb4483bfe14a4acf01c0f06d93a120d7f9e8714fc2",
+    "reports/global_release_v1/runtime/snapshots/b69bcdb96caf49bab627a1ce580c002c/manifest.json": "34b7ddd7cb3159e7dfb722567e66931ccc976058f978e1ee6f86102ad20c560a"
+  }
+}

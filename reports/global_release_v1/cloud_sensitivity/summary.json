@@ -257,7 +257,8 @@
   ],
   "execution_integrity": {
     "report": "../EXECUTION_INTEGRITY.md",
-    "original_trials_replaced": 16,
-    "retained_trials_with_uncertain_overlap": 25
+    "original_trials_replaced": 41,
+    "retained_trials_with_uncertain_overlap": 0,
+    "subsequent_validation": "../execution_integrity/second_pass_summary.json"
   }
 }

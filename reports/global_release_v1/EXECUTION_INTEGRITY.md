@@ -1,5 +1,11 @@
 # Global benchmark execution integrity
 
+## Subsequent replacement of all 25 timing-uncertain trials
+
+The targeted follow-up replayed the exact 25 previously retained `local_direct` keys, with the original 256-example workload, ordered trials, policies, revisions, resource limits and compatible recommender image. All **6,400** replacement requests passed score and retrieval gates. Each replacement window was checked against the macOS power log and had zero observed sleep events. The Cloud aggregate now contains **41** authorized replacements across the two passes and **zero** remaining audit-flagged rows. The original 41 measurements are archived alongside both sets of replacements. The four other environments and the first 16 replacements remain intact. [Second-pass evidence](execution_integrity/second_pass_summary.json) · [Complete original rows](execution_integrity/original_trials.csv) · [Replacement windows](execution_integrity/replacement_windows.csv)
+
+The following sections document the first-pass audit and its historical limitations.
+
 ## Sleep and wake timeline
 
 Times are December 8, 2026, in Vietnam time (UTC+07:00).
