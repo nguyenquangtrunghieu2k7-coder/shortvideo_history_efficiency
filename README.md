@@ -8,9 +8,14 @@ Research reference implementation for reducing the history-processing cost of sh
 - [Interactive research dashboard](dashboard/README.md)
 - [Global release results](reports/global_release_v1/REPORT.md) and [Docker smoke evidence](reports/global_release_v1/docker_smoke.txt)
 - [Docker and Cloud Sensitivity benchmark results](reports/global_release_v1/BENCHMARK_RESULTS.md)
+- [Scientific evaluation and evidence coverage](reports/global_release_v1/scientific_evaluation/SCIENTIFIC_EVALUATION.md)
 - [Experiment catalog](reports/README.md)
 - [Source and research map](docs/REPOSITORY_MAP.md)
 - [Historical material and artifact recovery](docs/history/README.md)
+
+## Scientific evaluation
+
+The scientific evaluation verifies the KuaiRand history contract, documents a discrepancy between the chronological split metadata and the keys consumed by the frozen ranker, and compares 125 cached policy configurations on 6,455 paired examples. Treat the quality estimates as exploratory. The report includes vector figures and lists the remaining full-test replay, load and storage experiments. [Scientific evaluation](reports/global_release_v1/scientific_evaluation/SCIENTIFIC_EVALUATION.md)
 
 ## Research dashboard
 

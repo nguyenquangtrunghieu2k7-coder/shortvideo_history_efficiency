@@ -5,6 +5,7 @@ Use the final Global results for the current architecture. Upstream experiments 
 | Group | Evidence | Reproduction entrypoint |
 | --- | --- | --- |
 | Final Global policy | [global_release_v1/](global_release_v1/) | `python -m src.integration.global_release` |
+| Global scientific evaluation | [Dataset audit, policy comparison and Pareto analysis](global_release_v1/scientific_evaluation/SCIENTIFIC_EVALUATION.md) | `python -m scripts.scientific_dataset`, `python -m scripts.scientific_policy`, `python -m scripts.scientific_figures` |
 | Frozen M4 ranker, storage and Bloom ablation | [m4_research_v3/](m4_research_v3/) | `python -m src.integration.m4_release` |
 | M5 learned selector | [m5_release_v1/](m5_release_v1/) | `python -m src.integration.m5_selector_experiment` |
 | Bloom membership and join | [experiments/bloom/](experiments/bloom/) | `python scripts/benchmark_membership_only.py`, `python scripts/benchmark_bloom_join.py`, `python scripts/visualize_bloom_results.py` |
