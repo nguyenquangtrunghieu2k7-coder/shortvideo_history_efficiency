@@ -6,6 +6,7 @@ Research reference implementation for reducing the history-processing cost of sh
 
 - [Global deployment and reproducibility](deploy/global/README.md)
 - [Global release results](reports/global_release_v1/REPORT.md) and [Docker smoke evidence](reports/global_release_v1/docker_smoke.txt)
+- [Docker and Cloud Sensitivity benchmark results](reports/global_release_v1/BENCHMARK_RESULTS.md)
 - [Experiment catalog](reports/README.md)
 - [Source and research map](docs/REPOSITORY_MAP.md)
 - [Historical material and artifact recovery](docs/history/README.md)
@@ -64,11 +65,11 @@ The runtime, data, model binaries and credentials are not distributed with this 
 | --- | --- |
 | Native Global HTTP, caps, parity, reload and authorization | Recorded PASS |
 | Global Docker | Recorded single-request smoke PASS (2026-11-27) |
-| Full Global Docker load benchmark | Runner implemented; real-runtime execution pending |
-| Global cloud sensitivity | Global RPC lab implemented; real-runtime execution pending |
+| Full Global Docker load benchmark | PASS on 41,472 measured requests |
+| Global cloud sensitivity | PASS on 80,640 measured requests across five controlled environments |
 | Actual cloud deployment / billing | Not established |
 
-The native report and summary are original outputs of the native gate, so their Docker-pending flag is historical; the subsequent smoke evidence is separate. The reused KuaiRand test results are exploratory, not independent prospective evaluation. Logical bytes, linear MACs and measured local latency are distinct metrics and do not constitute cloud billing measurements.
+The native report and summary are original outputs of the native gate, so their Docker-pending flag is historical; the smoke and full Docker runs have separate reports. The reused KuaiRand test results are exploratory, not independent prospective evaluation. Logical bytes, linear MACs and measured local latency are distinct metrics and do not constitute cloud billing measurements.
 
 ## Historical reproducibility
 
@@ -76,4 +77,4 @@ This branch is a layout/documentation cleanup of [the previous main snapshot](ht
 
 ## Global benchmark suites
 
-See [benchmark protocol](deploy/global/BENCHMARKS.md). The Docker suite exercises the canonical Global service; the cloud suite uses the same engine with a separate bounded-recent storage RPC and controlled link delays. Neither suite retrains the model. No new performance results are claimed until the real-runtime gates pass.
+See [benchmark protocol](deploy/global/BENCHMARKS.md). The Docker suite exercises the canonical Global service; the cloud suite uses the same engine with a separate bounded-recent storage RPC and controlled link delays. Both suites replay the frozen workload and check every score against the cached predictions. [Recorded results](reports/global_release_v1/BENCHMARK_RESULTS.md).

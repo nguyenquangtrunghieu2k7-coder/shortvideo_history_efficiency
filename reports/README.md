@@ -12,13 +12,13 @@ Use the final Global results for the current architecture. Upstream experiments 
 | Scheduled history windows | [experiments/scheduled_window/](experiments/scheduled_window/) | `src.integration.scheduled_window_*`, `plot_scheduled_window_results` |
 | Policy refresh and resource Pareto | [experiments/policy_refresh/](experiments/policy_refresh/) | `src.integration.policy_refresh_matrix`, `benchmark_policy_refresh_resources`, `analyze_policy_refresh_decision`, `plot_policy_refresh_resource_pareto` |
 
-M4, M5 and Global directories retain their existing names because release builders and runtime provenance checks use them. M6 cache, native data, model weights and signed snapshots are external/generated inputs. The M5 network sensitivity script is `src.integration.m5_cloud_lab`, not a Global benchmark; no tracked Global cloud result is claimed.
+M4, M5 and Global directories retain their existing names because release builders and runtime provenance checks use them. M6 cache, native data, model weights and signed snapshots are external/generated inputs. The M5 network sensitivity script is `src.integration.m5_cloud_lab`. Global uses the deployment benchmark runner described below.
 
 The grouped reports and figures were moved byte-for-byte. Absolute paths in historical measurement metadata describe the original run. Generated runtime and private data must stay out of Git.
 
-## New Global serving benchmark families
+## Global serving benchmarks
 
-- `global_release_v1/docker_benchmark/`: canonical local Docker serving, matched Global profiles and fixed baselines.
-- `global_release_v1/cloud_sensitivity/`: actual container HTTP with controlled storage RPC delays, not measured public-cloud results.
+- The [Docker suite](global_release_v1/docker_benchmark/summary.json) measures canonical local Docker serving with matched Global profiles and fixed baselines.
+- The [Cloud Sensitivity suite](global_release_v1/cloud_sensitivity/summary.json) measures container HTTP across five local environments with controlled storage RPC delays.
 
-Both are generated only by successful runs (see [protocol](../deploy/global/BENCHMARKS.md)). Do not commit the private workload or runtime. A RUNNING summary is not passing evidence.
+The recorded runs have PASS summaries. Keep the private workload and runtime outside Git. [Measured results](global_release_v1/BENCHMARK_RESULTS.md) · [Protocol](../deploy/global/BENCHMARKS.md).

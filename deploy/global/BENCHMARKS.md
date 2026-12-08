@@ -95,8 +95,27 @@ HTTP/TCP/TLS framing. Logical bytes are not physical IO. Remote storage
 has its own CPU and memory allowance; total resources are not matched
 between local and remote deployments. Model lock serializes inference.
 No measured cloud price, energy, autoscaling, or production guarantee.
-The real-runtime full benchmarks have not yet been executed in this branch.
+Both full suites passed on the frozen runtime. [Measured results](../../reports/global_release_v1/BENCHMARK_RESULTS.md).
 
-### Docker policy reload permissions
+### Docker policy reload
 
 The isolated benchmark policy directory and its non-secret JSON are given explicit read permissions (0755/0644), independent of host umask. Atomic policy publishing preserves existing read permissions; a newly created policy remains private (0600). The malformed/recovery gates also preserve permissions, so they test parsing/revision fallback rather than accidentally changing readability. The original runtime and credentials are not chmod'ed. On failure the runner prints recommender logs before removing its containers.
+
+On Docker Desktop, an immediate request after host-side atomic replacement
+reproduced `FileNotFoundError: [Errno 2] No such file or directory:
+'/benchmark-policy/business.json'` in `PolicyStore.get()`, which retained
+revision 1. The running container had a read-only directory bind at
+`/benchmark-policy`. Host and container reported the same JSON and 0644
+file mode before replacement and again when the file became visible after
+replacement:
+
+| Observation | Revision | SHA-256 on host and in container |
+| --- | ---: | --- |
+| Before replacement | 1 | `35caf8d2e534e1075bceaf31f979f93a03288cb563c42b5afa4529997ab97101` |
+| After replacement propagated | 2 | `6fe311676eee05e05e13a34f1e3d4da8655e6a6a0af3e069767508ff8db8d741` |
+
+The runner waits for the host file's SHA-256 to match the bytes visible in
+the recommender container after each replacement, including the deliberately
+malformed update. A timeout fails the run. The service still discovers and
+validates the policy on its next request. The visibility check runs before
+warm-up and measurement.

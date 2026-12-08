@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "environment": "remote_moderate",
+  "suite": "cloud",
+  "snapshot_id": "b69bcdb96caf49bab627a1ce580c002c",
+  "checkpoint_sha256": "92e5b1da3385295b650eea592bb1e0107a9a17bb554c050eec8232b6a42c3449",
+  "workload_sha256": "63ef926e35445b3155b7c19e001a128b96a9dc4830d68bcf43ffc51a3d489196",
+  "sample": 256,
+  "workers": [
+    1,
+    4,
+    8
+  ],
+  "repeats": 3,
+  "profiles": [
+    "q0.9",
+    "budget_30",
+    "budget_50",
+    "cap50",
+    "fixed_0",
+    "fixed_50",
+    "fixed_2048"
+  ],
+  "requests": 16128,
+  "errors": 0,
+  "max_score_delta": 1.1920928955078125e-07,
+  "gates": [
+    "cached_score_parity",
+    "deterministic_k",
+    "single_lookup",
+    "zero_summary",
+    "hard_caps",
+    "policy_reload",
+    "invalid_policy_fallback",
+    "recovery",
+    "authorization",
+    "override_rejection",
+    "missing_history"
+  ],
+  "rtt_ms": 2.0,
+  "mbps": 100.0,
+  "scope": "Closed-loop HTTP; median of trial metrics; no measured cloud billing or production SLA.",
+  "image_id": "sha256:c9b32e25bb0fcc28820fb0d67efc4e8d2f629c67d336387511d08458408a2fb4",
+  "image_platform": "linux/arm64",
+  "storage_image_id": "sha256:c317cf8c48b881a9f4cf585a629509813536e357775e4e4d7463614988e77c41"
+}

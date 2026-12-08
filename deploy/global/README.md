@@ -48,8 +48,7 @@ nominal K caps. Only the operator can update policy; clients cannot override.
 Smoke fixture assumes initial revision-1 policy; run before editing it.
 Manifest records initial package state; policy is intentionally mutable.
 The HTTP server is loopback-only on host, not internet-facing production.
-No cloud deployment or Docker certification is claimed until verified.
 
 ## Full benchmark and cloud sensitivity
 
-See [BENCHMARKS.md](BENCHMARKS.md). These new suites are separate from the historical native gate and single-request Docker smoke. Their execution on the frozen real-data runtime is pending; they do not rewrite the original evidence.
+Both full suites passed on the frozen runtime. The Cloud Sensitivity suite used five controlled storage environments in local Docker. [Benchmark protocol](BENCHMARKS.md) · [Measured results](../../reports/global_release_v1/BENCHMARK_RESULTS.md).

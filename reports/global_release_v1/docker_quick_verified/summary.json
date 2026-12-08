@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "suite": "docker",
+  "git_commit": "3626200e67ba17c15b32749787ae910d7cdf8f27",
+  "host": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "docker_version": "29.9.3",
+  "compose_version": "5.7.1",
+  "snapshot_id": "b69bcdb96caf49bab627a1ce580c002c",
+  "checkpoint_sha256": "92e5b1da3385295b650eea592bb1e0107a9a17bb554c050eec8232b6a42c3449",
+  "workload_sha256": "2dafcf8f34837e7f9c0684cb6c92cb7a415a4b755cd54291c72392066f99de6f",
+  "recommendation_cpus": 2,
+  "recommendation_memory": "6g",
+  "remote_storage_cpus": 2,
+  "remote_storage_memory": "2g",
+  "scenarios": [
+    {
+      "status": "PASS",
+      "environment": "local_direct",
+      "suite": "docker",
+      "snapshot_id": "b69bcdb96caf49bab627a1ce580c002c",
+      "checkpoint_sha256": "92e5b1da3385295b650eea592bb1e0107a9a17bb554c050eec8232b6a42c3449",
+      "workload_sha256": "2dafcf8f34837e7f9c0684cb6c92cb7a415a4b755cd54291c72392066f99de6f",
+      "sample": 16,
+      "workers": [
+        1
+      ],
+      "repeats": 1,
+      "profiles": [
+        "q0",
+        "q0.25",
+        "q0.75",
+        "q0.5",
+        "q0.9",
+        "q0.95",
+        "q0.99",
+        "q1",
+        "budget_5",
+        "budget_10",
+        "budget_20",
+        "budget_30",
+        "budget_50",
+        "budget_100",
+        "cap50",
+        "fixed_0",
+        "fixed_50",
+        "fixed_2048"
+      ],
+      "requests": 288,
+      "errors": 0,
+      "max_score_delta": 1.1920928955078125e-07,
+      "gates": [
+        "cached_score_parity",
+        "deterministic_k",
+        "single_lookup",
+        "zero_summary",
+        "hard_caps",
+        "policy_reload",
+        "invalid_policy_fallback",
+        "recovery",
+        "authorization",
+        "override_rejection",
+        "missing_history"
+      ],
+      "rtt_ms": 0.0,
+      "mbps": null,
+      "scope": "Closed-loop HTTP; median of trial metrics; no measured cloud billing or production SLA.",
+      "image_id": "sha256:a4442951738f41bf8fd5b02185fa1d6cd8d22b6214e57fcd0cf30dbde8bcf4a2",
+      "image_platform": "linux/arm64"
+    }
+  ],
+  "requests": 288,
+  "errors": 0,
+  "max_score_delta": 1.1920928955078125e-07,
+  "limitations": [
+    "Actual local Docker HTTP; no actual cloud deployment.",
+    "Remote storage runs as a separate container; startup still validates local signed snapshot.",
+    "Injected delay is RTT plus actual JSON request/response body bytes divided by link rate.",
+    "Per-flow delay, not shared congestion; excludes HTTP/TCP/TLS framing.",
+    "Closed-loop clients, median of trial quantiles, model lock serializes inference.",
+    "Remote scenario adds a separately limited storage container; not equal-total-hardware comparison.",
+    "No cloud billing, energy or production SLA inference."
+  ]
+}
