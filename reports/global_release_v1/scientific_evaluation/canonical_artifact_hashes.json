@@ -10,6 +10,8 @@
     "reports/m5_release_v1/selector.joblib": "99da2f14356de4944c3653085eadd20c21a05c8ad9b2e5c91d4e9270f98a3db6",
     "reports/m6_selector_v1/selector_alternatives.joblib": "a10136dbbecafcd0532b8dd43b6068764deec8bef36549e78b9bc0972f1f2bf7",
     "reports/m6_selector_v1/selected_actions.npz": "0abee101aa265c56b6c857e2369d51bceaf5f5714562ace6f5d95cd8760ed042",
+    "reports/m6_selector_v1/frozen_selection.json": "be3f0f02b7f18353658ad52b2701c5bc1a710dc082ec7d8a093afdbddf160a56",
+    "reports/m5_release_v1/frozen_plan.json": "7a1d2818ed757fd0aab992270f6757ad2d0f5b995670a344b385c241fe11d8f3",
     "reports/m5_release_v1/predictions.npz": "2af4536515df36395e90ba1f8687fbcea894767b42012298e4737382a570dfa9",
     "reports/global_release_v1/calibration.json": "562517985c1fc7fdea5809b0655c5765b9990a1137ba5c8c0e2a09cfc3b543e6",
     "reports/global_release_v1/compiled_plans.json": "bbf6ffc72bb2c693432932eb4483bfe14a4acf01c0f06d93a120d7f9e8714fc2",

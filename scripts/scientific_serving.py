@@ -322,6 +322,7 @@ def offered(s, rows, profile, workers, rate, duration, capacity):
                 completed.append(result)
 
     offered_count = 0
+    scheduler_lag = []
     max_queue = 0
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(consume) for _ in range(workers)]
@@ -337,6 +338,7 @@ def offered(s, rows, profile, workers, rate, duration, capacity):
                 delay = due-time.perf_counter()
                 if delay > 0:
                     time.sleep(delay)
+                scheduler_lag.append(max(0., (time.perf_counter()-due)*1000))
                 try:
                     pending.put_nowait((rows[offered_count % len(rows)], due))
                     max_queue = max(max_queue, pending.qsize())
@@ -368,6 +370,8 @@ def offered(s, rows, profile, workers, rate, duration, capacity):
         "achieved_rps_during_offering": sum("response" in r and r["ended"] < horizon for r in completed)/duration,
         "completed_after_offering": sum("response" in r and r["ended"] >= horizon for r in completed),
         "max_queue": max_queue, "queue_capacity": capacity, "bins": bins,
+        "scheduler_lateness_p95_ms": bench.quantile(scheduler_lag, .95),
+        "scheduler_lateness_max_ms": max(scheduler_lag),
     }
 
 
@@ -383,8 +387,9 @@ def load_trials(group, device, provenance, duration):
         trials = [x for x in previous["trials"].values() if x["profile"] == p and x["status"] == "PASS"]
         rates = {w: statistics.median(x["rps"] for x in trials if x["workers"] == w) for w in (8, 16, 32)}
         ceiling = max(rates.values())
-        if group == "offered_load":
-            offered_rates = [(factor, round(ceiling*factor, 2)) for factor in (.6, .85, 1., 1.15)]
+        if group in ("offered_load", "offered_limit"):
+            grid = (.6, .85, 1., 1.15) if group == "offered_load" else (1.5, 2.)
+            offered_rates = [(factor, round(ceiling*factor, 2)) for factor in grid]
         else:
             expired = json.loads((OUT/"offered_load.json").read_text())
             feasible = [t for t in expired["trials"].values() if t["profile"] == p and t["dropped"] == 0
@@ -478,13 +483,13 @@ def controls(kind, s, provenance):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", choices=["diversity", "concurrency", "cloud_replacements", "offered_load", "sustained"])
+    parser.add_argument("group", choices=["diversity", "concurrency", "cloud_replacements", "offered_load", "offered_limit", "sustained"])
     parser.add_argument("--duration", type=float)
     args = parser.parse_args()
     is_cloud = args.group == "cloud_replacements"
     with service(RUNTIME, AUDIT_IMAGE if is_cloud else ARM_IMAGE, "cloud" if is_cloud else "docker") as (s, provenance):
-        if args.group in ("offered_load", "sustained"):
-            duration = args.duration or (35 if args.group == "offered_load" else 300)
+        if args.group in ("offered_load", "offered_limit", "sustained"):
+            duration = args.duration or {"offered_load": 35, "offered_limit": 25, "sustained": 300}[args.group]
             if not math.isfinite(duration) or duration <= 0:
                 parser.error("positive finite duration required")
             load_trials(args.group, s, provenance, duration)

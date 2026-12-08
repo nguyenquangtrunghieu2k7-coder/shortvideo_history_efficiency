@@ -2,6 +2,7 @@
 
 import csv
 from datetime import datetime
+from functools import cache
 import io
 import json
 from pathlib import Path
@@ -29,7 +30,8 @@ def key(row):
     return tuple(str(row[k]) for k in KEY)
 
 
-def verify_no_sleep(trials):
+@cache
+def sleep_events():
     output = subprocess.check_output(["pmset", "-g", "log"], text=True)
     observed = []
     for line in output.splitlines():
@@ -39,6 +41,11 @@ def verify_no_sleep(trials):
             observed.append(datetime.strptime(line[:25], "%Y-%m-%d %H:%M:%S %z"))
         except ValueError:
             continue
+    return observed
+
+
+def verify_no_sleep(trials):
+    observed = sleep_events()
     # A complete log must cover the first trial rather than merely having no entries.
     first = min(datetime.fromisoformat(t["utc_before_warmup"]) for t in trials)
     if not observed or min(observed) > first:

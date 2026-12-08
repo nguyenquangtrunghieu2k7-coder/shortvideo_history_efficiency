@@ -1,0 +1,295 @@
+policy,family,exact_score_resource_equivalence,quality,resource,quality_metric,resource_metric,non_dominated,dominated_by_fixed
+recent_0,No history,recent_0,0.6947925612528416,0.0,auc,read_tokens,True,False
+recent_50,Fixed recent-K,recent_50,0.7070996463753473,48.838574748257166,auc,read_tokens,False,False
+recent_2048,Full history,recent_2048,0.7078870927001768,562.8322230828815,auc,read_tokens,True,True
+global_q0.9,Global fixed,recent_50,0.7070996463753473,48.838574748257166,auc,read_tokens,False,False
+global_budget_30,Global deterministic mixture,global_budget_30,0.7036360191967669,29.926568551510456,auc,read_tokens,True,False
+global_budget_50,Global deterministic mixture,global_budget_50,0.7071836322303612,49.84291247095275,auc,read_tokens,False,False
+m4_random50,Random-K,m4_random50,0.7078013702955291,48.838574748257166,auc,read_tokens,True,False
+m4_semantic50,Target-aware semantic,m4_semantic50,0.7065199545339732,48.838574748257166,auc,read_tokens,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.7030519070472342,15.897908597986058,auc,read_tokens,True,False
+m4_prune,Token pruning,m4_prune,0.7023250820914372,31.57335398915569,auc,read_tokens,False,True
+m4_merge,Token merging,m4_merge,0.7039460722404648,31.57335398915569,auc,read_tokens,True,True
+m4_hybrid,Hybrid,m4_hybrid,0.7023122947714069,31.57335398915569,auc,read_tokens,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.7020674412730488,30.358636715724245,auc,read_tokens,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.7018764208133367,26.758946553059644,auc,read_tokens,False,True
+recent_0,No history,recent_0,0.6947925612528416,0.0,auc,model_tokens,True,False
+recent_50,Fixed recent-K,recent_50,0.7070996463753473,48.838574748257166,auc,model_tokens,False,False
+recent_2048,Full history,recent_2048,0.7078870927001768,562.8322230828815,auc,model_tokens,True,True
+global_q0.9,Global fixed,recent_50,0.7070996463753473,48.838574748257166,auc,model_tokens,False,False
+global_budget_30,Global deterministic mixture,global_budget_30,0.7036360191967669,29.926568551510456,auc,model_tokens,False,False
+global_budget_50,Global deterministic mixture,global_budget_50,0.7071836322303612,49.84291247095275,auc,model_tokens,False,False
+m4_random50,Random-K,m4_random50,0.7078013702955291,48.838574748257166,auc,model_tokens,True,False
+m4_semantic50,Target-aware semantic,m4_semantic50,0.7065199545339732,48.838574748257166,auc,model_tokens,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.7030519070472342,15.897908597986058,auc,model_tokens,True,False
+m4_prune,Token pruning,m4_prune,0.7023250820914372,15.897908597986058,auc,model_tokens,False,True
+m4_merge,Token merging,m4_merge,0.7039460722404648,16.26258714175058,auc,model_tokens,True,False
+m4_hybrid,Hybrid,m4_hybrid,0.7023122947714069,8.061347792408986,auc,model_tokens,True,False
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.7020674412730488,30.358636715724245,auc,model_tokens,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.7018764208133367,26.758946553059644,auc,model_tokens,False,True
+recent_0,No history,recent_0,0.6947925612528416,27984.0,auc,linear_macs,True,False
+recent_50,Fixed recent-K,recent_50,0.7070996463753473,328800.75104570104,auc,linear_macs,False,False
+recent_2048,Full history,recent_2048,0.7078870927001768,3560792.811773819,auc,linear_macs,True,True
+global_q0.9,Global fixed,recent_50,0.7070996463753473,328800.75104570104,auc,linear_macs,False,False
+global_budget_30,Global deterministic mixture,global_budget_30,0.7036360191967669,212309.58450813324,auc,linear_macs,False,False
+global_budget_50,Global deterministic mixture,global_budget_50,0.7071836322303612,335116.02664601087,auc,linear_macs,False,False
+m4_random50,Random-K,m4_random50,0.7078013702955291,328800.75104570104,auc,linear_macs,True,False
+m4_semantic50,Target-aware semantic,m4_semantic50,0.7065199545339732,328800.75104570104,auc,linear_macs,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.7030519070472342,121669.84229279628,auc,linear_macs,True,False
+m4_prune,Token pruning,m4_prune,0.7023250820914372,253014.994887684,auc,linear_macs,False,True
+m4_merge,Token merging,m4_merge,0.7039460722404648,124026.86165762976,auc,linear_macs,True,False
+m4_hybrid,Hybrid,m4_hybrid,0.7023122947714069,203802.62122385748,auc,linear_macs,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.7020674412730488,213638.2958946553,auc,linear_macs,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.7018764208133367,191020.9784663052,auc,linear_macs,False,True
+recent_0,No history,recent_0,0.6947925612528416,0.0,auc,logical_bytes,True,False
+recent_50,Fixed recent-K,recent_50,0.7070996463753473,781.4171959721147,auc,logical_bytes,False,False
+recent_2048,Full history,recent_2048,0.7078870927001768,9005.315569326103,auc,logical_bytes,True,True
+global_q0.9,Global fixed,recent_50,0.7070996463753473,781.4171959721147,auc,logical_bytes,False,False
+global_budget_30,Global deterministic mixture,global_budget_30,0.7036360191967669,478.8250968241673,auc,logical_bytes,True,False
+global_budget_50,Global deterministic mixture,global_budget_50,0.7071836322303612,797.486599535244,auc,logical_bytes,False,False
+m4_random50,Random-K,m4_random50,0.7078013702955291,781.4171959721147,auc,logical_bytes,True,False
+m4_semantic50,Target-aware semantic,m4_semantic50,0.7065199545339732,1648.1016266460108,auc,logical_bytes,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.7030519070472342,1121.0509682416732,auc,logical_bytes,False,True
+m4_prune,Token pruning,m4_prune,0.7023250820914372,1371.858094500387,auc,logical_bytes,False,True
+m4_merge,Token merging,m4_merge,0.7039460722404648,1371.858094500387,auc,logical_bytes,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.7023122947714069,1371.858094500387,auc,logical_bytes,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.7020674412730488,1352.4226181254842,auc,logical_bytes,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.7018764208133367,1294.8275755228506,auc,logical_bytes,False,True
+recent_0,No history,recent_0,0.6947925612528416,0.0,auc,summary_rows,False,True
+recent_50,Fixed recent-K,recent_50,0.7070996463753473,0.0,auc,summary_rows,False,True
+recent_2048,Full history,recent_2048,0.7078870927001768,0.0,auc,summary_rows,True,True
+global_q0.9,Global fixed,recent_50,0.7070996463753473,0.0,auc,summary_rows,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.7036360191967669,0.0,auc,summary_rows,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.7071836322303612,0.0,auc,summary_rows,False,True
+m4_random50,Random-K,m4_random50,0.7078013702955291,0.0,auc,summary_rows,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.7065199545339732,18.055925639039504,auc,summary_rows,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.7030519070472342,18.055925639039504,auc,summary_rows,False,True
+m4_prune,Token pruning,m4_prune,0.7023250820914372,18.055925639039504,auc,summary_rows,False,True
+m4_merge,Token merging,m4_merge,0.7039460722404648,18.055925639039504,auc,summary_rows,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.7023122947714069,18.055925639039504,auc,summary_rows,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.7020674412730488,18.055925639039504,auc,summary_rows,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.7018764208133367,18.055925639039504,auc,summary_rows,False,True
+recent_0,No history,recent_0,0.6947925612528416,0.0277539750547462,auc,normalized_cost,True,False
+recent_50,Fixed recent-K,recent_50,0.7070996463753473,0.977279047047382,auc,normalized_cost,False,False
+recent_2048,Full history,recent_2048,0.7078870927001768,11.035953185740963,auc,normalized_cost,True,True
+global_q0.9,Global fixed,recent_50,0.7070996463753473,0.977279047047382,auc,normalized_cost,False,False
+global_budget_30,Global deterministic mixture,global_budget_30,0.7036360191967669,0.6095853405611011,auc,normalized_cost,True,False
+global_budget_50,Global deterministic mixture,global_budget_50,0.7071836322303612,0.9969335815159004,auc,normalized_cost,False,False
+m4_random50,Random-K,m4_random50,0.7078013702955291,0.977279047047382,auc,normalized_cost,True,False
+m4_semantic50,Target-aware semantic,m4_semantic50,0.7065199545339732,1.3383975598281717,auc,normalized_cost,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.7030519070472342,0.6937603589782507,auc,normalized_cost,False,True
+m4_prune,Token pruning,m4_prune,0.7023250820914372,1.0330318095583524,auc,normalized_cost,False,True
+m4_merge,Token merging,m4_merge,0.7039460722404648,0.9051039424905564,auc,normalized_cost,True,True
+m4_hybrid,Hybrid,m4_hybrid,0.7023122947714069,0.9842239553898744,auc,normalized_cost,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.7020674412730488,0.9777825517448338,auc,normalized_cost,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.7018764208133367,0.9073552769733528,auc,normalized_cost,False,True
+recent_0,No history,recent_0,0.5870737749293747,0.0,gauc,read_tokens,True,False
+recent_50,Fixed recent-K,recent_50,0.5777795922842635,48.838574748257166,gauc,read_tokens,False,True
+recent_2048,Full history,recent_2048,0.579579001138706,562.8322230828815,gauc,read_tokens,False,True
+global_q0.9,Global fixed,recent_50,0.5777795922842635,48.838574748257166,gauc,read_tokens,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.576062334498311,29.926568551510456,gauc,read_tokens,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.5789256959731182,49.84291247095275,gauc,read_tokens,False,True
+m4_random50,Random-K,m4_random50,0.5770364065182906,48.838574748257166,gauc,read_tokens,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.5709258429024249,48.838574748257166,gauc,read_tokens,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.5722839313326934,15.897908597986058,gauc,read_tokens,False,True
+m4_prune,Token pruning,m4_prune,0.5700655487961217,31.57335398915569,gauc,read_tokens,False,True
+m4_merge,Token merging,m4_merge,0.5721937991761504,31.57335398915569,gauc,read_tokens,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.5708195878018183,31.57335398915569,gauc,read_tokens,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.5587361765625333,30.358636715724245,gauc,read_tokens,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.5584719493408153,26.758946553059644,gauc,read_tokens,False,True
+recent_0,No history,recent_0,0.5870737749293747,0.0,gauc,model_tokens,True,False
+recent_50,Fixed recent-K,recent_50,0.5777795922842635,48.838574748257166,gauc,model_tokens,False,True
+recent_2048,Full history,recent_2048,0.579579001138706,562.8322230828815,gauc,model_tokens,False,True
+global_q0.9,Global fixed,recent_50,0.5777795922842635,48.838574748257166,gauc,model_tokens,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.576062334498311,29.926568551510456,gauc,model_tokens,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.5789256959731182,49.84291247095275,gauc,model_tokens,False,True
+m4_random50,Random-K,m4_random50,0.5770364065182906,48.838574748257166,gauc,model_tokens,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.5709258429024249,48.838574748257166,gauc,model_tokens,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.5722839313326934,15.897908597986058,gauc,model_tokens,False,True
+m4_prune,Token pruning,m4_prune,0.5700655487961217,15.897908597986058,gauc,model_tokens,False,True
+m4_merge,Token merging,m4_merge,0.5721937991761504,16.26258714175058,gauc,model_tokens,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.5708195878018183,8.061347792408986,gauc,model_tokens,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.5587361765625333,30.358636715724245,gauc,model_tokens,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.5584719493408153,26.758946553059644,gauc,model_tokens,False,True
+recent_0,No history,recent_0,0.5870737749293747,27984.0,gauc,linear_macs,True,False
+recent_50,Fixed recent-K,recent_50,0.5777795922842635,328800.75104570104,gauc,linear_macs,False,True
+recent_2048,Full history,recent_2048,0.579579001138706,3560792.811773819,gauc,linear_macs,False,True
+global_q0.9,Global fixed,recent_50,0.5777795922842635,328800.75104570104,gauc,linear_macs,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.576062334498311,212309.58450813324,gauc,linear_macs,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.5789256959731182,335116.02664601087,gauc,linear_macs,False,True
+m4_random50,Random-K,m4_random50,0.5770364065182906,328800.75104570104,gauc,linear_macs,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.5709258429024249,328800.75104570104,gauc,linear_macs,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.5722839313326934,121669.84229279628,gauc,linear_macs,False,True
+m4_prune,Token pruning,m4_prune,0.5700655487961217,253014.994887684,gauc,linear_macs,False,True
+m4_merge,Token merging,m4_merge,0.5721937991761504,124026.86165762976,gauc,linear_macs,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.5708195878018183,203802.62122385748,gauc,linear_macs,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.5587361765625333,213638.2958946553,gauc,linear_macs,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.5584719493408153,191020.9784663052,gauc,linear_macs,False,True
+recent_0,No history,recent_0,0.5870737749293747,0.0,gauc,logical_bytes,True,False
+recent_50,Fixed recent-K,recent_50,0.5777795922842635,781.4171959721147,gauc,logical_bytes,False,True
+recent_2048,Full history,recent_2048,0.579579001138706,9005.315569326103,gauc,logical_bytes,False,True
+global_q0.9,Global fixed,recent_50,0.5777795922842635,781.4171959721147,gauc,logical_bytes,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.576062334498311,478.8250968241673,gauc,logical_bytes,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.5789256959731182,797.486599535244,gauc,logical_bytes,False,True
+m4_random50,Random-K,m4_random50,0.5770364065182906,781.4171959721147,gauc,logical_bytes,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.5709258429024249,1648.1016266460108,gauc,logical_bytes,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.5722839313326934,1121.0509682416732,gauc,logical_bytes,False,True
+m4_prune,Token pruning,m4_prune,0.5700655487961217,1371.858094500387,gauc,logical_bytes,False,True
+m4_merge,Token merging,m4_merge,0.5721937991761504,1371.858094500387,gauc,logical_bytes,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.5708195878018183,1371.858094500387,gauc,logical_bytes,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.5587361765625333,1352.4226181254842,gauc,logical_bytes,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.5584719493408153,1294.8275755228506,gauc,logical_bytes,False,True
+recent_0,No history,recent_0,0.5870737749293747,0.0,gauc,summary_rows,True,False
+recent_50,Fixed recent-K,recent_50,0.5777795922842635,0.0,gauc,summary_rows,False,True
+recent_2048,Full history,recent_2048,0.579579001138706,0.0,gauc,summary_rows,False,True
+global_q0.9,Global fixed,recent_50,0.5777795922842635,0.0,gauc,summary_rows,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.576062334498311,0.0,gauc,summary_rows,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.5789256959731182,0.0,gauc,summary_rows,False,True
+m4_random50,Random-K,m4_random50,0.5770364065182906,0.0,gauc,summary_rows,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.5709258429024249,18.055925639039504,gauc,summary_rows,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.5722839313326934,18.055925639039504,gauc,summary_rows,False,True
+m4_prune,Token pruning,m4_prune,0.5700655487961217,18.055925639039504,gauc,summary_rows,False,True
+m4_merge,Token merging,m4_merge,0.5721937991761504,18.055925639039504,gauc,summary_rows,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.5708195878018183,18.055925639039504,gauc,summary_rows,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.5587361765625333,18.055925639039504,gauc,summary_rows,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.5584719493408153,18.055925639039504,gauc,summary_rows,False,True
+recent_0,No history,recent_0,0.5870737749293747,0.0277539750547462,gauc,normalized_cost,True,False
+recent_50,Fixed recent-K,recent_50,0.5777795922842635,0.977279047047382,gauc,normalized_cost,False,True
+recent_2048,Full history,recent_2048,0.579579001138706,11.035953185740963,gauc,normalized_cost,False,True
+global_q0.9,Global fixed,recent_50,0.5777795922842635,0.977279047047382,gauc,normalized_cost,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.576062334498311,0.6095853405611011,gauc,normalized_cost,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.5789256959731182,0.9969335815159004,gauc,normalized_cost,False,True
+m4_random50,Random-K,m4_random50,0.5770364065182906,0.977279047047382,gauc,normalized_cost,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.5709258429024249,1.3383975598281717,gauc,normalized_cost,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.5722839313326934,0.6937603589782507,gauc,normalized_cost,False,True
+m4_prune,Token pruning,m4_prune,0.5700655487961217,1.0330318095583524,gauc,normalized_cost,False,True
+m4_merge,Token merging,m4_merge,0.5721937991761504,0.9051039424905564,gauc,normalized_cost,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.5708195878018183,0.9842239553898744,gauc,normalized_cost,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.5587361765625333,0.9777825517448338,gauc,normalized_cost,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.5584719493408153,0.9073552769733528,gauc,normalized_cost,False,True
+recent_0,No history,recent_0,0.2717744385523978,0.0,logloss,read_tokens,True,False
+recent_50,Fixed recent-K,recent_50,0.2687259567457492,48.838574748257166,logloss,read_tokens,False,False
+recent_2048,Full history,recent_2048,0.2679937798889637,562.8322230828815,logloss,read_tokens,False,True
+global_q0.9,Global fixed,recent_50,0.2687259567457492,48.838574748257166,logloss,read_tokens,False,False
+global_budget_30,Global deterministic mixture,global_budget_30,0.2693332752785082,29.926568551510456,logloss,read_tokens,False,False
+global_budget_50,Global deterministic mixture,global_budget_50,0.2687037050382751,49.84291247095275,logloss,read_tokens,False,False
+m4_random50,Random-K,m4_random50,0.2684545025857641,48.838574748257166,logloss,read_tokens,False,False
+m4_semantic50,Target-aware semantic,m4_semantic50,0.2676026820073128,48.838574748257166,logloss,read_tokens,True,False
+m4_adaptive,Historical adaptive,m4_adaptive,0.2690713469628098,15.897908597986058,logloss,read_tokens,True,False
+m4_prune,Token pruning,m4_prune,0.2705668663401511,31.57335398915569,logloss,read_tokens,False,True
+m4_merge,Token merging,m4_merge,0.2684302769101275,31.57335398915569,logloss,read_tokens,True,False
+m4_hybrid,Hybrid,m4_hybrid,0.270883307550444,31.57335398915569,logloss,read_tokens,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.2691481009880871,30.358636715724245,logloss,read_tokens,False,False
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.2692199301597003,26.758946553059644,logloss,read_tokens,False,False
+recent_0,No history,recent_0,0.2717744385523978,0.0,logloss,model_tokens,True,False
+recent_50,Fixed recent-K,recent_50,0.2687259567457492,48.838574748257166,logloss,model_tokens,False,False
+recent_2048,Full history,recent_2048,0.2679937798889637,562.8322230828815,logloss,model_tokens,False,True
+global_q0.9,Global fixed,recent_50,0.2687259567457492,48.838574748257166,logloss,model_tokens,False,False
+global_budget_30,Global deterministic mixture,global_budget_30,0.2693332752785082,29.926568551510456,logloss,model_tokens,False,False
+global_budget_50,Global deterministic mixture,global_budget_50,0.2687037050382751,49.84291247095275,logloss,model_tokens,False,False
+m4_random50,Random-K,m4_random50,0.2684545025857641,48.838574748257166,logloss,model_tokens,False,False
+m4_semantic50,Target-aware semantic,m4_semantic50,0.2676026820073128,48.838574748257166,logloss,model_tokens,True,False
+m4_adaptive,Historical adaptive,m4_adaptive,0.2690713469628098,15.897908597986058,logloss,model_tokens,True,False
+m4_prune,Token pruning,m4_prune,0.2705668663401511,15.897908597986058,logloss,model_tokens,False,False
+m4_merge,Token merging,m4_merge,0.2684302769101275,16.26258714175058,logloss,model_tokens,True,False
+m4_hybrid,Hybrid,m4_hybrid,0.270883307550444,8.061347792408986,logloss,model_tokens,True,False
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.2691481009880871,30.358636715724245,logloss,model_tokens,False,False
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.2692199301597003,26.758946553059644,logloss,model_tokens,False,False
+recent_0,No history,recent_0,0.2717744385523978,27984.0,logloss,linear_macs,True,False
+recent_50,Fixed recent-K,recent_50,0.2687259567457492,328800.75104570104,logloss,linear_macs,False,False
+recent_2048,Full history,recent_2048,0.2679937798889637,3560792.811773819,logloss,linear_macs,False,True
+global_q0.9,Global fixed,recent_50,0.2687259567457492,328800.75104570104,logloss,linear_macs,False,False
+global_budget_30,Global deterministic mixture,global_budget_30,0.2693332752785082,212309.58450813324,logloss,linear_macs,False,False
+global_budget_50,Global deterministic mixture,global_budget_50,0.2687037050382751,335116.02664601087,logloss,linear_macs,False,False
+m4_random50,Random-K,m4_random50,0.2684545025857641,328800.75104570104,logloss,linear_macs,False,False
+m4_semantic50,Target-aware semantic,m4_semantic50,0.2676026820073128,328800.75104570104,logloss,linear_macs,True,False
+m4_adaptive,Historical adaptive,m4_adaptive,0.2690713469628098,121669.84229279628,logloss,linear_macs,True,False
+m4_prune,Token pruning,m4_prune,0.2705668663401511,253014.994887684,logloss,linear_macs,False,True
+m4_merge,Token merging,m4_merge,0.2684302769101275,124026.86165762976,logloss,linear_macs,True,False
+m4_hybrid,Hybrid,m4_hybrid,0.270883307550444,203802.62122385748,logloss,linear_macs,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.2691481009880871,213638.2958946553,logloss,linear_macs,False,False
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.2692199301597003,191020.9784663052,logloss,linear_macs,False,False
+recent_0,No history,recent_0,0.2717744385523978,0.0,logloss,logical_bytes,True,False
+recent_50,Fixed recent-K,recent_50,0.2687259567457492,781.4171959721147,logloss,logical_bytes,False,False
+recent_2048,Full history,recent_2048,0.2679937798889637,9005.315569326103,logloss,logical_bytes,False,True
+global_q0.9,Global fixed,recent_50,0.2687259567457492,781.4171959721147,logloss,logical_bytes,False,False
+global_budget_30,Global deterministic mixture,global_budget_30,0.2693332752785082,478.8250968241673,logloss,logical_bytes,True,False
+global_budget_50,Global deterministic mixture,global_budget_50,0.2687037050382751,797.486599535244,logloss,logical_bytes,False,False
+m4_random50,Random-K,m4_random50,0.2684545025857641,781.4171959721147,logloss,logical_bytes,True,False
+m4_semantic50,Target-aware semantic,m4_semantic50,0.2676026820073128,1648.1016266460108,logloss,logical_bytes,True,False
+m4_adaptive,Historical adaptive,m4_adaptive,0.2690713469628098,1121.0509682416732,logloss,logical_bytes,False,True
+m4_prune,Token pruning,m4_prune,0.2705668663401511,1371.858094500387,logloss,logical_bytes,False,True
+m4_merge,Token merging,m4_merge,0.2684302769101275,1371.858094500387,logloss,logical_bytes,True,False
+m4_hybrid,Hybrid,m4_hybrid,0.270883307550444,1371.858094500387,logloss,logical_bytes,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.2691481009880871,1352.4226181254842,logloss,logical_bytes,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.2692199301597003,1294.8275755228506,logloss,logical_bytes,False,True
+recent_0,No history,recent_0,0.2717744385523978,0.0,logloss,summary_rows,False,True
+recent_50,Fixed recent-K,recent_50,0.2687259567457492,0.0,logloss,summary_rows,False,True
+recent_2048,Full history,recent_2048,0.2679937798889637,0.0,logloss,summary_rows,True,True
+global_q0.9,Global fixed,recent_50,0.2687259567457492,0.0,logloss,summary_rows,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.2693332752785082,0.0,logloss,summary_rows,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.2687037050382751,0.0,logloss,summary_rows,False,True
+m4_random50,Random-K,m4_random50,0.2684545025857641,0.0,logloss,summary_rows,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.2676026820073128,18.055925639039504,logloss,summary_rows,True,False
+m4_adaptive,Historical adaptive,m4_adaptive,0.2690713469628098,18.055925639039504,logloss,summary_rows,False,True
+m4_prune,Token pruning,m4_prune,0.2705668663401511,18.055925639039504,logloss,summary_rows,False,True
+m4_merge,Token merging,m4_merge,0.2684302769101275,18.055925639039504,logloss,summary_rows,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.270883307550444,18.055925639039504,logloss,summary_rows,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.2691481009880871,18.055925639039504,logloss,summary_rows,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.2692199301597003,18.055925639039504,logloss,summary_rows,False,True
+recent_0,No history,recent_0,0.2717744385523978,0.0277539750547462,logloss,normalized_cost,True,False
+recent_50,Fixed recent-K,recent_50,0.2687259567457492,0.977279047047382,logloss,normalized_cost,False,False
+recent_2048,Full history,recent_2048,0.2679937798889637,11.035953185740963,logloss,normalized_cost,False,True
+global_q0.9,Global fixed,recent_50,0.2687259567457492,0.977279047047382,logloss,normalized_cost,False,False
+global_budget_30,Global deterministic mixture,global_budget_30,0.2693332752785082,0.6095853405611011,logloss,normalized_cost,True,False
+global_budget_50,Global deterministic mixture,global_budget_50,0.2687037050382751,0.9969335815159004,logloss,normalized_cost,False,False
+m4_random50,Random-K,m4_random50,0.2684545025857641,0.977279047047382,logloss,normalized_cost,False,False
+m4_semantic50,Target-aware semantic,m4_semantic50,0.2676026820073128,1.3383975598281717,logloss,normalized_cost,True,False
+m4_adaptive,Historical adaptive,m4_adaptive,0.2690713469628098,0.6937603589782507,logloss,normalized_cost,True,False
+m4_prune,Token pruning,m4_prune,0.2705668663401511,1.0330318095583524,logloss,normalized_cost,False,True
+m4_merge,Token merging,m4_merge,0.2684302769101275,0.9051039424905564,logloss,normalized_cost,True,False
+m4_hybrid,Hybrid,m4_hybrid,0.270883307550444,0.9842239553898744,logloss,normalized_cost,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.2691481009880871,0.9777825517448338,logloss,normalized_cost,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.2692199301597003,0.9073552769733528,logloss,normalized_cost,False,False
+recent_0,No history,recent_0,0.6947925612528416,0.0,auc,summary_payload_bytes,False,True
+recent_50,Fixed recent-K,recent_50,0.7070996463753473,0.0,auc,summary_payload_bytes,False,True
+recent_2048,Full history,recent_2048,0.7078870927001768,0.0,auc,summary_payload_bytes,True,True
+global_q0.9,Global fixed,recent_50,0.7070996463753473,0.0,auc,summary_payload_bytes,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.7036360191967669,0.0,auc,summary_payload_bytes,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.7071836322303612,0.0,auc,summary_payload_bytes,False,True
+m4_random50,Random-K,m4_random50,0.7078013702955291,0.0,auc,summary_payload_bytes,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.7065199545339732,866.6844306738963,auc,summary_payload_bytes,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.7030519070472342,866.6844306738963,auc,summary_payload_bytes,False,True
+m4_prune,Token pruning,m4_prune,0.7023250820914372,866.6844306738963,auc,summary_payload_bytes,False,True
+m4_merge,Token merging,m4_merge,0.7039460722404648,866.6844306738963,auc,summary_payload_bytes,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.7023122947714069,866.6844306738963,auc,summary_payload_bytes,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.7020674412730488,866.6844306738963,auc,summary_payload_bytes,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.7018764208133367,866.6844306738963,auc,summary_payload_bytes,False,True
+recent_0,No history,recent_0,0.5870737749293747,0.0,gauc,summary_payload_bytes,True,False
+recent_50,Fixed recent-K,recent_50,0.5777795922842635,0.0,gauc,summary_payload_bytes,False,True
+recent_2048,Full history,recent_2048,0.579579001138706,0.0,gauc,summary_payload_bytes,False,True
+global_q0.9,Global fixed,recent_50,0.5777795922842635,0.0,gauc,summary_payload_bytes,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.576062334498311,0.0,gauc,summary_payload_bytes,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.5789256959731182,0.0,gauc,summary_payload_bytes,False,True
+m4_random50,Random-K,m4_random50,0.5770364065182906,0.0,gauc,summary_payload_bytes,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.5709258429024249,866.6844306738963,gauc,summary_payload_bytes,False,True
+m4_adaptive,Historical adaptive,m4_adaptive,0.5722839313326934,866.6844306738963,gauc,summary_payload_bytes,False,True
+m4_prune,Token pruning,m4_prune,0.5700655487961217,866.6844306738963,gauc,summary_payload_bytes,False,True
+m4_merge,Token merging,m4_merge,0.5721937991761504,866.6844306738963,gauc,summary_payload_bytes,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.5708195878018183,866.6844306738963,gauc,summary_payload_bytes,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.5587361765625333,866.6844306738963,gauc,summary_payload_bytes,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.5584719493408153,866.6844306738963,gauc,summary_payload_bytes,False,True
+recent_0,No history,recent_0,0.2717744385523978,0.0,logloss,summary_payload_bytes,False,True
+recent_50,Fixed recent-K,recent_50,0.2687259567457492,0.0,logloss,summary_payload_bytes,False,True
+recent_2048,Full history,recent_2048,0.2679937798889637,0.0,logloss,summary_payload_bytes,True,True
+global_q0.9,Global fixed,recent_50,0.2687259567457492,0.0,logloss,summary_payload_bytes,False,True
+global_budget_30,Global deterministic mixture,global_budget_30,0.2693332752785082,0.0,logloss,summary_payload_bytes,False,True
+global_budget_50,Global deterministic mixture,global_budget_50,0.2687037050382751,0.0,logloss,summary_payload_bytes,False,True
+m4_random50,Random-K,m4_random50,0.2684545025857641,0.0,logloss,summary_payload_bytes,False,True
+m4_semantic50,Target-aware semantic,m4_semantic50,0.2676026820073128,866.6844306738963,logloss,summary_payload_bytes,True,False
+m4_adaptive,Historical adaptive,m4_adaptive,0.2690713469628098,866.6844306738963,logloss,summary_payload_bytes,False,True
+m4_prune,Token pruning,m4_prune,0.2705668663401511,866.6844306738963,logloss,summary_payload_bytes,False,True
+m4_merge,Token merging,m4_merge,0.2684302769101275,866.6844306738963,logloss,summary_payload_bytes,False,True
+m4_hybrid,Hybrid,m4_hybrid,0.270883307550444,866.6844306738963,logloss,summary_payload_bytes,False,True
+m6_m5_extra_trees__q0.9,M6 m5_extra_trees,m6_m5_extra_trees__q0.9,0.2691481009880871,866.6844306738963,logloss,summary_payload_bytes,False,True
+m6_m5_extra_trees__q0.9_cap50,M6 m5_extra_trees,m6_m5_extra_trees__q0.9_cap50,0.2692199301597003,866.6844306738963,logloss,summary_payload_bytes,False,True

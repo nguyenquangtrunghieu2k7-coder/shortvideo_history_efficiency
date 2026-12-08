@@ -32,7 +32,7 @@ def main():
     assert winners == {"m4": "behavior", "m5": "extra_trees", "m6": "m5_extra_trees"}
     hashes = {path.relative_to(ROOT).as_posix(): sha(path) for path in (
         m4/"behavior.pt", m4/"int8.joblib", m5/"selector.joblib", m6/"selector_alternatives.joblib",
-        m6/"selected_actions.npz", m5/"predictions.npz", GLOBAL/"calibration.json", GLOBAL/"compiled_plans.json",
+        m6/"selected_actions.npz", m6/"frozen_selection.json", m5/"frozen_plan.json", m5/"predictions.npz", GLOBAL/"calibration.json", GLOBAL/"compiled_plans.json",
         GLOBAL/"runtime/snapshots"/global_config["snapshot_id"]/"manifest.json",
     )}
     assert hashes["reports/m4_research_v3/behavior.pt"] == global_config["checkpoint_sha256"]
