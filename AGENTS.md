@@ -28,7 +28,7 @@ Before performing **any** planning, writing, plotting, editing, or verification 
 
 ## Modular Workspace Organization & Main-Body vs. Appendix Architecture
 
-- Follow the research-oriented technical report structure established in **Batch 05A**: a concise, independently understandable main body (Chapters 1–9, ~16–17 pages) supported by modular technical appendices (`appendices/A_dataset_integrity.tex` through `appendices/E_supplementary_material.tex`, ~6 pages), within a total target of 27–29 pages and an absolute hard ceiling of 30 pages.
+- Follow the research-oriented technical report structure established in **Batch 05A** (and page-budget updated in **Batch 07**): a concise, independently understandable main scientific body (Chapters 1–9, ~19–21 pages) supported by modular technical appendices (`appendices/A_dataset_integrity.tex` through `appendices/E_supplementary_material.tex`, ~7–9 pages), targeting **32–34 pages** complete PDF with an **absolute maximum of 35 pages** (including front matter, references, and all appendices; evaluate appendices separately when assessing main-body conciseness).
 - Keep all substantive chapter prose outside `main.tex` in `sections/*.tex` (Chapters `00`–`09`) and all technical appendix prose in `appendices/*.tex` (`A`–`E`), imported via `\input{...}` with continuous pagination and no standalone empty appendix divider page.
 - Never use appendices to conceal essential methodological limitations, unfavorable findings, or conditions required to interpret main conclusions. Enforce the per-chapter Main-Body vs. Appendix allocation rules specified in `REPORT_CONTRACT.md` (§11b).
 - Log every substantial content relocation, consolidation, or PDF exclusion in `CONTENT_MAP.md`.
@@ -44,7 +44,7 @@ Before performing **any** planning, writing, plotting, editing, or verification 
 5. After every writing or structural batch:
    - Compile the document with `latexmk`.
    - Resolve all LaTeX, BibLaTeX/Biber, and cross-reference errors introduced by the batch.
-   - Verify A4 page geometry, layout readability, and actual PDF page count (target 27–29 pages; hard maximum 30 pages).
+   - Verify A4 page geometry, layout readability, and actual PDF page count (main body ~19–21 pages; complete PDF ~32–34 pages; absolute hard maximum 35 pages).
    - Update `PROGRESS.md` and the affected registries.
    - Report the page count, unresolved issues, and decisions requiring author input, then **stop and wait** for the next explicit batch instruction.
 

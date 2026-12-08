@@ -185,29 +185,27 @@ Maintain `EVIDENCE_REGISTRY.md`. For every material scientific claim, record: Cl
 
 ---
 
-## 11. Report Structure, Format, and Length (Refactored Batch 05A)
+## 11. Report Structure, Format, and Length (Updated Batch 07)
 
 - **Format:** A4, single-column LaTeX, 11 pt Latin Modern body font, clean academic margins, traditional minimal black-and-white academic typography (color restricted strictly to scientific plots, technical diagrams, and Chapter 8 interface screenshots).
-- **Research-oriented hierarchy:** Concise, independently understandable main body (~16–17 pages) plus modular technical appendices A–E (~6 pages) under continuous pagination with `\appendix` after References and no blank standalone Appendix divider page. Appendices provide mathematical depth, implementation detail, extended evidence, and reproducibility—never concealing material limitations, adverse findings, or interpretation boundaries required by the main conclusions.
+- **Research-oriented hierarchy:** Concise, independently understandable main scientific body (~19–21 pages) plus modular technical appendices A–E (~7–9 pages) under continuous pagination with `\appendix` after References and no blank standalone Appendix divider page. Appendices provide mathematical depth, implementation detail, extended evidence, and reproducibility—evaluated separately when assessing main-body conciseness—and never conceal material limitations, adverse findings, or interpretation boundaries required by main conclusions.
 - **Modular workspace convention:** `main.tex` performs master assembly and imports chapters via `\input{sections/...}` (`00`–`09`) and technical appendices via `\input{appendices/...}` (`A`–`E`). Substantial reusable tables reside under `tables/{background,dataset,architecture,evaluation,scalability}/`, vector PDFs under `figures/{background,architecture,dataset,evaluation,scalability,interface}/` with editable sources in `figures/source/`, and scripts under `scripts/{plotting,verification}/`. Log all structural content relocations in `CONTENT_MAP.md`.
-- **Target length:** Main scientific body ~16–17 pages; total final PDF **27–29 pages**; **absolute hard maximum: 30 pages** (including cover, abstract, contents, main body, references, and all appendices).
-- Avoid unnecessary forced page breaks between chapters/sections; prioritize readability and never shrink global body font, margins, figure labels, or line spacing to artificially hit page targets.
+- **Target length (author-revised Batch 07):** Main scientific body **~19–21 A4 pages**; complete PDF **~32–34 pages** (up to 35 acceptable); **absolute maximum: 35 pages** (including cover, abstract, contents, main body, references, and all appendices). Use the increased allowance for meaningful experimental analysis, figures, tables, and supporting evidence—never to pad introductory chapters, repeat definitions, or force the PDF to reach 35 pages.
+- Avoid unnecessary forced page breaks between chapters/sections; prioritize readability and never shrink global body font, margins, figure labels, or line spacing to artificially hit page targets. Track actual allocations separately from planned allocations in `PROGRESS.md`.
 
-| Component | File(s) | Planned Pages |
+| Component | File(s) | Planned Pages (Batch 07) |
 |---|---|---:|
 | Cover, Abstract and Contents | `main.tex`, `sections/00_abstract.tex` | 3.0 |
-| 1. Introduction | `sections/01_introduction.tex` | 1.0 |
-| 2. Background and Related Work | `sections/02_background.tex` | 1.5 |
-| 3. Dataset and Problem Formulation | `sections/03_dataset_problem.tex` | 1.5 |
-| 4. Proposed Framework *(technical core)* | `sections/04_proposed_framework.tex` | 4.0 |
-| 5. Experimental Methodology | `sections/05_methodology.tex` | 1.5 |
-| 6. Quality–Resource Evaluation | `sections/06_quality_resource.tex` | 3.0 |
-| 7. System Performance and Scalability | `sections/07_scalability.tex` | 3.0 |
-| 8. Interactive Visualization | `sections/08_visualization.tex` | 0.5 |
-| 9. Conclusion | `sections/09_conclusion.tex` | 0.5 |
-| References | `references.bib` | 3.0 |
-| Technical Appendices (A–E) | `appendices/A..E.tex` | 6.0 |
-| **Total planned allocation** | | **28.5** |
+| 1–3. Intro, Background & Dataset/Problem *(completed)* | `sections/01..03*.tex` | 4.88 *(actual)* |
+| 4. Proposed Framework *(completed)* | `sections/04_proposed_framework.tex` | 4.44 *(actual)* |
+| 5. Experimental Methodology *(completed)* | `sections/05_methodology.tex` | 2.17 *(actual)* |
+| 6. Quality–Resource Evaluation | `sections/06_quality_resource.tex` | 3.5–4.0 |
+| 7. System Performance and Scalability | `sections/07_scalability.tex` | 3.5–4.0 |
+| 8. Interactive Visualization | `sections/08_visualization.tex` | 0.5–0.75 |
+| 9. Conclusion | `sections/09_conclusion.tex` | 0.5–0.75 |
+| References | `references.bib` | ~2.0 |
+| Technical Appendices (A–E) | `appendices/A..E.tex` | ~7.0–9.0 |
+| **Total planned allocation** | | **~32–34 (max 35)** |
 
 ### 11b. Main-Body vs. Appendix Allocation Rules (Persistent for Future Batches)
 

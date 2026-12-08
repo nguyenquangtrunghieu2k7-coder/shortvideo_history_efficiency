@@ -1,0 +1,25 @@
+% ============================================================================
+% tables/evaluation/tab_qr_matched_budget.tex — Validation-Matched Constraints
+% (Ch. 6, §6.3; TAB-QR-02; verified from frontier/matched_budget.csv)
+% ============================================================================
+\begin{table}[htbp]
+  \centering
+  \caption{Validation-matched average-constraint comparisons on retrospective test (\num{6455} examples), selected by validation BCE on the \num{2088} remaining validation requests (\code{matched\_\allowbreak budget.csv}). At avg.\ 30 tokens, the context-free mix uses $p_{50}=0.3571$ vs.\ published GHP's $p_{50}=0.6126$; at norm.\ cost $1.0$, the context-free mix uses $p_{100}=0.0351$. $\Delta$AUC is paired against each block's context-free reference.}
+  \label{tab:qr_matched_budget}
+  \scriptsize
+  \setlength{\tabcolsep}{3.4pt}
+  \renewcommand{\arraystretch}{1.00}
+  \begin{tabular}{@{}l l r r r r r@{}}
+    \toprule
+    \textbf{Constraint} & \textbf{Policy / Plan} & \tabheadr{Tok} & \tabheadr{Bytes} & \tabheadr{Cost} & \tabheadr{AUC} & \tabheadr{$\Delta$AUC [95\% CI]} \\
+    \midrule
+    Avg.\ 30 tok & Context-free ($K\!\in\!\{20,50\}$) & 29.95 &   479 & 0.6077 & 0.7046 & $0.0000$ (reference) \\
+    Avg.\ 30 tok & Best fixed (Fixed-20)              & 19.84 &   317 & 0.4098 & 0.7034 & $-0.0013$ [$-0.0034, +0.0008$] \\
+    Avg.\ 30 tok & Published GHP B30 ($K\!\in\!\{0,50\}$) & 29.93 & 479 & 0.6096 & 0.7036 & $-0.0010$ [$-0.0062, +0.0039$] \\
+    Avg.\ 30 tok & Learned \code{q0.9\_cap50}         & 26.76 & 1,295 & 0.9074 & 0.7019 & $-0.0028$ [$-0.0100, +0.0030$] \\
+    \midrule
+    Cost 1.0     & Context-free ($K\!\in\!\{50,100\}$) & 50.51 &  808 & 1.0100 & 0.7070 & $0.0000$ (reference) \\
+    Cost 1.0     & Learned \code{q0.9\_cap50}         & 26.76 & 1,295 & 0.9074 & 0.7019 & $-0.0051$ [$-0.0117, +0.0002$] \\
+    \bottomrule
+  \end{tabular}
+\end{table}

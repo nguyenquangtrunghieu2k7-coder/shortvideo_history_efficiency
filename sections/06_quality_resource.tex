@@ -1,19 +1,80 @@
 % ============================================================================
 % sections/06_quality_resource.tex — Chapter 6. History Policy and
-% Quality--Resource Evaluation
-% Provisional allocation: 4 pages
+% Quality--Resource Evaluation (Target: ~3.5–4.0 A4 pages; Batch 07)
 % ============================================================================
 \section{History Policy and Quality--Resource Evaluation}
 \label{sec:quality_resource}
 
+This chapter evaluates predictive quality and algorithmic resource consumption across three separated evidence domains: the canonical retrospective KuaiRand-1K cohort (\EvidenceCommitShort, \num{6455} examples, \num{922} users, \num{125} named configurations in \num{97} equivalence classes), the strict chronological KuaiRand-1K cohort (\code{891dc1c}, \num{6455} examples, \num{761} users, train-only vocabulary with 71.82\% test history-token OOV, refitted ranker and calibration), and three dataset-specific external benchmarks. Chronological quality is never pooled with retrospective serving timings; extended tables reside in \cref{app:extended_results}.
+
 \subsection{History Length Sensitivity (RQ1)}
 \label{sec:qr_fixed_k}
-\skeletonnote{Analyze the 14-point Fixed-$\Kbud$ truncation sweep and history-length cohorts (0--50 through 1025--2048) relative to Full History and Fixed-50 using verified entries in the evidence registry.}
 
-\subsection{Controlled Policy Comparison and Quality--Resource Frontier (RQ2)}
-\label{sec:qr_frontier}
-\skeletonnote{Compare Full History, Fixed-$\Kbud$, Random Selection, Semantic Selection, Lazy Adaptive Selection, Learned Adaptive Selection, compression operators, and Global History Policy across paired intervals, matched budgets, and canonical/extended Pareto frontiers.}
+We evaluate all 14 nominal budgets $\{0, \allowbreak 1, \allowbreak 5, \allowbreak 10, \allowbreak 16, \allowbreak 20, \allowbreak 32, \allowbreak 50, \allowbreak 64, \allowbreak 100, \allowbreak 128, \allowbreak 256, \allowbreak 512, \allowbreak 2048\}$ with each cohort's frozen Shared Behavioral Ranker over all \num{6455} test examples (\cref{fig:fixed_k_curves}; complete dual-cohort table in \cref{tab:app_fixed_k_14}).
 
-\subsection{Preference-to-Policy Translation and Cross-Dataset Evidence (RQ3)}
-\label{sec:qr_preferences_cross_dataset}
-\skeletonnote{Evaluate validation-calibrated preference compilation without ranker retraining and summarize dataset-specific framework evidence across KuaiRand-1K, KuaiRec, VK-LSVD, and WeChat D2Co without claiming frozen checkpoint transfer.}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{evaluation/fig_qr_01_fixed_k_sensitivity.pdf}
+  \caption{Fourteen-budget Fixed-$\Kbud$ sensitivity across separate retrospective (\EvidenceCommitShort, a, c) and strict chronological (\code{891dc1c}, b, d) KuaiRand-1K test cohorts (\num{6455} examples each). Shaded bands show Full History AUC plus the 95\% paired user-cluster bootstrap CI of $\Delta\mathrm{AUC}(K)$.}
+  \label{fig:fixed_k_curves}
+\end{figure}
+
+In the \emph{retrospective cohort}, AUC increases from 0.694793 (No History) to 0.706094 at Fixed-32 (31.57 mean tokens; $\Delta\mathrm{AUC} = -0.001793$, CI $[-0.005151, +0.001800]$ vs.\ Full) and 0.707100 at Fixed-50 (48.84 tokens, cutting reads by 91.32\% vs.\ Full's 562.83; $\Delta\mathrm{AUC} = -0.000787$, CI $[-0.003615, +0.002125]$), plateauing near Full History (0.707887). Fixed-256 and Fixed-512 slightly exceed Full (0.708054) with zero-crossing intervals, confirming Full History is a reference rather than a guaranteed upper bound. Moreover, No History achieves higher observed gAUC (0.587074) than Fixed-50 (0.577780) and Full (0.579579) despite lower pooled AUC, underscoring the difference between pooled and within-user discrimination. Because zero-crossing CIs prove neither equivalence nor noninferiority, Fixed-50 represents a low-cost point with a small observed AUC gap.
+
+In the \emph{strict chronological cohort}, No History (0.661667; $\Delta\mathrm{AUC} = +0.009658$, CI $[+0.003852,\allowbreak +0.016026]$ vs.\ Full) and bounded budgets such as Fixed-32 (0.656162, 31.48 tokens), Fixed-50 (0.656131, 48.63 tokens; $\Delta\mathrm{AUC} = +0.004121$, CI $[+0.000717, +0.007536]$), and Fixed-100 (0.657598, 94.22 tokens) outperform Full History (0.652010, 598.69 tokens) in pooled AUC, yet Full History retains the lowest chronological Fixed-$\Kbud$ Log Loss (0.295681 vs.\ 0.297220 at No History and 0.297796 at Fixed-50). AUC depends only on score ordering whereas Log Loss penalizes predicted probabilities (without proving calibration). Although the 71.82\% history-token OOV rate plausibly weakens long-sequence item signals, cross-cohort differences cannot be attributed causally to OOV alone because split membership, vocabulary, fitted weights, and test distributions also differ, and OOV absence does not prove post-cutoff upload. Both cohorts also exhibit an AUC drop at $K = 1$ (0.672262 retrospective; 0.636571 chronological); while $K \in \{0, 1\}$ are unsampled during shared training beyond naturally short histories, establishing the exact cause requires dedicated ablation. Stratifying retrospective test requests across six length cohorts (\cref{tab:app_cohorts_margins}) shows non-monotonic Fixed-50 vs.\ Full differences ($-0.00528$, CI $[-0.01231, +0.00270]$ in \code{513--1024} vs.\ $+0.00211$, CI $[-0.01503, +0.02297]$ in \code{1025--2048}, where only \num{37} positives yield wide uncertainty), while Learned \code{q0.9\_cap50} increases mean retrieved tokens from 16.20 (\code{0--50}) to 37.07 (\code{1025--2048})---showing length responsiveness without proving accurate identification of which users benefit from extra tokens.
+
+\subsection{Controlled History-Policy Comparison (RQ2)}
+\label{sec:qr_policy_comparison}
+
+\Cref{tab:qr_main_policies} compares representative policy families on the frozen canonical ranker. Historical Lazy Adaptive, Random, Semantic, and Compression rows come from parity-verified INT8 native resource artifacts, while GHP and learned rows use compatible frozen replay accounting; algorithmic counters remain distinct from measured end-to-end latency (\cref{sec:scalability}).
+
+\input{tables/evaluation/tab_qr_main_policies}
+
+Four trade-offs stand out. \emph{Random-50} (0.707801 AUC, \num{781}\,B) closely matches Full History at Fixed-50's budget, showing recency is not uniquely superior on this retrospective cohort. \emph{Semantic-50} lowers observed Log Loss (0.267603) below Full (0.267994) but doubles logical payload (\num{1648}\,B) via block summaries. \emph{Optimized Lazy Adaptive} (15.90 tokens, \num{1121}\,B) and \emph{Learned \code{q0.9 cap50}} (26.76 tokens, \num{1295}\,B, 0.701876 AUC) cut raw reads yet exceed Fixed-50's logical payload due to summary reads, while \emph{Merge} halves model tokens (16.26 from 31.57 read, 124.0\,kMACs) only after reading \num{1372}\,B. By contrast, \emph{GHP Budget-30} (\num{479}\,B) and \emph{Budget-50} (\num{797}\,B) eliminate summary reads and online selector inference.
+
+Supporting ablations (\cref{tab:app_ablations}) motivate reusing a single shared ranker: behavioral vectors raised seven-condition mean validation AUC from 0.724048 (Residual-only) to 0.728833 (Behavior tied Behavior+Distill; ordered retention at epoch~1). On test, shared weights match specialists within zero-crossing CIs at Fixed-50 (0.70710 vs.\ 0.70560) and Full (0.70789 vs.\ 0.70972), whereas truncating a Full-only ranker to $K = 50$ drops AUC significantly to 0.69773 ($\Delta = -0.00787$, CI $[-0.01329, -0.00293]$). One shared checkpoint occupies \num{244}\,MB on disk versus \num{488}\,MB for two specialists (disk storage, not process RAM), motivating shared reuse without claiming universal superiority.
+
+\subsection{Quality--Resource Frontiers and Matched Comparisons (RQ2)}
+\label{sec:qr_frontiers}
+
+\Cref{fig:offline_pareto_frontier} maps all \num{125} compatible retrospective configurations (\num{97} equivalence classes), separating the \emph{fixed-only frontier}, the \emph{extended all-family frontier}, and Chapter~4's offline validation envelope. Three verified findings prevent overstatement: (i) published GHP Budget-5, 10, 20, 30, and 50 add empirically non-dominated AUC--read-token points relative to fixed-only; (ii) across the full all-family comparator set, \emph{no} distinct published GHP point remains non-dominated for AUC versus read tokens, linear MACs, or logical bytes (where \code{m4\_random50}, \code{semantic\_100}, \code{recent\_32}, and matched context-free mixtures form the upper envelope); yet (iii) published GHP Budget-20 (\num{312}\,B) and Budget-30 (\num{479}\,B) remain non-dominated for \emph{Log Loss versus logical payload} (\cref{fig:offline_pareto_frontier}c). Operational controllability and summary-free serving therefore motivate GHP without implying universal offline dominance or statistical superiority.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{evaluation/fig_qr_02_algorithmic_frontiers.pdf}
+  \caption{Empirical algorithmic quality--resource frontiers over all \num{125} compatible retrospective configurations (\num{97} equivalence classes, \EvidenceCommitShort). Dashed teal curves show the fixed-only frontier; solid black curves show the extended all-family frontier (\code{algorithmic\_\allowbreak extended\_\allowbreak pareto.csv}). $K=1$ lies below the displayed y-range.}
+  \label{fig:offline_pareto_frontier}
+\end{figure}
+
+Under validation-matched average constraints selected on the \num{2088} remaining retrospective validation requests (\cref{tab:qr_matched_budget} in \cref{app:cohorts_margins}; distinct from GHP's \num{4366}-request fit), an expected 30-token constraint (not a hard per-request cap) yields an optimized context-free mixture over $K \in \{20, 50\}$ ($p_{50} = 0.3571$, 29.95 test tokens, \num{479}\,B, 0.704638 AUC, 0.6077 normalized cost), whereas published GHP Budget-30 mixes $K \in \{0, 50\}$ ($p_{50} = 0.6126$, 29.93 tokens, \num{479}\,B, 0.703636 AUC) and Fixed-20 uses 19.84 tokens (0.703350 AUC). Learned \code{q0.9\_cap50} reads fewer tokens (26.76) but incurs \num{1295}\,B and higher normalized cost (0.9074, $\Delta\mathrm{AUC} = -0.002761$, CI $[-0.009998, +0.003005]$ vs.\ context-free). At normalized validation cost 1.0, realized test costs diverge from validation targets (1.0100 context-free vs.\ 0.9074 learned; $\Delta\mathrm{AUC} = -0.005104$, CI $[-0.011657, +0.000161]$). Exploratory matched-quality lookups against Full History (\cref{tab:app_cohorts_margins}) select Random-50 (48.84 tokens at 0.001), Fixed-32 (31.57 at 0.002), Lazy Adaptive (15.90 at 0.005), and Learned \code{q0.5} (4.67 at 0.010); every lower 95\% CI bound falls below its negative margin, so none establishes noninferiority.
+
+\subsection{Preference-to-Policy Translation (RQ3)}
+\label{sec:qr_preferences}
+
+Across discrete evaluated quality weights (\cref{fig:pref_budget_translation}a; not continuous threshold claims), canonical GHP compiles to $K = 0$ ($\alpha \le 0.75$), $K = 50$ ($\alpha = 0.90$), $K = 100$ ($\alpha \in \{0.95, 0.99\}$), and $K = 2048$ ($\alpha = 1.0$), while chronological calibration shifts $\alpha = 0.99$ to $K = 2048$---showing calibration-dependent compilation without retraining. Under expected average targets $\bar{B}$ (\cref{fig:pref_budget_translation}b; retrospective $\{5,10,20,30,50,100\}$, chronological $\{10,20,30,50,100\}$), deterministic SHA-256 mixtures track targets closely: retrospective Budget-30 realizes 29.93 tokens ($-94.68\%$ vs.\ Full, $-38.72\%$ vs.\ Fixed-50; $\Delta\mathrm{AUC} = -0.004251$, CI $[-0.009217, +0.000729]$) and Budget-50 realizes 49.84 (0.707184 AUC, 0.268704 Log Loss); chronological Budget-30 realizes 30.08 tokens ($-94.98\%$ vs.\ Full, 481.34\,B; 0.661133 AUC, $\Delta\mathrm{AUC} = +0.009123$, CI $[+0.003125, +0.016400]$, 0.614067 gAUC, 0.295906 Log Loss) and Budget-50 realizes 50.11 (0.656100 AUC, 0.297818 Log Loss). Expected-budget accuracy remains empirical rather than an unconditional guarantee on arbitrary future workloads and is distinct from runtime hard-cap enforcement.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{evaluation/fig_qr_03_preference_budget.pdf}
+  \caption{GHP preference translation across cohorts: (a) discrete evaluated quality weights $\alpha$ vs.\ compiled nominal $K$, and (b) validation target $\bar{B}$ vs.\ realized test read tokens (retrospective 5--100; chronological 10--100).}
+  \label{fig:pref_budget_translation}
+\end{figure}
+
+Chronologically, the separately refitted offline ExtraTrees \code{q0.9} comparator achieves 0.655763 AUC ($\Delta\mathrm{AUC} = +0.003754$, CI $[-0.004751, +0.012380]$ vs.\ Full), 0.588488 gAUC, and the lowest observed Log Loss (0.292630) at 37.88 tokens, while transferring 1,526.01\,B ($3.17\times$ chronological GHP Budget-30; under \code{cap50}, 13.37 tokens, 1,133.96\,B, 0.292866 Log Loss). Thus GHP does not dominate learned selection in every metric, while still supporting deterministic mixtures, hard caps, and live reloads on the frozen ranker (\cref{sec:scalability}).
+
+\subsection{Cross-Dataset Framework Evidence and Synthesis}
+\label{sec:qr_cross_dataset}
+
+\Cref{tab:qr_cross_dataset} and \cref{fig:cross_dataset_forest} evaluate dataset-specific refits across KuaiRec~2.0, VK-LSVD, and WeChat D2Co (distinct labels and exposures in \cref{sec:serving_xdata_protocols}; absolute AUCs are not comparable across datasets, and equal preference \code{q0.9} does not yield matched budgets). GHP \code{q0.9} sharply reduces payload vs.\ Full on all three (\num{800}--\num{1600}\,B vs.\ \num{5327}--\num{26204}\,B) and compiles to $K = 100$ on KuaiRec~2.0 versus $K = 50$ on VK-LSVD and WeChat D2Co. Relative policy rankings remain dataset-dependent: Learned \code{q0.9} achieves a clear AUC gain over GHP \code{q0.9} on VK-LSVD ($+0.013825$, CI $[+0.006990, +0.021033]$, $2.30\times$ bytes), a positive but uncertain point difference on KuaiRec~2.0 ($+0.010416$, CI $[-0.000643, +0.021348]$, $2.53\times$ bytes), and slightly lower AUC at higher payload on WeChat D2Co ($-0.002261$, CI $[-0.007704, +0.003963]$, $1.81\times$ bytes), supporting framework portability via refitting rather than zero-shot transfer or universal GHP dominance.
+
+\input{tables/evaluation/tab_qr_cross_dataset}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{evaluation/fig_qr_04_cross_dataset_forest.pdf}
+  \caption{Paired Learned (\code{q0.9}) minus GHP (\code{q0.9}) AUC differences with 95\% user-cluster CIs across three external refits (\code{framework\_\allowbreak generalization.json}), with logical-byte ratios (Learned / GHP).}
+  \label{fig:cross_dataset_forest}
+\end{figure}
+
+\paragraph{Synthesis of RQ1--RQ3.}
+History requirements depend strongly on metric, chronology, and dataset (\textbf{RQ1}): retrospective KuaiRand AUC plateaus near 32--50 tokens ($-91.32\%$ reads at Fixed-50), whereas chronological KuaiRand separates AUC (favoring bounded histories under 71.82\% OOV) from Log Loss (lowest at Full). Policy families trade raw tokens, summary payload, and metrics differently (\textbf{RQ2}): summary-assisted selectors can improve Log Loss or dataset-specific AUC (notably VK-LSVD), while summary-free policies minimize logical payload. Finally, GHP reliably compiles preferences and expected targets into deterministic plans without retraining (\textbf{RQ3}) without universally dominating learned selection. \Cref{sec:scalability} next tests whether these algorithmic savings translate into measured serving throughput, tail latency, storage scalability, and network resilience.

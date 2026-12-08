@@ -36,22 +36,22 @@ ShortVideo-Technical-Report/
 ├── appendices/                 # Modular technical appendices (A through E, via \input):
 │   ├── A_dataset_integrity.tex #   Detailed splits, audits, and chronological OOV
 │   ├── B_algorithmic_details.tex # Metric table & extended model/compiler derivations
-│   ├── C_extended_results.tex  #   [planned] Extended policy comparisons & cohorts
+│   ├── C_extended_results.tex  #   Extended Fixed-K, ablations, cohorts & matched tables
 │   ├── D_system_reproducibility.tex # System config, telemetry & reproducibility
 │   └── E_supplementary_material.tex # Extended related-work table & supplementary figs
 ├── figures/                    # Compiled vector PDF figures by topic:
 │   ├── background/             #   Ch. 2 & App. E conceptual diagrams
-│   ├── architecture/           #   [planned] Ch. 4 model & system architecture diagrams
+│   ├── architecture/           #   Ch. 4 model, system & GHP compilation diagrams
 │   ├── dataset/                #   Ch. 3 & App. A dataset construction & characterization
-│   ├── evaluation/             #   [planned] Ch. 6 experimental quality–resource figures
+│   ├── evaluation/             #   Ch. 6 experimental quality–resource figures
 │   ├── scalability/            #   [planned] Ch. 7 serving & scalability figures
 │   ├── interface/              #   [planned] Ch. 8 interactive interface screenshots
 │   └── source/                 #   Editable vector SVG sources
 ├── tables/                     # Reusable monochrome LaTeX booktabs fragments:
 │   ├── background/             #   App. B metric definitions & App. E related-work table
 │   ├── dataset/                #   App. A dual-cohort split statistics table
-│   ├── architecture/           #   [planned] Ch. 4 architecture & policy tables
-│   ├── evaluation/             #   [planned] Ch. 6 / App. C policy & cross-dataset tables
+│   ├── architecture/           #   Ch. 4/App. B tensor & calibration table fragments
+│   ├── evaluation/             #   Ch. 6 / App. C policy, ablation & cross-dataset tables
 │   └── scalability/            #   [planned] Ch. 7 / App. D serving & storage tables
 ├── scripts/                    # Reproducible scripts (created as needed):
 │   ├── plotting/               #   Vector figure-generation scripts
@@ -97,7 +97,8 @@ latexmk -C
 pdfinfo build/main.pdf | grep -E "Pages|Page size"
 ```
 
-## Editing and Backup Policy
+## Page Budget & Editing Policy
 
-Before modifying any existing `.tex`, `.bib`, `.md`, or script file, copy the current version into `backups/` with a timestamped name. Follow the batch workflow documented in `AGENTS.md` and `REPORT_CONTRACT.md`.
+- **Author-approved page budget (Batch 07):** Main scientific body ~19–21 A4 pages; complete PDF ~32–34 pages (up to 35 pages acceptable; absolute maximum 35 pages including front matter, references, and technical appendices A–E).
+- **Backup policy:** Before modifying any existing `.tex`, `.bib`, `.md`, or script file, copy the current version into `backups/` with a timestamped name. Follow the batch workflow documented in `AGENTS.md` and `REPORT_CONTRACT.md`.
 

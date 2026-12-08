@@ -1,0 +1,22 @@
+% ============================================================================
+% tables/evaluation/tab_app_ablations.tex — Supporting Design Ablations
+% (Appendix C, §C.2; TAB-APP-02; verified from m4_research_v3 & m5/m6 artifacts)
+% ============================================================================
+\begin{table}[htbp]
+  \centering
+  \caption{Supporting ranker, selector, and retrieval design ablations on the canonical retrospective cohort (\EvidenceCommitShort). Checkpoint sizes reflect serialized disk files, not process RAM; native single-client HTTP selector timings belong to historical ablations (\cref{sec:scalability}).}
+  \label{tab:app_ablations}
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \renewcommand{\arraystretch}{0.99}
+  \begin{tabularx}{\textwidth}{@{}L{3.1cm}L{3.8cm}Y@{}}
+    \toprule
+    \textbf{Ablation Study} & \textbf{Compared Variants} & \textbf{Verified Outcome and Provenance} \\
+    \midrule
+    Ranker representation (7-cond.\ val AUC) & Residual-only vs.\ Behavior vs.\ Behavior+Distill & $0.724048$ vs.\ $0.728833$ vs.\ $0.728833$; Behavior retained at ep.~1 by ordered selection (\code{training\_ablation.csv}). \\
+    Shared vs.\ specialist rankers (test AUC) & Shared vs.\ Fixed-50 / Full-2048 specialists; Full-only at $K{=}50$ & At $K{=}50$: $0.70710$ vs.\ $0.70560$ ($\Delta{=}{+}0.00150$, CI $[-0.00219, +0.00578]$). At Full: $0.70789$ vs.\ $0.70972$ ($\Delta{=}{-}0.00183$, CI $[-0.00619, +0.00222]$). Full-only at $K{=}50$: $0.69773$ ($\Delta{=}{-}0.00787$, CI $[-0.01329, -0.00293]$). Disk size: $244$\,MB shared vs.\ $488$\,MB two specialists (\code{shared\_weights\_quality.csv}). \\
+    Selector model \& features (val utility) & ExtraTrees vs.\ Ridge (\code{M5}); \code{m5\_extra\_trees} vs.\ length / fixed (\code{M6}) & Validation utility loss $0.103554$ (ExtraTrees) vs.\ $0.283086$ (Ridge; \code{selector\_model\_ablation.csv}). Feature ablation: $0.078452$ (\code{m5\_extra\_trees}) vs.\ $0.106476$ (length-only) vs.\ $0.124880$ (context-free fixed; \code{CANONICAL\_CONFIGURATIONS.md}). \\
+    Lazy retrieval \& fused Ridge (\code{M4}) & Lazy vs.\ eager reads; fused vs.\ pipeline selector & Lazy read $15.90$ vs.\ $562.83$ tokens ($0.028\times$ eager) at identical AUC $0.703052$; fused selector $0.055$\,ms vs.\ $0.158$\,ms pipeline ($0.349\times$; \code{m4\_research\_v3/REPORT.md}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

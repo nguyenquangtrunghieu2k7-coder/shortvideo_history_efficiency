@@ -1,0 +1,30 @@
+% ============================================================================
+% tables/evaluation/tab_qr_cross_dataset.tex — Cross-Dataset Framework Evidence
+% (Ch. 6, §6.5; TAB-QR-03; verified from framework_generalization.json)
+% ============================================================================
+\begin{table}[htbp]
+  \centering
+  \caption{Cross-dataset portability across three external benchmarks (\num{6455} test examples each; dataset-specific rankers, vocabularies, and calibrations in \code{framework\_\allowbreak generalization.json}). Compare policies strictly within each dataset; common preference \code{q0.9} does not yield matched realized budgets.}
+  \label{tab:qr_cross_dataset}
+  \footnotesize
+  \setlength{\tabcolsep}{4.2pt}
+  \renewcommand{\arraystretch}{0.99}
+  \begin{tabular}{@{}l l r r r r r@{}}
+    \toprule
+    \textbf{Dataset} & \textbf{Policy} & \tabheadr{AUC} & \tabheadr{gAUC} & \tabheadr{Log Loss} & \tabheadr{Read tok} & \tabheadr{Logical bytes} \\
+    \midrule
+    KuaiRec~2.0      & Full History        & 0.5886 & 0.5373 & 0.3747 & 1,637.78 & 26,204 \\
+    KuaiRec~2.0      & Fixed-50            & 0.5775 & 0.5356 & 0.3972 &    50.00 &    800 \\
+    KuaiRec~2.0      & GHP \code{q0.9}     & 0.5767 & 0.5422 & 0.3947 &   100.00 &  1,600 \\
+    KuaiRec~2.0      & Learned \code{q0.9} & 0.5871 & 0.5166 & 0.3761 &    98.35 &  4,045 \\
+    \midrule
+    VK-LSVD          & Full History        & 0.6166 & 0.5827 & 0.6586 &   894.90 & 14,318 \\
+    VK-LSVD          & Fixed-50 / GHP \code{q0.9} & 0.6019 & 0.5954 & 0.6612 & 50.00 &    800 \\
+    VK-LSVD          & Learned \code{q0.9} & 0.6158 & 0.5797 & 0.6586 &    29.55 &  1,838 \\
+    \midrule
+    WeChat D2Co      & Full History        & 0.6041 & 0.5157 & 0.6760 &   332.92 &  5,327 \\
+    WeChat D2Co      & Fixed-50 / GHP \code{q0.9} & 0.5989 & 0.5201 & 0.6774 & 47.33 &    757 \\
+    WeChat D2Co      & Learned \code{q0.9} & 0.5967 & 0.5222 & 0.6789 &    53.25 &  1,374 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

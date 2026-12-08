@@ -1,0 +1,32 @@
+% ============================================================================
+% tables/evaluation/tab_app_cohorts_margins.tex — History Strata & Matched-Quality
+% Margins (Appendix C, §C.3; TAB-APP-03; verified from history_cohorts.csv,
+% cohort_uncertainty.csv, and matched_quality.csv)
+% ============================================================================
+\begin{table}[htbp]
+  \centering
+  \caption{Retrospective history-length strata (top, \num{6455} examples; \code{history\_\allowbreak cohorts.csv}, \code{cohort\_\allowbreak uncertainty.csv}) and exploratory matched-quality minimum-token points relative to Full History (bottom, \code{matched\_\allowbreak quality.csv}). No matched-quality policy achieves a lower 95\% CI bound above its negative margin.}
+  \label{tab:app_cohorts_margins}
+  \scriptsize
+  \setlength{\tabcolsep}{3.8pt}
+  \renewcommand{\arraystretch}{1.00}
+  \begin{tabular}{@{}l r r r r r@{}}
+    \toprule
+    \textbf{Stratum} & \tabheadr{Req.} & \tabheadr{Pos.} & \tabheadr{Fixed-50 $\Delta$AUC vs.\ Full [95\% CI]} & \tabheadr{B30 tok} & \tabheadr{Learned tok} \\
+    \midrule
+    0--50        &   337 &  38 & $+0.00000$ [$+0.00000, +0.00000$] & 16.69 & 16.20 \\
+    51--100      &   440 &  52 & $+0.00357$ [$-0.00452, +0.01105$] & 29.77 & 20.23 \\
+    101--256     & 1,309 & 147 & $+0.00378$ [$-0.00211, +0.01017$] & 30.52 & 21.99 \\
+    257--512     & 1,700 & 147 & $+0.00041$ [$-0.00571, +0.00607$] & 31.09 & 24.39 \\
+    513--1024    & 1,710 & 114 & $-0.00528$ [$-0.01231, +0.00270$] & 30.56 & 30.74 \\
+    1025--2048   &   959 &  37 & $+0.00211$ [$-0.01503, +0.02297$] & 30.66 & 37.07 \\
+    \midrule
+    \textbf{Margin} & \multicolumn{2}{l}{\textbf{Min-Token Policy (All)}} & \tabheadr{Paired $\Delta$AUC vs.\ Full [95\% CI]} & \tabheadr{Read tok} & \tabheadr{Noninf.\ CI?} \\
+    \midrule
+    $\le 0.001$  & \multicolumn{2}{l}{Random-50}                 & $-0.00009$ [$-0.00183, +0.00187$] & 48.84 & No \\
+    $\le 0.002$  & \multicolumn{2}{l}{Fixed-32}                  & $-0.00179$ [$-0.00515, +0.00180$] & 31.57 & No \\
+    $\le 0.005$  & \multicolumn{2}{l}{Optimized Lazy Adaptive}   & $-0.00484$ [$-0.01080, +0.00142$] & 15.90 & No \\
+    $\le 0.010$  & \multicolumn{2}{l}{Learned \code{q0.5}}       & $-0.00760$ [$-0.01551, -0.00020$] &  4.67 & No \\
+    \bottomrule
+  \end{tabular}
+\end{table}
