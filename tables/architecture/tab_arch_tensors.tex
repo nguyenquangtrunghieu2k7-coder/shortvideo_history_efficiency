@@ -4,22 +4,22 @@
 % ============================================================================
 \begin{table}[htbp]
   \centering
-  \caption{Shared Behavioral Ranker tensor dimensions and counted linear-layer MACs for recent-mode inference ($d = 32$, batch size $B$, tensor sequence length $T = \max(\Keff, 1)$). Linear hooks count only \code{nn.Linear} layers; nonlinearities, normalizations, and embedding lookups are excluded.}
+  \caption{Shared Behavioral Ranker tensor dimensions and counted linear-layer MACs for recent-mode inference ($d = 32$, batch size $B$, valid sequence length $L_{\mathrm{val}} = \Keff$, actual tensor sequence length $T = \max(L_{\mathrm{val}}, 1)$). Forward hooks count only \code{nn.Linear} layers; all other tensor operations (embedding lookups, additions, concatenations, normalizations, elementwise activations, and masked pooling) are uncounted.}
   \label{tab:arch_tensors}
   \footnotesize
   \setlength{\tabcolsep}{4.2pt}
   \renewcommand{\arraystretch}{1.02}
   \begin{tabularx}{\textwidth}{@{}L{3.55cm}L{3.15cm}L{3.25cm}Y@{}}
     \toprule
-    \textbf{Module / Tensor} & \textbf{Shape} & \textbf{Linear Operation} & \textbf{Counted Linear MACs / Request} \\
+    \textbf{Module / Tensor} & \textbf{Shape} & \textbf{Operation} & \textbf{Counted \code{nn.Linear} MACs / Req.} \\
     \midrule
-    Item embedding $\mathbf{e}_i$ & $(B, T, 32)$ / $(B, 32)$ & Table lookup + add & $0$ (non-linear table op) \\
-    User embedding $\mathbf{v}_u$ & $(B, 32)$ & Table lookup & $0$ (non-linear table op) \\
-    Per-token feature $\boldsymbol{\phi}_j$ & $(B, T, 129)$ & Concat ($4{\times}32 + 1$) & $0$ \\
+    Item embedding $\mathbf{e}_i$ & $(B, T, 32)$ / $(B, 32)$ & Table lookup + add & $0$ (not counted by \code{nn.Linear} hooks) \\
+    User embedding $\mathbf{v}_u$ & $(B, 32)$ & Table lookup & $0$ (not counted by \code{nn.Linear} hooks) \\
+    Per-token feature $\boldsymbol{\phi}_j$ & $(B, T, 129)$ & Concat ($4{\times}32 + 1$) & $0$ (not counted by \code{nn.Linear} hooks) \\
     Attention Layer 1 & $(B, T, 48)$ & $\mathrm{Linear}(129, 48)$ & $129 \times 48 \times T = 6{,}192\,T$ \\
     Attention Layer 2 & $(B, T, 2)$ & $\mathrm{Linear}(48, 2)$ & $48 \times 2 \times T = 96\,T$ \\
-    Two-head pooling & $(B, 2, 32)$ & Masked weighted sum & $0$ (non-Linear op) \\
-    Head input vector & $(B, 225)$ & Concat ($7{\times}32 + 1$) & $0$ \\
+    Two-head pooling & $(B, 2, 32)$ & Masked weighted sum & $0$ (not counted by \code{nn.Linear} hooks) \\
+    Head input vector & $(B, 225)$ & Concat ($7{\times}32 + 1$) & $0$ (not counted by \code{nn.Linear} hooks) \\
     Prediction Head Layer 1 & $(B, 96)$ & $\mathrm{Linear}(225, 96)$ & $225 \times 96 = 21{,}600$ \\
     Prediction Head Layer 2 & $(B, 1)$ & $\mathrm{Linear}(96, 1)$ & $96 \times 1 = 96$ \\
     \midrule
@@ -27,3 +27,4 @@
     \bottomrule
   \end{tabularx}
 \end{table}
+

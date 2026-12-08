@@ -1,10 +1,44 @@
 % ============================================================================
 % appendices/D_system_reproducibility.tex — Appendix D: System Configuration
-% and Reproducibility (migrated from sections/10_reproducibility.tex in Batch 05A)
+% and Reproducibility (populated in Batch 06; telemetry expanded in Ch. 7)
 % ============================================================================
 \section{System Configuration and Reproducibility}
 \label{app:system_reproducibility}
 \label{sec:reproducibility}
 
-\skeletonnote{Migrated from \code{sections/10\_reproducibility.tex} and expanded for Batch 05A scope. To be populated in the methodology and scalability batches with: compact artifact mapping from approved descriptive terminology (\cref{sec:proposed_framework}) to internal repository identifiers (\code{M4}, \code{M5}, \code{M6}, \code{Global Policy v1}); canonical release branch \EvidenceBranch{} at commit \EvidenceCommitShort{} and isolated chronological branch \code{experiment/chronological-validation-v1} at \code{891dc1c}; hardware, runtime, Docker, storage, and controlled network-emulation configurations; container digests and artifact hashes; extended system telemetry tables; and exact reproduction commands.}
+This appendix consolidates the terminology-to-artifact mapping, verified training and calibration settings, benchmark environments, and authoritative provenance hashes backing \cref{sec:proposed_framework,sec:methodology}. Complete per-trial CSV telemetry and executable commands reside in the versioned research repository rather than being duplicated in full here.
 
+\subsection{Repository Provenance and Terminology Mapping}
+\label{app:provenance_mapping}
+
+Canonical experimental evidence originates from branch \code{\EvidenceBranch} at commit \code{\EvidenceCommitShort} (full SHA in \code{CANONICAL\_\allowbreak CONFIGURATIONS.md}), while the isolated strict-chronological validation cohort originates from branch \code{experiment/\allowbreak chronological-\allowbreak validation-\allowbreak v1} at commit \code{891dc1c} (\code{chronological\_\allowbreak validation\_\allowbreak v1/\allowbreak summary.json}). Descriptive report terms map deterministically to repository components: \emph{Shared Behavioral Ranker} $\leftrightarrow$ \code{M4 Behavior} (\code{m4\_\allowbreak ranker.py}, \code{m4\_\allowbreak behavior.py}); \emph{Full History} / \emph{Fixed-$\Kbud$} $\leftrightarrow$ \code{recent\_<K>} / \code{fixed\_<K>} (\code{global\_\allowbreak serving.py}, \code{m3\_\allowbreak store.py}); \emph{Random} and \emph{Semantic Selection} $\leftrightarrow$ \code{random50} and \code{semantic\_<K>} (\code{m3\_\allowbreak product.py}); \emph{Lazy Adaptive Selection} $\leftrightarrow$ INT8 lazy fused Ridge (\code{m3\_\allowbreak product.py}); \emph{Learned Adaptive Selection} $\leftrightarrow$ \code{M5} ExtraTrees with \code{FastPredictor} and recovered \code{M6} winner \code{m5\_\allowbreak extra\_\allowbreak trees} (\code{m5\_\allowbreak selector.py}, \code{m5\_\allowbreak fast\_\allowbreak predictor.py}); and \emph{Global History Policy (GHP)} $\leftrightarrow$ \code{Global Policy v1} (\code{global\_\allowbreak policy.py}, \code{global\_\allowbreak serving.py}).
+
+\subsection{Experimental Environment and Configuration Reference}
+\label{app:config_reference}
+
+\Cref{tab:repro_config} summarizes verified training, calibration, uncertainty, serving, storage, network, and external-dataset configurations, explicitly distinguishing CLI defaults from executed run settings where they differ.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Reproducibility reference for training, calibration, uncertainty, and serving protocols (full ledgers in \code{CANONICAL\_\allowbreak CONFIGURATIONS.md} and repository JSON artifacts).}
+  \label{tab:repro_config}
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \renewcommand{\arraystretch}{0.99}
+  \begin{tabularx}{\textwidth}{@{}L{2.85cm}Y@{}}
+    \toprule
+    \textbf{Axis} & \textbf{Verified Configuration and Authoritative Provenance} \\
+    \midrule
+    Ranker training & $d = 32$, \code{AdamW} ($\text{lr}=7{\times}10^{-4}$, wd $0.01$), grad-clip $5.0$, BCE + mode aux.\ losses, no distillation in retained Behavior. \code{m4\_train.py} defaults: \num{12} epochs, batch \num{32}, patience \num{3}, seed \num{42}. Executed: canonical \code{m4\_release.py} \num{10} max epochs (stopped ep.~4, best ep.~1; \code{config.json}); chronological \num{12} max epochs (stopped ep.~5, best ep.~2); external runs \num{12} max epochs. \\
+    Checkpoint sel. & Mean validation AUC over 7 conditions: Recent-50/2048, Semantic-50/128, Prune-50, Merge-50, Hybrid-50. \\
+    Calibration & User-grouped 65\% user shuffle (seed \num{42}): retrospective \num{4366} fit / \num{2088} rem.; chronological \num{4219} fit (\num{457} of \num{704} val users) / \num{2235} rem. Original 8-action grid $\mathcal{K}_0$. \\
+    Bootstrap & \num{500} user-cluster replicates, seed \num{42}, 95\% percentile CI (\num{922} retro / \num{761} chrono test users). Canonical: AUC, gAUC, Log Loss; chronological: AUC vs.\ Full and Fixed-50. \\
+    Environment & Apple Mac16,8 (\num{12} CPUs, \num{24}\,GiB RAM), Linux/ARM64 Docker. Recommender: \num{2} CPUs, \num{6}\,GiB; remote RPC storage: \num{2} CPUs, \num{2}\,GiB. Native CPU matched pilot: 2 Torch threads, separate process. Parity tolerance: $2{\times}10^{-5}$. \\
+    HTTP suites & Original Docker: \num{18} profiles, \num{256} reqs, $\{1,4,8\}$w $\times$ 3 (\num{41472} reqs). Diversity: \num{6455} reqs $\times$ 4 policies, 8w $\times$ 1 (\num{25820}). Concurrency: 3 policies, \num{256} reqs, $\{1,4,8,16,32\}$w $\times$ 3 (\num{11520}). Open-loop: 32w, 64-slot FIFO + two 300\,s sustained runs at policy-specific presaturation rates. \\
+    Network lab & \num{7} profiles $\times$ \num{5} controlled RPC profiles (\num{256} reqs, $\{1,4,8\}$w $\times$ 3, \num{80640} reqs): \code{local\_direct} (no RPC), \code{rpc\_loopback} ($0$\,ms), \code{same\_zone\_fast} ($0.5$\,ms / \num{1000}\,Mbps), \code{remote\_moderate} ($2$\,ms / \num{100}\,Mbps), \code{remote\_constrained} ($10$\,ms / \num{10}\,Mbps). \\
+    Storage scaling & Isolated $1\times, 2\times, 5\times, 10\times$ cloned-key snapshots; \num{256}-example fixed \& spanning workloads, 8w $\times$ 3 (Docker) + warm sequential native lookup. \\
+    External data & KuaiRec~2.0 (\code{watch\_ratio} $>2.0$, \code{678188c}), VK-LSVD \code{up0.001\_ip0.001} wks 20--25 ($\ge 10$\,s), WeChat D2Co days 1--14 (ratio $\ge 0.8$, \code{d51c41d}); \num{6455} test examples \& \num{7680} native Global HTTP reqs each. \\
+    Artifact hashes & Canonical ckpt \code{92e5b1da...3449}, snapshot \code{b69bcdb9...002c}, Docker image \code{sha256:15848ed0...4340}; chrono ckpt \code{e0c56aa7...f1fa}, vocab \code{53b9dc9e...e30e}, calibration \code{abea908b...ca43} (\code{canonical\_artifact\_hashes.json}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

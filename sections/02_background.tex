@@ -38,7 +38,7 @@ History management distinguishes nominal budget $\Kbud$, effective length $\Keff
   \label{fig:bg_history_mechanisms}
 \end{figure}
 
-Histories reside in sharded indexed storage with optional Bloom filters. Accounting separates \emph{logical payload bytes} (modeled token plus summary bytes), \emph{serialized RPC bytes} (HTTP/JSON bodies), and \emph{physical storage I/O} (disk reads, distinct from warm-cache lookups), plus ranker \emph{linear MACs} ($C_{\mathrm{MAC}}$) versus \emph{complete FLOPs}. Measured end-to-end latency percentiles (\emph{p50}, \emph{p95}, \emph{p99}) and throughput reflect concurrency and queuing rather than a sum of independent stage percentiles (\cref{fig:bg_serving_decomposition} in \cref{app:supplementary_material}; \cref{tab:bg_metrics} in \cref{app:algorithmic_details}).
+Histories reside in sharded indexed storage with optional Bloom filters. Accounting separates \emph{logical payload bytes} (modeled token plus summary bytes), \emph{serialized RPC bytes} (HTTP/JSON bodies), and \emph{physical storage I/O} (disk reads, distinct from warm-cache lookups), plus ranker \emph{linear MACs} ($C_{\mathrm{MAC}}$) versus \emph{complete FLOPs}. Measured end-to-end latency percentiles (\emph{p50}, \emph{p95}, \emph{p99}) and throughput reflect concurrency and queuing rather than a sum of independent stage percentiles (\cref{fig:ghp_serving_architecture} in \cref{sec:framework_overview}; \cref{tab:bg_metrics} in \cref{app:algorithmic_details}).
 
 \subsection{Evaluation Metrics and Pareto Optimality}
 \label{sec:bg_metrics}

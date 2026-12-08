@@ -357,7 +357,7 @@ def make_fig_02_shared_ranker():
     )
 
     # ---- Column 1: Inputs & Shared Representations (x = 0.15 .. 5.55) ----
-    box(ax, 0.15, 7.18, 2.45, 1.28, "History IDs\n$[i_1, \\ldots, i_L]$\n+ mask $m_j$ ($L \\leq 2048$)", fc=LIGHT, ec=SLATE, fontsize=6.9)
+    box(ax, 0.15, 7.18, 2.45, 1.28, "History IDs\n$[i_1, \\ldots, i_T]$, mask $m_j$\n$T=\\max(L_{\\mathrm{val}}, 1)$", fc=LIGHT, ec=SLATE, fontsize=6.75)
     box(ax, 2.85, 7.18, 2.65, 1.28, "Candidate ID $c$\n(shares item\nembedding table)", fc=LIGHT, ec=TEAL, fontsize=7.1)
 
     emb_group = FancyBboxPatch(
@@ -397,7 +397,7 @@ def make_fig_02_shared_ranker():
         zorder=1,
     )
     ax.add_patch(attn_group)
-    ax.text(9.20, 8.20, "Two-Head Attention Pooling (Non-Transformer)", ha="center", va="center", fontsize=7.35, fontweight="bold", color=TEAL)
+    ax.text(9.20, 8.20, "Two-Head Attention Pooling (Non-Transformer)", ha="center", va="center", fontsize=6.95, fontweight="bold", color=TEAL)
 
     box(
         ax,
@@ -407,7 +407,7 @@ def make_fig_02_shared_ranker():
         1.40,
         "Per-Token Feature $\\phi_j$ (129D = $4{\\times}32 + 1$)\n"
         "$[\\mathbf{x}_j,\\; \\mathbf{v}_c,\\; \\mathbf{v}_u,\\; \\mathbf{x}_j \\odot \\mathbf{v}_c,\\; \\rho_j]$\n"
-        "Recency $\\rho_j = \\log(1 + L - j)/\\log(2049)$",
+        "Recency $\\rho_j = \\log(1 + L_{\\mathrm{val}} - j)/\\log(2049)$",
         fc="white",
         ec=TEAL,
         fontsize=7.0,
@@ -570,7 +570,7 @@ def make_fig_ghp_compilation():
     # Suboptimal mixture chord K=10..50
     ax.plot([9.966331, 48.975034], [0.284406324, 0.281758243], color=MUTED, linewidth=0.95, linestyle=":", zorder=2, label="Non-optimal feasible mixture (e.g., $K\\in\\{10,50\\}$)")
 
-    # Dominated fixed actions (K=5, 10, 20)
+    # Fixed actions strictly above the lower convex envelope (K=5, 10, 20; K=1 off-scale above)
     ax.scatter(
         [p[1] for p in dom_pts],
         [p[2] for p in dom_pts],
@@ -580,7 +580,7 @@ def make_fig_ghp_compilation():
         edgecolor=SLATE,
         linewidth=1.2,
         zorder=4,
-        label="Dominated fixed actions ($K\\in\\{1,5,10,20\\}$)",
+        label="Above lower convex envelope ($K\\in\\{1,5,10,20\\}$)",
     )
 
     # Envelope vertices (K=0, 50, 100)
@@ -623,7 +623,7 @@ def make_fig_ghp_compilation():
                 arrowprops=dict(arrowstyle="->", color=SLATE, lw=0.75))
     ax.annotate("$K=10$", xy=(9.97, 0.284406), xytext=(14.5, 0.28505), fontsize=7.3, color=SLATE,
                 arrowprops=dict(arrowstyle="->", color=SLATE, lw=0.75))
-    ax.annotate("$K=20$\n(above 0–50 chord)", xy=(19.86, 0.282936), xytext=(2.2, 0.28378), fontsize=7.1, color=SLATE,
+    ax.annotate("$K=20$\n(above 0–50 mix)", xy=(19.86, 0.282936), xytext=(15.5, 0.28105), fontsize=6.85, color=SLATE,
                 arrowprops=dict(arrowstyle="->", color=SLATE, lw=0.75))
     ax.annotate("$K=50$\n(48.98, 0.28176)", xy=(48.98, 0.281758), xytext=(53.5, 0.28240), fontsize=7.3, color=NAVY, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.8))

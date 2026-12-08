@@ -10,7 +10,7 @@ This appendix provides metric definitions, behavioral representation derivations
 \subsection{Metric and Resource-Accounting Definitions}
 \label{app:metric_definitions}
 
-\Cref{tab:bg_metrics} consolidates the predictive-quality, resource-accounting, and serving-performance metrics introduced in \cref{sec:bg_metrics}. Throughout the report, token counts separate available length $\Nlen$, effective selected length $\Keff$, physically retrieved tokens $R_{\mathrm{read}}$, and ranker attention inputs $R_{\mathrm{model}}$; payload accounting separates logical bytes, serialized HTTP/JSON RPC bytes, and physical I/O; and compute accounting distinguishes ranker linear MACs ($C_{\mathrm{MAC}}$) from complete FLOPs.
+\Cref{tab:bg_metrics} consolidates the quality, resource, and serving metrics from \cref{sec:bg_metrics}, keeping $\Nlen$, $\Keff$, $R_{\mathrm{read}}$, and $R_{\mathrm{model}}$ distinct alongside logical bytes vs.\ RPC bytes vs.\ physical I/O and linear MACs ($C_{\mathrm{MAC}}$) vs.\ complete FLOPs.
 
 \input{tables/background/tab_bg_metrics}
 
@@ -27,7 +27,7 @@ Randomized truncated SVD ($3$ power iterations, seed~$42$) factorizes $\mathbf{P
 \subsection{Ranker Tensor Dimensions and Linear-MAC Accounting}
 \label{app:tensor_accounting}
 
-\Cref{tab:arch_tensors} details the tensor shapes and exact \code{nn.Linear} MAC counts for single-request recent-mode inference in \code{m4\_ranker.py} and \code{global\_serving.py}. Because empty histories ($\Keff = 0$) pass a single masked padding token ($T = \max(\Keff, 1) = 1$), No History incurs $21{,}696 + 6{,}288 = 27{,}984$ linear MACs and Fixed-50 has a nominal upper bound of $21{,}696 + 6{,}288 \times 50 = 336{,}096$ linear MACs. Optional prune/merge modes execute additional linear gate layers not covered by this recent-mode formula.
+\Cref{tab:arch_tensors} details the tensor shapes and exact \code{nn.Linear} MAC counts for single-request recent-mode inference in \code{m4\_ranker.py} and \code{global\_serving.py}, distinguishing valid length $L_{\mathrm{val}} = \Keff$ from actual tensor length $T = \max(L_{\mathrm{val}}, 1)$ (yielding \num{27984} MACs at $\Keff = 0$ and \num{336096} at Fixed-50). Optional prune/merge modes execute additional linear gates not included in this recent-mode formula.
 
 \input{tables/architecture/tab_arch_tensors}
 
@@ -35,33 +35,25 @@ Randomized truncated SVD ($3$ power iterations, seed~$42$) factorizes $\mathbf{P
 \label{app:mixture_proof}
 
 \paragraph{Extreme-point sufficiency.}
-Consider the GHP mixture linear program in \cref{eq:ghp_lp} over finite nonempty feasible set $\mathcal{K}_f \subseteq \mathcal{K}_0$ with one expected average read-token constraint $\sum_{k \in \mathcal{K}_f} \lambda_k \bar{n}(k) \le \bar{B}$. Suppose a feasible point $\boldsymbol{\lambda}$ has support $\mathcal{S} = \{k \in \mathcal{K}_f : \lambda_k > 0\}$ of cardinality $\lvert \mathcal{S} \rvert \ge 3$. The homogeneous linear system $\sum_{k \in \mathcal{S}} \delta_k = 0$ and $\sum_{k \in \mathcal{S}} \delta_k \bar{n}(k) = 0$ has at least three unknowns and only two equations, so it admits a nonzero vector $\boldsymbol{\delta} \neq \mathbf{0}$ supported on $\mathcal{S}$. For sufficiently small $\varepsilon > 0$, both $\boldsymbol{\lambda} + \varepsilon\boldsymbol{\delta}$ and $\boldsymbol{\lambda} - \varepsilon\boldsymbol{\delta}$ remain nonnegative, sum to~$1$, and preserve $\sum_k \lambda_k \bar{n}(k) \le \bar{B}$. Hence $\boldsymbol{\lambda}$ is a strict convex combination of two distinct feasible points and cannot be an extreme point. Because the feasible region is a nonempty compact polytope, the linear objective attains its minimum at an extreme point having $\lvert \mathcal{S} \rvert \le 2$: either a single feasible action ($\lvert \mathcal{S} \rvert = 1$, including when the average budget is inactive) or a two-budget convex combination with $\bar{n}(k_a) < \bar{B} < \bar{n}(k_b)$ and $p_b = (\bar{B} - \bar{n}(k_a))/(\bar{n}(k_b) - \bar{n}(k_a))$. Degenerate optima with larger support may exist, and this two-budget sufficiency relies strictly on having a single expected average constraint after per-action hard filtering; it does not extend to arbitrary multi-constraint LPs.
+Consider the GHP mixture linear program in \cref{eq:ghp_lp} over finite nonempty feasible set $\mathcal{K}_f \subseteq \mathcal{K}_0$ with one expected average read-token constraint $\sum_{k \in \mathcal{K}_f} \lambda_k \bar{n}(k) \le \bar{B}$. Suppose a feasible point $\boldsymbol{\lambda}$ has support $\mathcal{S} = \{k \in \mathcal{K}_f : \lambda_k > 0\}$ of cardinality $\lvert \mathcal{S} \rvert \ge 3$. The homogeneous linear system $\sum_{k \in \mathcal{S}} \delta_k = 0$ and $\sum_{k \in \mathcal{S}} \delta_k \bar{n}(k) = 0$ has at least three unknowns and only two equations, so it admits a nonzero vector $\boldsymbol{\delta} \neq \mathbf{0}$ supported on $\mathcal{S}$. For sufficiently small $\varepsilon > 0$, both $\boldsymbol{\lambda} + \varepsilon\boldsymbol{\delta}$ and $\boldsymbol{\lambda} - \varepsilon\boldsymbol{\delta}$ remain nonnegative, sum to~$1$, and preserve $\sum_k \lambda_k \bar{n}(k) \le \bar{B}$. Hence $\boldsymbol{\lambda}$ is a strict convex combination of two distinct feasible points and cannot be an extreme point. Because the feasible region is a nonempty compact polytope, the linear objective attains its minimum at \emph{some} extreme point having $\lvert \mathcal{S} \rvert \le 2$: either a single feasible action ($\lvert \mathcal{S} \rvert = 1$, including when $\bar{B}$ is inactive) or a two-budget convex combination with $\bar{n}(k_a) < \bar{B} < \bar{n}(k_b)$ and $p_b = (\bar{B} - \bar{n}(k_a))/(\bar{n}(k_b) - \bar{n}(k_a))$. This establishes existence of an optimal solution with at most two supported budgets rather than claiming every optimal solution has $\lvert \mathcal{S} \rvert \le 2$ (degenerate collinear optima may have larger support), and relies strictly on having a single expected average constraint after per-action hard filtering.
 
-\paragraph{Exact compiler and online assignment pseudocode.}
-Listing~\ref{lst:ghp_compiler} summarizes the compiler (\code{compile\_policy}) and online selector (\code{select}) in \code{global\_policy.py}.
+\paragraph{Compact compiler and online assignment pseudocode.}
+Listing~\ref{lst:ghp_compiler} condenses the core compilation and SHA-256 selection logic; complete schema validation, reload locking, and invariant assertions reside in \code{global\_policy.py} and \code{global\_serving.py}.
 
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,caption={Exact $O(\lvert\mathcal{K}_0\rvert^2)$ GHP compiler enumeration and deterministic SHA-256 online budget assignment (\code{global\_policy.py}).},label={lst:ghp_compiler}]
-Function CompilePolicy(table, doc):
-  Validate revision >= 1, grid == "original", optional B_bar in [0, 2048]
-  Normalize (alpha, 1 - alpha) and cost weights (gamma_1, gamma_2, gamma_3)
-  For each k in K_0 = (0, 1, 5, 10, 20, 50, 100, 2048):
-    c[k] <- gamma_1*(n_bar[k]/50) + gamma_2*(16*n_bar[k]/800)
-            + gamma_3*(m_bar[k]/336096)
-    J[k] <- alpha*(ell_bar[k] - ell_bar[2048])/0.01 + (1 - alpha)*c[k]
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,caption={GHP $O(\lvert\mathcal{K}_0\rvert^2)$ compilation and SHA-256 budget assignment (\code{global\_policy.py}).},label={lst:ghp_compiler}]
+CompilePolicy(table, doc):
+  Normalize alpha, (gamma_1, gamma_2, gamma_3); evaluate c[k], J[k] on K_0
   K_f <- {k in K_0 : k <= K_max, 16*k <= B_max, 21696+6288*max(k,1) <= C_max}
-  Cands <- empty list
-  For each i in K_f:
-    If B_bar is None or n_bar[i] <= B_bar + 1e-10:
-      Append (J[i], c[i], idx(i), idx(i), 0.0) to Cands
+  Cands <- {(J[i], c[i], idx(i), idx(i), 0.0) :
+            i in K_f, B_bar is None or n_bar[i] <= B_bar + 1e-10}
   If B_bar is not None:
-    For each (i, j) in K_f x K_f with n_bar[i] < B_bar < n_bar[j]:
+    For (i, j) in K_f x K_f with n_bar[i] < B_bar < n_bar[j]:
       p_b <- (B_bar - n_bar[i]) / (n_bar[j] - n_bar[i])
-      Append ((1-p_b)*J[i]+p_b*J[j], (1-p_b)*c[i]+p_b*c[j], idx(i), idx(j), p_b)
-  If Cands is empty: raise InfeasiblePolicyError
-  (obj, cost, i*, j*, p_b*) <- min(Cands)    # deterministic lexicographic min
+      Add ((1-p_b)*J[i]+p_b*J[j], (1-p_b)*c[i]+p_b*c[j], idx(i), idx(j), p_b)
+  If Cands is empty: reject policy; else (i*, j*, p_b*) <- lex-min(Cands)
   Return Plan(k_a=K_0[i*], k_b=K_0[j*], prob_b=p_b*, expected stats, revision)
 
-Function SelectBudget(plan, key):
+SelectBudget(plan, key):
   h <- BigEndianUint64(SHA256("global-v1:" + key)[0:8])
   Return plan.k_b if h < floor(plan.prob_b * 2^64) else plan.k_a
 \end{lstlisting}

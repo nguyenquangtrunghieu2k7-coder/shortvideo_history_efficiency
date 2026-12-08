@@ -52,9 +52,11 @@ This registry defines the canonical symbols, LaTeX macros (declared in `preamble
 | $\mathbf{b}_i, \mathbf{r}_{h(i)} \in \mathbb{R}^{32}$ | Vectors | Frozen train-only PPMI-SVD behavioral vector and learned hashed residual embedding ($\mathbf{e}_i = \mathbf{b}_i + \mathbf{r}_{h(i)}$) | Ch. 4 (§4.2) |
 | $h(i)$ | Index map | Residual bucket hash: $h(i) = 1 + ((i - 1) \bmod 32{,}767)$ for $i > 0$, $h(0) = 0$ | Ch. 4 (§4.2) |
 | $\mathbf{x}_j, \mathbf{v}_c, \mathbf{v}_u \in \mathbb{R}^{32}$ | Vectors | Historical token representation $\mathbf{e}_{i_j}$, candidate representation $\mathbf{e}_c$, and user embedding ($\usr \bmod 4{,}096$) | Ch. 4 (§4.2) |
-| $m_j, \rho_j, \boldsymbol{\phi}_j$ | Scalar / Vector | Token validity mask ($m_j \in \{0,1\}$), normalized reverse-rank recency $\rho_j = \log(1 + L - j)/\log(2049)$, and 129-D token feature | Ch. 4 (§4.2) |
-| $\ell_{j,h}, w_{j,h}, \mathbf{p}_h$ | Scalars / Vector | Clipped attention logit ($\in [-20,20]$), masked normalized weight, and 32-D interest vector for head $h \in \{1, 2\}$ | Ch. 4 (§4.2) |
-| $L_{\mathrm{model}}, \boldsymbol{\psi}$ | Scalar / Vector | Effective model-input length (sum of detached weights) and 225-D prediction-head feature vector | Ch. 4 (§4.2) |
+| $L_{\mathrm{val}}, T, m_j$ | Integers / Mask | Valid sequence length ($\sum_{j=1}^T m_j$; equals $\Keff$ in recent mode), actual tensor sequence length $T = \max(L_{\mathrm{val}}, 1)$ ($T=1$ masked padding token on empty history), and binary padding mask $m_j \in \{0,1\}$ | Ch. 4 (§4.2) |
+| $\rho_j, \boldsymbol{\phi}_j$ | Scalar / Vector | Normalized reverse-rank recency $\rho_j = \log(1 + L_{\mathrm{val}} - j)/\log(2049)$ and 129-D per-token feature | Ch. 4 (§4.2) |
+| $\ell_{j,h}, w_{j,h}, \mathbf{p}_h$ | Scalars / Vector | Clipped attention logit ($\in [-20,20]$), masked attention weight (denominator floored at $10^{-8}$; equals $0$ when masked), and 32-D interest vector for head $h \in \{1, 2\}$ | Ch. 4 (§4.2) |
+| $L_{\mathrm{model}}, \boldsymbol{\psi}$ | Scalar / Vector | Effective model-token count (sum of detached token weights; $0$ on empty history despite $T=1$) and 225-D prediction-head feature vector | Ch. 4 (§4.2) |
+| $\Delta_b, \policy_{\mathrm{ref}}$ | Scalar / Policy | Paired user-cluster bootstrap AUC difference $\mathrm{AUC}_b(\policy) - \mathrm{AUC}_b(\policy_{\mathrm{ref}})$ on replicate $b \in \{1,\ldots,500\}$ | Ch. 5 (§5.3) |
 | $\mathcal{K}_0, \mathcal{K}_f$ | Finite sets | Original 8-budget GHP compiler grid $\{0,1,5,10,20,50,100,2048\}$ and hard-cap-filtered feasible subset | Ch. 4 (§4.4) |
 | $\bar{n}(k), \bar{\ell}(k), \bar{m}(k)$ | Scalars | Validation-fit calibration means for effective tokens, clipped BCE, and linear MACs at nominal budget $k$ | Ch. 4 (§4.4) |
 | $\gamma_1, \gamma_2, \gamma_3$ | Scalars ($\ge 0, \sum=1$) | Normalized resource-cost weights for tokens, logical bytes, and linear MACs (distinct from $w_{j,h}$, $\alpha$, $\lambda_k$) | Ch. 4 (§4.4) |
