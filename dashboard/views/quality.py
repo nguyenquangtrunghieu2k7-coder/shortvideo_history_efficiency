@@ -3,6 +3,7 @@ import streamlit as st
 
 from dashboard.charts import LABELS, frontier_chart, mixture_chart, name, show
 from dashboard.components.layout import heading, table
+from dashboard.components import scientific_frontier
 from dashboard.metrics import BASELINES, HIGHLIGHTS, equivalent_policies, quality_difference, relative_improvement
 
 QUALITY_METRICS = ["auc", "gauc", "logloss"]
@@ -69,3 +70,6 @@ def render(reports):
         "Shading separates k_a and k_b within each policy. Mixture expectations use validation, "
         "and the trade-off chart above uses offline test measurements. Sources: quality_cost.csv and compiled_plans.json."
     )
+
+    st.divider()
+    scientific_frontier.render(reports)

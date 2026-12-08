@@ -20,6 +20,8 @@ LABELS = {
     "rps": "Throughput (requests/s)", "mean_injected_ms": "Mean injected delay (ms / request)",
     "mean_rpc_body_bytes": "Mean RPC JSON body (B / request)", "wall_s": "Trial duration (s)",
     "auc": "AUC", "gauc": "gAUC", "logloss": "Log loss",
+    "container_cpu_pct_of_one_core": "Container CPU (% of one core)",
+    "process_peak_sampled_rss_bytes": "Sampled process peak RSS (bytes)",
     "mean_selector_ms": "Selector (ms)", "mean_storage_ms": "Storage (ms)", "mean_model_ms": "Model (ms)",
 }
 NAMES = {

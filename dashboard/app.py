@@ -10,10 +10,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from dashboard.components.layout import STYLE
 from dashboard.data_loader import ReportError, Reports
-from dashboard.views import cloud, docker, explorer, integrity, overview, quality
+from dashboard.views import cloud, docker, explorer, integrity, overview, quality, scalability
 
 PAGES = {
     "Research Overview": overview.render,
+    "Dataset & Scalability": scalability.render,
     "Quality–Cost Trade-off": quality.render,
     "Docker Performance": docker.render,
     "Cloud Sensitivity": cloud.render,

@@ -17,10 +17,10 @@ def render(reports):
     corrected = windows.loc[windows.disposition.eq("replaced")]
     uncertain = windows.loc[windows.disposition.eq("retained_overlap_uncertain")]
 
-    st.warning(
-        f"{len(uncertain)} retained local_direct trials have uncertain measured sleep overlap. "
-        f"The audit replaced {len(corrected)} confirmed interruptions and preserved their original rows."
-    )
+    if len(uncertain):
+        st.warning(f"{len(uncertain)} retained local_direct trials have uncertain measured sleep overlap.")
+    else:
+        st.success(f"All {len(corrected)} audit-flagged windows now use measured replacements. The originals remain archived.")
     st.subheader("Benchmark completeness", anchor=False)
     summaries = {label: reports.summary(path) for label, path in SUITES.items()}
     grid = pd.concat([
@@ -57,15 +57,16 @@ def render(reports):
           {f"{metric}_original": f"Original {LABELS[metric]}",
            f"{metric}_replacement": f"Replacement {LABELS[metric]}", **LABELS})
 
-    with st.expander("Uncertain trial windows"):
-        warn_timing(uncertain, windows)
-        table(uncertain[[*TRIAL_KEY, "policy_check_start_ict", "next_policy_check_or_file_end_ict",
-                         "original_wall_s"]].assign(profile=lambda f: f.profile.map(name)), {
-            **LABELS, "policy_check_start_ict": "Policy check start (ICT)",
-            "next_policy_check_or_file_end_ict": "Next check or file write (ICT)",
-            "original_wall_s": "Original measured duration (s)",
-        })
-        st.caption("Policy checks and file writes bound the trial. The audit could not establish the exact timing of measurement for these rows.")
+    if len(uncertain):
+        with st.expander("Uncertain trial windows"):
+            warn_timing(uncertain, windows)
+            table(uncertain[[*TRIAL_KEY, "policy_check_start_ict", "next_policy_check_or_file_end_ict",
+                             "original_wall_s"]].assign(profile=lambda f: f.profile.map(name)), {
+                **LABELS, "policy_check_start_ict": "Policy check start (ICT)",
+                "next_policy_check_or_file_end_ict": "Next check or file write (ICT)",
+                "original_wall_s": "Original measured duration (s)",
+            })
+            st.caption("Policy checks and file writes bound the trial. The audit could not establish the exact timing of measurement for these rows.")
 
     st.subheader("Validation gates and provenance", anchor=False)
     full_name = st.selectbox("Full suite", ["Full Docker", "Full Cloud Sensitivity"])
@@ -85,7 +86,12 @@ def render(reports):
             "requests", "max_score_delta", "first_warmup", "final_trial_end",
             "observed_sleep_events", "linux_recommender_manifest",
         )})
-        st.caption(f"Replacement windows recorded: {len(replacement_windows)}.")
+        second_path = reports.root/"execution_integrity/second_pass_summary.json"
+        if second_path.is_file():
+            second = reports.json("execution_integrity/second_pass_summary.json",
+                                  ["requests", "utc_first_warmup", "utc_last_end", "observed_sleep_events"])
+            st.json({k: second[k] for k in ("requests", "utc_first_warmup", "utc_last_end", "observed_sleep_events")})
+        st.caption(f"Replacement windows recorded across passes: {len(replacement_windows)}.")
     with st.expander("Experimental limitations and audit text"):
         st.markdown("\n".join(f"- {line}" for line in summary.get("limitations", [])))
         plain_links = re.sub(r"\[([^\]]+)\]\(execution_integrity/[^)]+\)", r"\1", audit_md)

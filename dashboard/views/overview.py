@@ -48,12 +48,12 @@ def render(reports):
     audit = sums["Full Cloud Sensitivity"]["execution_integrity"]
     st.subheader("Experimental scope", anchor=False)
     st.write(
-        "Offline quality uses a reused, exploratory test set. Serving benchmarks replay a smaller frozen sample "
+        "Offline quality uses a reused exploratory test set with overlapping train and test time ranges. Serving benchmarks replay a smaller frozen sample "
         "on one host. Cloud Sensitivity uses controlled storage-link delays in local Docker. "
         "Linear MACs and logical bytes are resource proxies."
     )
     st.info(
-        f"The Cloud Sensitivity audit replaced {audit['original_trials_replaced']} confirmed sleep-overlap trials. "
-        f"{audit['retained_trials_with_uncertain_overlap']} retained local_direct timing windows remain uncertain."
+        f"The Cloud Sensitivity audit archives and replaces {audit['original_trials_replaced']} flagged trials. "
+        f"Unresolved flagged timing windows: {audit['retained_trials_with_uncertain_overlap']}."
     )
     st.caption("Sources: quality_cost.csv, the four suite summaries, and EXECUTION_INTEGRITY.md.")

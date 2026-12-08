@@ -15,11 +15,11 @@ Research reference implementation for reducing the history-processing cost of sh
 
 ## Scientific evaluation
 
-The scientific evaluation verifies the KuaiRand history contract, documents a discrepancy between the chronological split metadata and the keys consumed by the frozen ranker, and compares 125 cached policy configurations on 6,455 paired examples. Treat the quality estimates as exploratory. The report includes vector figures and lists the remaining full-test replay, load and storage experiments. [Scientific evaluation](reports/global_release_v1/scientific_evaluation/SCIENTIFIC_EVALUATION.md)
+The scientific evaluation verifies the KuaiRand history contract, documents a discrepancy between the chronological split metadata and the keys consumed by the frozen ranker, and compares 125 cached policy configurations on 6,455 paired examples. Treat the quality estimates as exploratory. The report includes the 6,455-example HTTP replay, matched 1–32-worker controls, offered and sustained load, 1×–10× synthetic storage, and measured frontiers from optimized implementations. [Scientific evaluation](reports/global_release_v1/scientific_evaluation/SCIENTIFIC_EVALUATION.md)
 
 ## Research dashboard
 
-Explore the Global Policy architecture, offline quality and resource trade-offs, Docker and Cloud Sensitivity results, compiler behavior and the execution audit. The dashboard reads the committed public reports, including the audited Cloud Sensitivity results.
+Explore the Global Policy architecture, dataset and scalability, offline and measured frontiers, Docker and Cloud Sensitivity, compiler behavior and execution integrity. The dashboard reads the committed public reports, including the audited Cloud Sensitivity results.
 
 ![Global Policy research dashboard showing the benchmark totals and serving architecture](dashboard/preview.png)
 

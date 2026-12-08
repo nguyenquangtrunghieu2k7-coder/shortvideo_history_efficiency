@@ -48,10 +48,14 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(grid["Actual trials"].sum(), expected)
             self.assertEqual(grid[["Missing", "Unexpected", "Duplicates", "Wrong request count"]].sum().sum(), 0)
         windows, original, replacement, replacement_times, rerun = self.reports.audit()
-        self.assertEqual(len(original), 16)
-        self.assertEqual(len(replacement_times), 16)
+        self.assertEqual(len(original), 41)
+        self.assertEqual(len(replacement_times), 41)
         self.assertEqual(rerun["requests"], 4096)
-        self.assertIn("25 retained local_direct", timing_caveat(cloud.comparison, windows))
+        self.assertIsNone(timing_caveat(cloud.comparison, windows))
+        historical = windows.copy()
+        row = historical.index[historical.environment.eq("local_direct")][0]
+        historical.loc[row, "disposition"] = "retained_overlap_uncertain"
+        self.assertIn("1 retained local_direct", timing_caveat(cloud.comparison, historical))
         self.assertIsNone(timing_caveat(cloud.comparison.query("environment == 'remote_constrained'"), windows))
         self.assertIsNone(timing_caveat(replacement, windows))
         for row in replacement.itertuples():
@@ -122,8 +126,15 @@ class AppTests(unittest.TestCase):
                     app.sidebar.selectbox[0].set_value("logloss").run()
                     self.assert_clean(app)
                     self.assertIn("Log loss", app.subheader[0].value)
+                    next(r for r in app.radio if r.label=="Comparison scope").set_value("Measured system").run()
+                    self.assert_clean(app)
+                    self.assertTrue(any(x.label=="Matched workers" for x in app.selectbox))
+                if page == "Dataset & Scalability":
+                    self.assertTrue(any(m.value=="11,756,073" for m in app.metric))
+                    next(x for x in app.selectbox if x.label=="Storage working set").set_value("spanning").run()
+                    self.assert_clean(app)
                 if page == "Cloud Sensitivity":
-                    self.assertTrue(any("uncertain" in w.value for w in app.warning))
+                    self.assertFalse(app.warning)
                     next(x for x in app.sidebar.multiselect if x.label == "Environments").set_value(
                         ["remote_constrained"]
                     ).run()
