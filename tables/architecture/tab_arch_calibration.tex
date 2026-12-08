@@ -1,0 +1,26 @@
+% ============================================================================
+% tables/architecture/tab_arch_calibration.tex — Canonical GHP Calibration Table
+% Monochrome booktabs table (TAB-ARCH-01; verified from calibration.json)
+% ============================================================================
+\begin{table}[htbp]
+  \centering
+  \caption{Canonical validation calibration table over \num{4366} user-grouped validation-fit requests (\code{calibration.json}, canonical revision \EvidenceCommitShort). Actions $k \in \{0, 50, 100, 2048\}$ form the lower convex envelope of $(\bar{n}(k), \bar{\ell}(k))$; this is offline calibration data, not test-set performance.}
+  \label{tab:arch_calibration}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \renewcommand{\arraystretch}{0.99}
+  \begin{tabular}{@{}r r r r l@{}}
+    \toprule
+    \tabheadr{$k$} & \tabheadr{Eff.\ tokens $\bar{n}(k)$} & \tabheadr{Mean BCE $\bar{\ell}(k)$} & \tabheadr{Linear MACs $\bar{m}(k)$} & \textbf{Envelope Role} \\
+    \midrule
+    \num{0}    &   0.000000 & 0.283219923 &    \num{27984.000} & Lower-hull vertex \\
+    \num{1}    &   0.998626 & 0.296886167 &    \num{27984.000} & Dominated (above hull) \\
+    \num{5}    &   4.989464 & 0.286582673 &    \num{53078.391} & Dominated (above hull) \\
+    \num{10}   &   9.966331 & 0.284406324 &    \num{84372.929} & Dominated (above hull) \\
+    \num{20}   &  19.863949 & 0.282936371 &   \num{146609.151} & Dominated ($>0$--$50$ chord) \\
+    \num{50}   &  48.975034 & 0.281758243 &   \num{329659.657} & Lower-hull vertex \\
+    \num{100}  &  95.007787 & 0.281169852 &   \num{619113.609} & Lower-hull vertex \\
+    \num{2048} & 574.074439 & 0.280734342 & \num{3631484.713} & Lower-hull vertex (Full ref.) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

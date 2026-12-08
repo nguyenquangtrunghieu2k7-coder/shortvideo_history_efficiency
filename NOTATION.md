@@ -45,10 +45,22 @@ This registry defines the canonical symbols, LaTeX macros (declared in `preamble
 | $\mathbf{c}(x, a)$, $\mathcal{D}$, $\Pi$, $\mathcal{A}_{\mathrm{feas}}(x)$ | Vector / Dist. / Sets | Per-request resource vector, reference request distribution, policy class, and per-request feasible action set (hard caps) | Ch. 3 (§3.3) |
 | $K_{\max}$, $\bar{B}$ | Integer / Real ($\ge 0$) | Hard per-request history cap vs. expected average read-token budget constraint | Ch. 3 (§3.3) |
 
-### Reserved Implementation Extension Symbols (To Be Verified in Ch. 4 Batch)
+### 2c. Proposed Framework & Algorithmic Symbols (Registered in Batch 05B)
 
-- Exact two-head candidate- and user-conditioned attention scoring network and 225-feature interaction head (`m4_ranker.py`, `m4_behavior.py`).
-- Policy action set $\mathcal{A}$, validation-calibrated expected excess BCE, normalized resource cost weights, and deterministic hash-mixture weights $p_a$ (`global_policy.py`, `m5_selector.py`).
+| Symbol | Type / Domain | Meaning | First Use |
+|---|---|---|---|
+| $\mathbf{b}_i, \mathbf{r}_{h(i)} \in \mathbb{R}^{32}$ | Vectors | Frozen train-only PPMI-SVD behavioral vector and learned hashed residual embedding ($\mathbf{e}_i = \mathbf{b}_i + \mathbf{r}_{h(i)}$) | Ch. 4 (§4.2) |
+| $h(i)$ | Index map | Residual bucket hash: $h(i) = 1 + ((i - 1) \bmod 32{,}767)$ for $i > 0$, $h(0) = 0$ | Ch. 4 (§4.2) |
+| $\mathbf{x}_j, \mathbf{v}_c, \mathbf{v}_u \in \mathbb{R}^{32}$ | Vectors | Historical token representation $\mathbf{e}_{i_j}$, candidate representation $\mathbf{e}_c$, and user embedding ($\usr \bmod 4{,}096$) | Ch. 4 (§4.2) |
+| $m_j, \rho_j, \boldsymbol{\phi}_j$ | Scalar / Vector | Token validity mask ($m_j \in \{0,1\}$), normalized reverse-rank recency $\rho_j = \log(1 + L - j)/\log(2049)$, and 129-D token feature | Ch. 4 (§4.2) |
+| $\ell_{j,h}, w_{j,h}, \mathbf{p}_h$ | Scalars / Vector | Clipped attention logit ($\in [-20,20]$), masked normalized weight, and 32-D interest vector for head $h \in \{1, 2\}$ | Ch. 4 (§4.2) |
+| $L_{\mathrm{model}}, \boldsymbol{\psi}$ | Scalar / Vector | Effective model-input length (sum of detached weights) and 225-D prediction-head feature vector | Ch. 4 (§4.2) |
+| $\mathcal{K}_0, \mathcal{K}_f$ | Finite sets | Original 8-budget GHP compiler grid $\{0,1,5,10,20,50,100,2048\}$ and hard-cap-filtered feasible subset | Ch. 4 (§4.4) |
+| $\bar{n}(k), \bar{\ell}(k), \bar{m}(k)$ | Scalars | Validation-fit calibration means for effective tokens, clipped BCE, and linear MACs at nominal budget $k$ | Ch. 4 (§4.4) |
+| $\gamma_1, \gamma_2, \gamma_3$ | Scalars ($\ge 0, \sum=1$) | Normalized resource-cost weights for tokens, logical bytes, and linear MACs (distinct from $w_{j,h}$, $\alpha$, $\lambda_k$) | Ch. 4 (§4.4) |
+| $\Delta_{\ell}(k), c(k), J(k)$ | Scalars | Excess validation BCE $\bar{\ell}(k) - \bar{\ell}(2048)$, normalized resource cost, and GHP scalar objective $\alpha\Delta_{\ell}(k)/0.01 + (1-\alpha)c(k)$ | Ch. 4 (§4.4) |
+| $\lambda_k, k_a, k_b, p_b$ | Probabilities / Budgets | LP mixture weights, compiled lower/upper nominal budgets, and upper-budget selection probability | Ch. 4 (§4.4) |
+| $\mathbf{C}, \mathbf{P}, \mathbf{U}_{d'}, \boldsymbol{\Sigma}_{d'}$ | Matrices | Sparse training co-occurrence matrix ($B_{\mathrm{ctx}}=2{,}048$ hashed context buckets), PPMI matrix, and truncated SVD factors | App. B (§B.2) |
 
 ## 3. Mandatory Accounting Distinctions
 

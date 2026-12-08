@@ -1,20 +1,76 @@
 % ============================================================================
 % appendices/B_algorithmic_details.tex — Appendix B: Extended Model and
-% Algorithmic Details (created in Batch 05A; ranker/GHP details added Batch 05B)
+% Algorithmic Details (metrics from Batch 05A; derivations added Batch 05B)
 % ============================================================================
 \section{Extended Model and Algorithmic Details}
 \label{app:algorithmic_details}
 
-This appendix collects extended definitions, mathematical derivations, tensor specifications, pseudocode, and resource-accounting formulas supporting \cref{sec:background,sec:dataset_problem,sec:proposed_framework}.
+This appendix provides metric definitions, behavioral representation derivations, ranker tensor and MAC accounting, the Global History Policy (GHP) extreme-point optimality proof and pseudocode, and supporting selector/compression formulas backing \cref{sec:background,sec:dataset_problem,sec:proposed_framework}.
 
 \subsection{Metric and Resource-Accounting Definitions}
 \label{app:metric_definitions}
 
-\Cref{tab:bg_metrics} consolidates the predictive-quality, resource-accounting, and serving-performance metrics introduced in \cref{sec:bg_metrics}. Throughout the study, token counts explicitly separate available causal length $\Nlen$, effective selected length $\Keff$, physically retrieved tokens $R_{\mathrm{read}}$, and ranker attention inputs $R_{\mathrm{model}}$; payload accounting separates modeled logical bytes (raw tokens plus optional block summaries), serialized HTTP/JSON RPC bytes, and physical storage I/O; and compute accounting distinguishes ranker linear multiply--accumulate counts ($C_{\mathrm{MAC}}$) from complete FLOPs.
+\Cref{tab:bg_metrics} consolidates the predictive-quality, resource-accounting, and serving-performance metrics introduced in \cref{sec:bg_metrics}. Throughout the report, token counts separate available length $\Nlen$, effective selected length $\Keff$, physically retrieved tokens $R_{\mathrm{read}}$, and ranker attention inputs $R_{\mathrm{model}}$; payload accounting separates logical bytes, serialized HTTP/JSON RPC bytes, and physical I/O; and compute accounting distinguishes ranker linear MACs ($C_{\mathrm{MAC}}$) from complete FLOPs.
 
 \input{tables/background/tab_bg_metrics}
 
-\subsection{Extended Ranker, Policy-Compiler, and Accounting Derivations}
-\label{app:ranker_ghp_details}
+\subsection{Behavioral Representation Derivation}
+\label{app:behavior_derivation}
 
-\skeletonnote{Reserved for Batch 05B: extended behavioral co-occurrence representation derivations, tensor-by-tensor Shared Behavioral Ranker specifications (\code{m4\_ranker.py}, \code{m4\_behavior.py}), Global History Policy optimization derivations and pseudocode (\code{global\_policy.py}), supporting selector and retrieval mechanisms, and exact byte/linear-MAC accounting formulas.}
+Frozen behavioral vectors $\mathbf{b}_i \in \mathbb{R}^{32}$ (\code{m4\_behavior.py}) are constructed strictly from training histories. For every training history sequence $[v_1, \ldots, v_L]$ with $L \ge 2$ and each offset $\delta \in \{1, 2, 4\}$ ($L > \delta$), directed item--context pairs $(v_t, b_{\mathrm{ctx}}(v_{t+\delta}))$ and $(v_{t+\delta}, b_{\mathrm{ctx}}(v_t))$ are accumulated into a sparse count matrix $\mathbf{C} \in \mathbb{R}_{\ge 0}^{(V+1)\times B_{\mathrm{ctx}}}$ with $B_{\mathrm{ctx}} = 2{,}048$ hashed context buckets, where $b_{\mathrm{ctx}}(v) = (v \cdot 2654435761) \bmod 2048$. Let $\mathcal{I}_{\mathrm{act}} = \{i : C_{i\ast} > 0\}$ denote active items, with row sums $C_{i\ast} = \sum_j C_{ij}$, column sums $C_{\ast j} = \sum_{i \in \mathcal{I}_{\mathrm{act}}} C_{ij}$, and total count $C_{\mathrm{tot}} = \sum_{i \in \mathcal{I}_{\mathrm{act}},\, j} C_{ij}$. For each observed positive entry $C_{ij} > 0$ on $\mathcal{I}_{\mathrm{act}}$, the sparse positive pointwise mutual information (PPMI) matrix $\mathbf{P}$ has entries
+\begin{equation}
+  \mathrm{PPMI}(i, j) = \max\!\left(0,\; \log\frac{C_{ij}\, C_{\mathrm{tot}}}{\max(C_{i\ast}\, C_{\ast j},\; 10^{-8})}\right).
+  \label{eq:app_ppmi}
+\end{equation}
+Randomized truncated SVD ($3$ power iterations, seed~$42$) factorizes $\mathbf{P}$ at rank $d' = \max(1, \allowbreak \min(d, \allowbreak \min(\lvert \mathcal{I}_{\mathrm{act}} \rvert, B_{\mathrm{ctx}}) - 1))$ as $\mathbf{P} \approx \mathbf{U}_{d'}\boldsymbol{\Sigma}_{d'}\mathbf{V}_{d'}^\top$. Active item rows are formed as $\tilde{\mathbf{b}}_i = (\mathbf{U}_{d'}\boldsymbol{\Sigma}_{d'}^{1/2})_i$ and L2-normalized to $\mathbf{b}_i = \tilde{\mathbf{b}}_i / \max(\lVert \tilde{\mathbf{b}}_i \rVert_2, 10^{-8})$. Padding index~$0$, inactive items $i \notin \mathcal{I}_{\mathrm{act}}$ (including chronological \code{<UNK>}), and any dimensions beyond $d'$ remain zero-filled.
+
+\subsection{Ranker Tensor Dimensions and Linear-MAC Accounting}
+\label{app:tensor_accounting}
+
+\Cref{tab:arch_tensors} details the tensor shapes and exact \code{nn.Linear} MAC counts for single-request recent-mode inference in \code{m4\_ranker.py} and \code{global\_serving.py}. Because empty histories ($\Keff = 0$) pass a single masked padding token ($T = \max(\Keff, 1) = 1$), No History incurs $21{,}696 + 6{,}288 = 27{,}984$ linear MACs and Fixed-50 has a nominal upper bound of $21{,}696 + 6{,}288 \times 50 = 336{,}096$ linear MACs. Optional prune/merge modes execute additional linear gate layers not covered by this recent-mode formula.
+
+\input{tables/architecture/tab_arch_tensors}
+
+\subsection{Two-Budget Mixture Optimality and Compiler Pseudocode}
+\label{app:mixture_proof}
+
+\paragraph{Extreme-point sufficiency.}
+Consider the GHP mixture linear program in \cref{eq:ghp_lp} over finite nonempty feasible set $\mathcal{K}_f \subseteq \mathcal{K}_0$ with one expected average read-token constraint $\sum_{k \in \mathcal{K}_f} \lambda_k \bar{n}(k) \le \bar{B}$. Suppose a feasible point $\boldsymbol{\lambda}$ has support $\mathcal{S} = \{k \in \mathcal{K}_f : \lambda_k > 0\}$ of cardinality $\lvert \mathcal{S} \rvert \ge 3$. The homogeneous linear system $\sum_{k \in \mathcal{S}} \delta_k = 0$ and $\sum_{k \in \mathcal{S}} \delta_k \bar{n}(k) = 0$ has at least three unknowns and only two equations, so it admits a nonzero vector $\boldsymbol{\delta} \neq \mathbf{0}$ supported on $\mathcal{S}$. For sufficiently small $\varepsilon > 0$, both $\boldsymbol{\lambda} + \varepsilon\boldsymbol{\delta}$ and $\boldsymbol{\lambda} - \varepsilon\boldsymbol{\delta}$ remain nonnegative, sum to~$1$, and preserve $\sum_k \lambda_k \bar{n}(k) \le \bar{B}$. Hence $\boldsymbol{\lambda}$ is a strict convex combination of two distinct feasible points and cannot be an extreme point. Because the feasible region is a nonempty compact polytope, the linear objective attains its minimum at an extreme point having $\lvert \mathcal{S} \rvert \le 2$: either a single feasible action ($\lvert \mathcal{S} \rvert = 1$, including when the average budget is inactive) or a two-budget convex combination with $\bar{n}(k_a) < \bar{B} < \bar{n}(k_b)$ and $p_b = (\bar{B} - \bar{n}(k_a))/(\bar{n}(k_b) - \bar{n}(k_a))$. Degenerate optima with larger support may exist, and this two-budget sufficiency relies strictly on having a single expected average constraint after per-action hard filtering; it does not extend to arbitrary multi-constraint LPs.
+
+\paragraph{Exact compiler and online assignment pseudocode.}
+Listing~\ref{lst:ghp_compiler} summarizes the compiler (\code{compile\_policy}) and online selector (\code{select}) in \code{global\_policy.py}.
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,caption={Exact $O(\lvert\mathcal{K}_0\rvert^2)$ GHP compiler enumeration and deterministic SHA-256 online budget assignment (\code{global\_policy.py}).},label={lst:ghp_compiler}]
+Function CompilePolicy(table, doc):
+  Validate revision >= 1, grid == "original", optional B_bar in [0, 2048]
+  Normalize (alpha, 1 - alpha) and cost weights (gamma_1, gamma_2, gamma_3)
+  For each k in K_0 = (0, 1, 5, 10, 20, 50, 100, 2048):
+    c[k] <- gamma_1*(n_bar[k]/50) + gamma_2*(16*n_bar[k]/800)
+            + gamma_3*(m_bar[k]/336096)
+    J[k] <- alpha*(ell_bar[k] - ell_bar[2048])/0.01 + (1 - alpha)*c[k]
+  K_f <- {k in K_0 : k <= K_max, 16*k <= B_max, 21696+6288*max(k,1) <= C_max}
+  Cands <- empty list
+  For each i in K_f:
+    If B_bar is None or n_bar[i] <= B_bar + 1e-10:
+      Append (J[i], c[i], idx(i), idx(i), 0.0) to Cands
+  If B_bar is not None:
+    For each (i, j) in K_f x K_f with n_bar[i] < B_bar < n_bar[j]:
+      p_b <- (B_bar - n_bar[i]) / (n_bar[j] - n_bar[i])
+      Append ((1-p_b)*J[i]+p_b*J[j], (1-p_b)*c[i]+p_b*c[j], idx(i), idx(j), p_b)
+  If Cands is empty: raise InfeasiblePolicyError
+  (obj, cost, i*, j*, p_b*) <- min(Cands)    # deterministic lexicographic min
+  Return Plan(k_a=K_0[i*], k_b=K_0[j*], prob_b=p_b*, expected stats, revision)
+
+Function SelectBudget(plan, key):
+  h <- BigEndianUint64(SHA256("global-v1:" + key)[0:8])
+  Return plan.k_b if h < floor(plan.prob_b * 2^64) else plan.k_a
+\end{lstlisting}
+
+\subsection{Supporting Selector and Compression Formulas}
+\label{app:selector_details}
+
+\paragraph{Learned adaptive and fused lazy selectors.}
+For each request $x$, the canonical learned selector (\code{m5\_selector.py}) computes cosine similarities $\mathbf{s}$ between the candidate vector $\mathbf{v}_{\cand}$ and all INT8 block centroids, assembling a 74-dimensional feature vector $\mathbf{f}(x) = [\log(1+\Nlen)/\log(2049),\, \mathrm{stats}_9(\mathbf{s}),\, \mathbf{v}_{\cand},\, \mathbf{v}_{\usr}]$, where $\mathrm{stats}_9(\mathbf{s})$ contains the maximum, mean, standard deviation, last-block value, 75th/25th quantiles, positive fraction, max-minus-last gap, and mean of the last four blocks (all zeros if $\Nlen = 0$). A validation-fitted ExtraTrees ensemble (traversed natively via \code{FastPredictor}) predicts per-action excess BCE $\hat{\Delta}_{\ell}(x, a)$ relative to Full History and picks the feasible action minimizing $\alpha\,\hat{\Delta}_{\ell}(x, a)/0.01 + (1 - \alpha)\,c(x, a)$ with cost-then-index tie-breaking. For the optimized Lazy Adaptive Ridge selector (\code{m3\_product.py}, \code{m5\_fast\_predictor.py}), standardization $(\boldsymbol{\mu}, \boldsymbol{\sigma})$ and Ridge weights $(\mathbf{W}_{\mathrm{ridge}}, \mathbf{b}_{\mathrm{ridge}})$ are collapsed offline into one affine step: $\mathbf{W}_{\mathrm{fused}} = \mathbf{W}_{\mathrm{ridge}}\,\mathrm{diag}(\boldsymbol{\sigma})^{-1}$ and $\mathbf{b}_{\mathrm{fused}} = \mathbf{b}_{\mathrm{ridge}} - \mathbf{W}_{\mathrm{fused}}\boldsymbol{\mu}$.
+
+\paragraph{Pruning and pairwise merging paths.}
+In \code{m4\_ranker.py}, optional compression paths replace binary mask $m_j$ in \cref{eq:two_head_attn} with continuous/selected weights $u_j \in [0, 1]$. \emph{Pruning} scores each token via $\mathrm{Linear}(129, 32) \to \mathrm{GELU} \to \mathrm{Linear}(32, 1)$ and retains the top-$k$ valid indices using a straight-through estimator during training plus an auxiliary budget-matching penalty. \emph{Merging} pairs consecutive \emph{retrieved} tokens $(2r - 1, 2r)$ (padding odd lengths by one zero-weight token), computes cosine similarity $s_r = \cos(\mathbf{x}_{2r-1}, \mathbf{x}_{2r})$ against candidate--user threshold $\tau = \tanh(\mathrm{Linear}(64, 1)([\mathbf{v}_{\cand}, \mathbf{v}_{\usr}]))$, and merges pairs with $s_r \ge \tau$ into $\tfrac{1}{2}(\mathbf{x}_{2r-1} + \mathbf{x}_{2r})$ while zeroing the second token's weight (compacting nonzero-weight positions at inference before attention pooling).
