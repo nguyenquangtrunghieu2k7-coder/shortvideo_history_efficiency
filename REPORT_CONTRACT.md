@@ -122,20 +122,27 @@ Maintain `NOTATION.md` as the authoritative notation registry.
 
 Maintain `FIGURE_TABLE_REGISTRY.md` as the authoritative visual registry.
 
+### Document Visual Identity (Revised in Batch 02 — Authoritative)
+- **Traditional minimal black-and-white academic style:** white pages, plain black text, plain black headings, plain black captions, and unobtrusive black citations and hyperlinks (no colored link boxes).
+- **No decorative color** in the cover page or report body; no decorative horizontal rules beneath section headings; no promotional subtitles or internal development/batch/Git metadata on the visible cover.
+- **Monochrome tables:** native LaTeX `booktabs` tables in black and white, with no color-filled cells, no vertical rules, and no ornamental lines.
+- **Simple pagination:** prefer plain page numbers alone (or a minimal monochrome running header only if genuinely useful).
+
 ### Figures
+- Color is permitted **only** in scientific plots, technical diagrams, and actual interface screenshots (Chapter 8) when it improves information transmission.
 - Prefer vector PDF for LaTeX inclusion; retain SVG or reproducible plotting scripts in `figures/source/` or `scripts/`.
 - Use embedded fonts and selectable text for reliable PDF text extraction and review.
-- Maintain consistent typography, mathematical notation, and restrained black/navy/teal + colorblind-friendly policy colors.
+- Maintain consistent typography, mathematical notation, and restrained colorblind-friendly plot palettes.
 - Target a minimum practical label size of approximately 9 pt at final A4 print size.
 - Use white backgrounds; distinguish methods with markers, line styles, and direct labels—not color alone.
 - Avoid overlapping labels, excessive whitespace, and unnecessary decoration.
-- Include axis units, experimental conditions, and informative captions.
+- Include axis units, experimental conditions, and informative captions (black text).
 - Use screenshots **only** when demonstrating the actual interactive interface (Chapter 8).
 - Every experimental figure must originate from verified source data. Clearly distinguish illustrative architecture diagrams from experimental measurements.
 - Preserve the approved **Shared Behavioral Ranker** diagram concept: history items and candidate items share a representation combining behavioral vectors and learned hashed residuals; user embeddings participate in candidate-aware two-head history aggregation; feature interactions feed the prediction head. Generate the final diagram in a later batch directly from the verified implementation.
 
 ### Tables
-- Use native LaTeX tables with `booktabs`; avoid vertical rules.
+- Use native monochrome LaTeX tables with `booktabs`; avoid vertical rules and color-filled cells.
 - Align numerical columns with `siunitx` where appropriate and maintain consistent precision.
 - Clearly distinguish measured, calculated, and expected quantities.
 - Include reference columns, baseline-relative differences, and uncertainty intervals where useful; use **Full History** and **Fixed-50** as comparison references when scientifically appropriate.
@@ -153,6 +160,7 @@ Maintain `LITERATURE_MATRIX.md` and `references.bib`.
 - Compare the proposed framework with the closest relevant approaches.
 - Verify titles, authors, years, venues, DOIs, and arXiv identifiers; explicitly distinguish peer-reviewed publications from preprints.
 - Never invent citations or claim novelty merely because a related work has not yet been identified.
+- **Introduction editorial scoping rule (added Batch 02):** Avoid broad categorical claims that prior literature does not support history-budget control. Scope all comparisons strictly to the inspected methods and emphasize the specific architectural integration and empirical question addressed by Global History Policy (GHP).
 
 ---
 
@@ -175,7 +183,7 @@ Maintain `EVIDENCE_REGISTRY.md`. For every material scientific claim, record: Cl
 
 ## 11. Report Structure, Format, and Length
 
-- **Format:** A4, single-column LaTeX, 10–11 pt body font, clean academic margins, restrained black/navy/teal visual identity.
+- **Format:** A4, single-column LaTeX, 11 pt Latin Modern body font, clean academic margins, traditional minimal black-and-white academic typography (color restricted strictly to scientific plots, technical diagrams, and Chapter 8 interface screenshots).
 - **Target length:** 27–29 pages.
 - **Absolute maximum:** 30 pages (including cover, contents, figures, tables, references, and reproducibility information).
 - Avoid unnecessary forced page breaks between chapters/sections; the page budget below is a planning allocation.

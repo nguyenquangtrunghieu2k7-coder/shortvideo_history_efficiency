@@ -23,17 +23,19 @@ ShortVideo-Technical-Report/
 ├── NOTATION.md                 # Authoritative mathematical notation registry
 ├── EVIDENCE_REGISTRY.md        # Verified scientific claims and terminology mappings
 ├── FIGURE_TABLE_REGISTRY.md    # Visual style rules and figure/table registry
-├── LITERATURE_MATRIX.md        # Literature review verification matrix (Batch 01)
+├── LITERATURE_MATRIX.md        # Verified literature review comparison matrix
+├── RESEARCH_GAP_DRAFT.md       # Research gap synthesis and contribution framing
+├── EVALUATION_INTEGRITY.md     # Split-key verification and chronological audit
 ├── README.md                   # This file
-├── main.tex                    # Master LaTeX entry point and cover page
-├── preamble.tex                # Typography, geometry, colors, packages, and macros
-├── references.bib              # Verified BibLaTeX bibliography
+├── main.tex                    # Master LaTeX entry point (includes sections/*)
+├── preamble.tex                # Minimal black-and-white A4 typography & macros
+├── references.bib              # Verified BibLaTeX bibliography (24 entries)
 ├── latexmkrc                   # latexmk build configuration (output in build/)
 ├── sections/                   # Modular report chapters (00 through 10)
 ├── figures/                    # Compiled vector PDF figures (and source/ for SVGs)
-├── tables/                     # Reusable LaTeX table fragments
+├── tables/                     # Reusable monochrome LaTeX table fragments
 ├── scripts/                    # Reproducible figure/table generation scripts
-├── build/                      # Compiled PDF (build/main.pdf) and auxiliary files
+├── build/                      # Compiled PDF (build/main.pdf) and aux files
 └── backups/                    # Pre-edit file backups
 ```
 

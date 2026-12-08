@@ -2,10 +2,10 @@
 
 This registry tracks all planned and generated figures and tables, enforces the visual identity and readability contract, and maintains provenance links to verified data artifacts.
 
-## 1. Visual Identity & Style Conventions
+## 1. Visual Identity & Style Conventions (Revised in Batch 02)
 
-- **Document palette:** Restrained black (`#111827`), deep navy (`#1B365D`), and muted teal (`#0F766E`), with neutral slate gray (`#4B5563` / `#E5E7EB`) for rules and subtle accents.
-- **Plot policy color & marker convention (colorblind-friendly, distinguishable in grayscale):**
+- **Document prose, cover, headings, captions, hyperlinks, and tables:** Strictly traditional black-and-white academic typography (white pages, black text, black headings without ornamental rules, unobtrusive black links, monochrome `booktabs` tables with no color-filled cells or vertical rules).
+- **Scientific plots and technical diagrams (color permitted where it improves information transmission):** White backgrounds, restrained colorblind-friendly palette distinguishable in grayscale via markers, line styles, and direct labels:
   - *Global History Policy (GHP)*: Deep Navy (`#1B365D`), solid line (`-`), circle marker (`o`)
   - *Fixed-K / Fixed-50*: Muted Teal (`#0F766E`), dashed line (`--`), square marker (`s`)
   - *Full History*: Charcoal (`#374151`), dotted line (`:`), diamond marker (`D`)
@@ -13,7 +13,7 @@ This registry tracks all planned and generated figures and tables, enforces the 
   - *Lazy Adaptive Selection*: Slate Purple (`#6D4C9E`), densely dashed, downward triangle (`v`)
   - *Semantic / Random / Compression Baselines*: Muted Olive / Warm Gray, distinct open markers
 - **Format & typography:** Vector PDF (`figures/*.pdf`) for LaTeX inclusion, with editable SVG or plotting scripts retained in `figures/source/` or `scripts/`. Embedded fonts, selectable text, white backgrounds, minimum practical label size ≈ 9 pt at A4 print size.
-- **Tables:** Native LaTeX (`booktabs`, `siunitx`, no vertical rules). Distinguish measured, calculated, and expected values; include Full History and Fixed-50 references where appropriate.
+- **Tables:** Native monochrome LaTeX (`booktabs`, `siunitx`, no vertical rules, no color-filled cells). Distinguish measured, calculated, and expected values; include Full History and Fixed-50 references where appropriate.
 - **Screenshots:** Permitted **only** in Chapter 8 to show the actual interactive application interface.
 
 ---

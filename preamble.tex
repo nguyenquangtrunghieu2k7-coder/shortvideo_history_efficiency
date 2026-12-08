@@ -1,5 +1,5 @@
 % ============================================================================
-% preamble.tex — Typography, Layout, Visual Identity, and Notation Macros
+% preamble.tex — Minimal Black-and-White Academic Typography & Notation Macros
 % Technical Report: Adaptive Behavioral History Management for
 % Resource-Efficient Short-Video Recommendation
 % ============================================================================
@@ -13,28 +13,17 @@
 % --- Page Geometry (A4, single-column, balanced academic margins) -----------
 \usepackage[
   a4paper,
-  left=24mm,
-  right=24mm,
+  left=25mm,
+  right=25mm,
   top=25mm,
   bottom=25mm,
-  headheight=22pt,
-  headsep=7mm,
-  footskip=10mm
+  footskip=11mm
 ]{geometry}
 
 \usepackage{setspace}
 \setstretch{1.08}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1.5pt minus 1pt}
-
-% --- Color Palette (Restrained Black / Navy / Teal Academic Identity) -------
-\usepackage{xcolor}
-\definecolor{InkBlack}{HTML}{111827}
-\definecolor{DeepNavy}{HTML}{1B365D}
-\definecolor{MutedTeal}{HTML}{0F766E}
-\definecolor{SlateGray}{HTML}{4B5563}
-\definecolor{RuleGray}{HTML}{CBD5E1}
-\definecolor{SoftTint}{HTML}{F8FAFC}
 
 % --- Mathematics and Units --------------------------------------------------
 \usepackage{amsmath}
@@ -52,14 +41,13 @@
   uncertainty-mode=separate
 }
 
-% --- Graphics, Floats, and Tables -------------------------------------------
+% --- Graphics, Floats, and Monochrome Tables --------------------------------
 \usepackage{graphicx}
 \graphicspath{{figures/}}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{tabularx}
 \usepackage{multirow}
-\usepackage{colortbl}
 \usepackage{float}
 \usepackage{caption}
 \usepackage{subcaption}
@@ -69,8 +57,7 @@
 
 \captionsetup{
   font={small},
-  labelfont={bf,color=DeepNavy},
-  textfont={color=InkBlack},
+  labelfont={bf},
   skip=6pt
 }
 \captionsetup[table]{position=top}
@@ -84,42 +71,30 @@
 \lstset{
   basicstyle=\ttfamily\footnotesize,
   breaklines=true,
-  frame=single,
-  rulecolor=\color{RuleGray},
-  backgroundcolor=\color{SoftTint},
+  frame=tb,
   xleftmargin=4pt,
   xrightmargin=4pt
 }
 
-% --- Section Heading Styling (No forced page breaks between body sections) --
+% --- Section Heading Styling (Plain black academic hierarchy, no rules) -----
 \usepackage{titlesec}
 \titleformat{\section}
-  {\large\bfseries\color{DeepNavy}}
+  {\large\bfseries}
   {\thesection}{0.75em}{}
-  [\vspace{2pt}{\color{RuleGray}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{8pt plus 2pt minus 1pt}
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{7pt plus 2pt minus 1pt}
 
 \titleformat{\subsection}
-  {\normalsize\bfseries\color{InkBlack}}
+  {\normalsize\bfseries}
   {\thesubsection}{0.6em}{}
 \titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 1pt}{4pt plus 1pt minus 1pt}
 
 \titleformat{\subsubsection}
-  {\normalsize\itshape\color{SlateGray}}
+  {\normalsize\itshape}
   {\thesubsubsection}{0.5em}{}
 \titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
 
-% --- Headers and Footers ----------------------------------------------------
-\usepackage{fancyhdr}
-\renewcommand{\sectionmark}[1]{\markboth{\thesection.\ #1}{}}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\color{SlateGray}\ReportShortTitle}
-\fancyhead[R]{\footnotesize\color{SlateGray}\nouppercase{\leftmark}}
-\fancyfoot[C]{\footnotesize\color{SlateGray}\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrulewidth}{0pt}
+% --- Pagination (Plain page numbers only; minimal academic layout) ----------
+\pagestyle{plain}
 
 % --- Bibliography (BibLaTeX + Biber) ----------------------------------------
 \usepackage{csquotes}
@@ -135,16 +110,12 @@
 ]{biblatex}
 \addbibresource{references.bib}
 
-% --- Hyperlinks and Smart Cross-References ----------------------------------
+% --- Hyperlinks and Smart Cross-References (Unobtrusive black links) --------
 \usepackage[
-  colorlinks=true,
-  linkcolor=DeepNavy,
-  citecolor=MutedTeal,
-  urlcolor=MutedTeal,
+  hidelinks,
   bookmarksnumbered=true,
   plainpages=false,
-  pdfpagelabels=true,
-  pdfborder={0 0 0}
+  pdfpagelabels=true
 ]{hyperref}
 \usepackage{bookmark}
 \usepackage[capitalise,noabbrev]{cleveref}
@@ -158,7 +129,6 @@
 
 % --- Document Metadata Macros -----------------------------------------------
 \newcommand{\ReportTitle}{Adaptive Behavioral History Management for Resource-Efficient Short-Video Recommendation}
-\newcommand{\ReportShortTitle}{Short-Video Behavioral History Management}
 \newcommand{\ReportAuthor}{Nguyen Quang Trung Hieu}
 \newcommand{\ReportInstitution}{Hanoi University of Science and Technology}
 \newcommand{\EvidenceBranch}{\texttt{release/global-policy-v1-clean}}
@@ -183,9 +153,9 @@
 \newcommand{\tabheadr}[1]{\multicolumn{1}{r}{\textbf{#1}}}
 \newcommand{\code}[1]{\texttt{#1}}
 
-% --- Batch 00 Structural Skeleton Marker (removed as chapters are drafted) --
+% --- Structural Skeleton Marker (removed as chapters are drafted) -----------
 \newcommand{\skeletonnote}[1]{%
   \par\vspace{2pt}%
-  {\small\color{SlateGray}\textit{[Batch 00 structural placeholder: #1]}}%
+  {\small\itshape [Structural placeholder: #1]}%
   \par\vspace{2pt}%
 }
