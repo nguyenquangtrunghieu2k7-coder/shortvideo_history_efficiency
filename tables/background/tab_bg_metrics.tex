@@ -4,26 +4,24 @@
 % ============================================================================
 \begin{table}[htbp]
   \centering
-  \caption{Core predictive quality, resource-accounting, and serving-performance metrics used in this investigation.}
+  \caption{Core predictive-quality, resource-accounting, and serving-performance metrics.}
   \label{tab:bg_metrics}
   \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \renewcommand{\arraystretch}{1.05}
-  \begin{tabularx}{\textwidth}{@{}L{2.85cm}Y L{2.15cm}L{3.55cm}@{}}
+  \setlength{\tabcolsep}{3.0pt}
+  \renewcommand{\arraystretch}{0.99}
+  \begin{tabularx}{\textwidth}{@{}L{2.35cm}Y L{2.25cm}L{3.75cm}@{}}
     \toprule
-    \textbf{Metric} & \textbf{Interpretation} & \textbf{Unit / Dir.} & \textbf{Role in Investigation} \\
+    \textbf{Metric} & \textbf{Interpretation} & \textbf{Unit / Dir.} & \textbf{Role in Study} \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{Predictive Quality}} \\
-    AUC & Global probability a positive ranks above a negative & $[0,1]$ ($\uparrow$) & Primary ranking discrimination metric \\
-    Group AUC (gAUC) & Request-weighted mean per-user AUC over two-class users & $[0,1]$ ($\uparrow$) & Intra-user ranking sensitivity \\
-    Log Loss (BCE) & Mean negative log-likelihood of predicted probabilities & nats ($\downarrow$) & Probabilistic accuracy; GHP calibration \\
+    AUC & $\Pr(s_{+} > s_{-}) + \tfrac{1}{2}\Pr(s_{+} = s_{-})$ (pos./neg.\ pairs) & $[0,1]$ ($\uparrow$) & Global ranking discrimination \\
+    Group AUC & Request-weighted mean per-user AUC ($\mathcal{U}_{\pm}$) & $[0,1]$ ($\uparrow$) & Intra-user ranking quality \\
+    Log Loss & Mean negative log-likelihood of $\hat{y}$ & nats ($\downarrow$) & Probabilistic accuracy; GHP target \\
     \midrule
-    \multicolumn{4}{@{}l}{\textit{Resource Accounting and Serving}} \\
-    Effective / Read / Model Tokens & Clamped $\Keff$, storage rows read, and attention inputs & tokens/req ($\downarrow$) & Separates truncation, retrieval, compression \\
-    Logical / RPC Bytes & Modeled token+summary bytes vs.\ measured RPC bodies & bytes/req ($\downarrow$) & Captures summary overhead and link load \\
-    Linear MACs & Multiply--accumulate operations in ranker linear layers & MACs/req ($\downarrow$) & Model compute proxy (not full FLOPs) \\
-    Latency (p50, p95, p99) & Median and upper-tail measured end-to-end latency & ms ($\downarrow$) & Tail-latency stability under concurrency \\
-    Throughput & Completed requests per second under matched load & req/s ($\uparrow$) & System capacity under fixed CPU/RAM \\
+    Token counts & Available $\Nlen$, selected $\Keff$, read $R_{\mathrm{read}}$, model $R_{\mathrm{model}}$ & tokens/req ($\downarrow$) & Separates truncation, I/O, compression \\
+    Logical/RPC & Modeled token+summary vs.\ HTTP/JSON body & bytes/req ($\downarrow$) & Summary overhead and link load \\
+    Linear MACs & Multiply--accumulate ops in linear layers & MACs/req ($\downarrow$) & Compute proxy (not full FLOPs) \\
+    Latency & Median (p50) and tail (p95, p99) end-to-end & ms ($\downarrow$) & Tail latency under concurrency \\
+    Throughput & Completed requests/s under matched load & req/s ($\uparrow$) & Capacity under fixed CPU/RAM \\
     \bottomrule
   \end{tabularx}
 \end{table}

@@ -1,0 +1,25 @@
+% ============================================================================
+% tables/dataset/tab_data_splits.tex — Verified KuaiRand-1K Split Statistics
+% Monochrome booktabs table (TAB-DATA-01)
+% ============================================================================
+\begin{table}[htbp]
+  \centering
+  \caption{Verified KuaiRand-1K split statistics for the retrospective (Retro.) and chronological (Chrono.) cohorts over the same \num{43027} eligible \code{long\_view} examples (\num{11756073} raw rows: \num{11713045} standard and \num{43028} random exposures, minus one duplicate target key). Chronological timestamps are truncated to whole seconds; exact inter-split gaps are \qty{6177}{\milli\second} (train--validation) and \qty{7434}{\milli\second} (validation--test).}
+  \label{tab:data_splits}
+  \footnotesize
+  \setlength{\tabcolsep}{3.1pt}
+  \renewcommand{\arraystretch}{1.03}
+  \begin{tabular}{@{}ll r r r r r l@{}}
+    \toprule
+    \textbf{Cohort} & \textbf{Split} & \tabheadr{Examples} & \tabheadr{Users} & \tabheadr{Pos.\ (\%)} & \tabheadr{Mean $\Nlen$} & \tabheadr{Med.\ $\Nlen$} & \textbf{UTC Time Span (2022)} \\
+    \midrule
+    Retro. & Train & \num{30118} & \num{1000} & \num{2532} (8.41) & 576.97 & 421.0 & {\scriptsize Apr 22 04:10:45--May 08 15:42:06} \\
+    Retro. & Validation & \num{6454} & \num{915} & \num{554} (8.58) & 574.98 & 415.0 & {\scriptsize Apr 22 06:32:13--May 08 15:46:38} \\
+    Retro. & Test & \num{6455} & \num{922} & \num{535} (8.29) & 562.83 & 411.0 & {\scriptsize Apr 22 07:08:23--May 08 15:52:03} \\
+    \midrule
+    Chrono. & Train & \num{30118} & \num{977} & \num{2537} (8.42) & 570.24 & 426.0 & {\scriptsize Apr 22 04:10:45--May 05 13:18:32} \\
+    Chrono. & Validation & \num{6454} & \num{704} & \num{569} (8.82) & 570.52 & 401.5 & {\scriptsize May 05 13:18:38--May 07 05:08:53} \\
+    Chrono. & Test & \num{6455} & \num{761} & \num{515} (7.98) & 598.69 & 405.0 & {\scriptsize May 07 05:09:00--May 08 15:52:03} \\
+    \bottomrule
+  \end{tabular}
+\end{table}

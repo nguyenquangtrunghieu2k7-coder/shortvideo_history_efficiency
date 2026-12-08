@@ -1,105 +1,92 @@
 % ============================================================================
 % sections/02_background.tex — Chapter 2. Theoretical Background and Related Work
-% Target allocation: ~3--3.5 A4 pages (combined Ch. 1 + Ch. 2 ≈ 4--4.5 pages)
+% Target allocation: ~3.5 A4 pages (Ch. 1 + Ch. 2 combined ≈ 4.5 pages; Task A)
 % ============================================================================
 \section{Theoretical Background and Related Work}
 \label{sec:background}
 
-This chapter introduces the ranking concepts, history-management mechanisms, retrieval and serving resources, evaluation metrics, and related literature needed to interpret the proposed framework.
+This chapter establishes the ranking concepts, history mechanisms, serving resources, evaluation metrics, and related work for this study.
 
 \subsection{Recommendation Ranking and Behavioral Histories}
 \label{sec:bg_ranking}
 
-Production recommendation pipelines typically separate \emph{candidate generation}, which narrows millions of items to a small candidate pool, from \emph{candidate-conditioned ranking}, which scores each candidate for a given user. This study addresses the ranking stage exclusively. At target timestamp $\ts$, a request provides a user $\usr$, a candidate video $\cand$, and an ordered behavioral history $\hist = [i_1, i_2, \ldots, i_{\Nlen}]$ of length $\Nlen = \lvert \hist \rvert$. Under \emph{causal history availability}, every interaction in $\hist$ must occur strictly prior to $\ts$; the exact 24-hour KuaiRand construction is specified in \cref{sec:dataset_problem}.
+Large-scale recommendation pipelines typically separate \emph{candidate generation}, which narrows millions of items to a tractable candidate pool, from \emph{candidate-conditioned ranking}, which scores each candidate for a target user. This study focuses exclusively on ranking. At target timestamp $\ts$, a request specifies user $\usr$, candidate video $\cand$, and an ordered behavioral history $\hist = [i_1, i_2, \ldots, i_{\Nlen}]$ of available length $\Nlen = \lvert \hist \rvert$. Under \emph{causal history availability}, every historical interaction occurs strictly before $\ts$; exact window construction is defined in \cref{sec:dataset_problem}.
 
-A history-management policy $\policy$ extracts a processed sequence $\tilde{H}$ from $\hist$. A ranking model with parameters $\rparam$ then computes a real-valued ranking score (logit) $z = g_{\rparam}(\usr, \cand, \tilde{H}) \in \mathbb{R}$ and maps it via the logistic sigmoid $\sigma(z) = (1 + e^{-z})^{-1}$ to a predicted probability for binary engagement label $y \in \{0, 1\}$:
+A history-management policy $\policy$ produces a processed history representation $\tilde{H}$ from $\hist$. A ranking model with parameters $\rparam$ computes a real-valued logit $z = g_{\rparam}(\usr, \cand, \tilde{H}) \in \mathbb{R}$ and maps it via the logistic sigmoid $\sigma(z) = (1 + e^{-z})^{-1}$ to a predicted probability for binary engagement label $y \in \{0, 1\}$:
 \begin{equation}
   \hat{y} = f_{\rparam}(\usr, \cand, \tilde{H}) = \sigma\!\bigl(g_{\rparam}(\usr, \cand, \tilde{H})\bigr) \in (0, 1).
   \label{eq:bg_scoring}
 \end{equation}
-Ranking metrics depend only on the ordering induced by $z$, whereas probabilistic losses evaluate the calibrated probabilities $\hat{y}$. \Cref{fig:bg_ranking_pipeline} illustrates this conceptual pipeline.
+Pairwise ranking metrics depend only on the score ordering induced by $z$, whereas probabilistic losses evaluate the predicted probabilities $\hat{y}$ directly (a sigmoid output maps scores into $(0, 1)$ without by itself guaranteeing empirical calibration). \Cref{fig:bg_ranking_pipeline} illustrates this conceptual ranking pipeline.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.88\textwidth]{background/fig_bg_01_ranking_pipeline.pdf}
-  \caption{Conceptual candidate-conditioned short-video ranking pipeline (illustrative). Upstream candidate generation supplies $\cand$; policy $\policy$ maps causal history $\hist$ to $\tilde{H}$; ranking model $f_{\rparam}$ outputs logit $z$ and predicted engagement probability $\hat{y}$.}
+  \includegraphics[width=0.81\textwidth]{background/fig_bg_01_ranking_pipeline.pdf}
+  \caption{Conceptual candidate-conditioned short-video ranking pipeline (illustrative). Upstream candidate generation supplies $\cand$; policy $\policy$ transforms causal history $\hist$ into $\tilde{H}$; ranking model $f_{\rparam}$ outputs logit $z$ and predicted probability $\hat{y}$.}
   \label{fig:bg_ranking_pipeline}
 \end{figure}
 
 \subsection{Behavioral Representations and Candidate-Aware Attention}
 \label{sec:bg_representations}
 
-Because item identifiers are arbitrary categorical indices, ranking models embed each item $i$ into a dense vector $\mathbf{e}_i \in \mathbb{R}^d$. Even without content metadata, \emph{behavioral co-occurrence} across training histories captures item relatedness when co-occurring videos receive aligned vectors. Combining fixed co-occurrence vectors with compact learned hashed residual embeddings preserves unsupervised structure while allowing supervised task adaptation at bounded memory cost.
+Because categorical video identifiers carry no intrinsic geometry, ranking models represent each item $i$ by a dense vector $\mathbf{e}_i \in \mathbb{R}^d$. Even without content metadata, \emph{behavioral co-occurrence} across training histories captures item relatedness when co-occurring videos receive similar vectors; combining fixed co-occurrence vectors with compact learned hashed residual embeddings allows task-specific adaptation at bounded parameter cost.
 
-Uniformly averaging all historical embeddings dilutes interests relevant to candidate $\cand$. Candidate-aware attention instead weights each retained item $i_j \in \tilde{H}$ by its relevance to $\cand$ \cite{zhou2018din}. Conceptually, an aggregated interest vector $\mathbf{p}(\cand, \tilde{H}) \in \mathbb{R}^d$ over $\Keff = \lvert \tilde{H} \rvert$ effective items takes the weighted sum
+When a user's history spans diverse topics, uniformly averaging all historical embeddings can dilute signals relevant to candidate $\cand$. Candidate-aware attention addresses this by weighting each item $i_j$ in a selected, uncompressed sequence $\tilde{H}$ of effective length $\Keff = \lvert \tilde{H} \rvert$ according to its compatibility with $\cand$ \cite{zhou2018din}. Conceptually, for a non-empty history ($\Keff > 0$), the aggregated interest vector $\mathbf{p}(\cand, \tilde{H}) \in \mathbb{R}^d$ takes the weighted sum
 \begin{equation}
-  \mathbf{p}(\cand, \tilde{H}) = \sum_{j=1}^{\Keff} a_j(\cand, \mathbf{e}_{i_j})\,\mathbf{e}_{i_j},
+  \mathbf{p}(\cand, \tilde{H}) = \sum_{j=1}^{\Keff} w_j(\cand, \mathbf{e}_{i_j})\,\mathbf{e}_{i_j},
   \qquad
-  \sum_{j=1}^{\Keff} a_j(\cand, \mathbf{e}_{i_j}) = 1,
+  \sum_{j=1}^{\Keff} w_j(\cand, \mathbf{e}_{i_j}) = 1 \;\; (\Keff > 0),
   \label{eq:bg_attention_concept}
 \end{equation}
-with normalized weights $a_j \ge 0$. \Cref{eq:bg_attention_concept} is conceptual background rather than the exact implemented layer; our Shared Behavioral Ranker uses a candidate- and user-conditioned scoring network with two-head aggregation (\cref{sec:shared_ranker}). Training one \emph{shared variable-budget ranker} across multiple budgets allows the same frozen $\rparam$ to evaluate different policies $\policy$ without per-budget retraining or checkpoint confounding.
+with normalized weights $w_j \ge 0$; when $\Keff = 0$ (empty history), no historical items are available and the aggregated interest vector defaults to a zero vector. \Cref{eq:bg_attention_concept} is conceptual background rather than the exact implemented layer; our Shared Behavioral Ranker uses a candidate- and user-conditioned scoring network with two-head aggregation and explicit empty-history handling detailed in \cref{sec:shared_ranker}. Training one \emph{shared variable-budget ranker} across multiple budgets allows one frozen $\rparam$ to compare policies $\policy$ without per-budget retraining.
 
 \subsection{History Management Mechanisms}
 \label{sec:bg_mechanisms}
 
-History management involves four distinct decisions: (i) \emph{how many} interactions to retain (nominal budget $\Kbud$ and effective length $\Keff \le \Nlen$), (ii) \emph{which} interactions to select, (iii) \emph{which records must physically be retrieved} from storage prior to selection, and (iv) \emph{whether retrieved tokens are compressed} before model inference. Crucially, shrinking model-input tokens does not automatically shrink storage reads.
+History management separates four distinct decisions: (i) \emph{how many} items to retain (nominal budget $\Kbud$ and effective selected length $\Keff \le \Nlen$), (ii) \emph{which} items to select, (iii) \emph{which records are physically retrieved} from storage ($R_{\mathrm{read}}$), and (iv) \emph{how many tokens enter ranker attention} ($R_{\mathrm{model}}$) after optional post-retrieval compression. Reducing $R_{\mathrm{model}}$ does not automatically reduce $R_{\mathrm{read}}$.
 
-\emph{Full History} retains all available interactions up to the maximum cap as an unconstrained reference. \emph{Fixed-$\Kbud$ truncation} reads only the $\Keff = \min(\Kbud, \Nlen)$ newest items directly via a bounded suffix lookup. \emph{Random Selection} samples $\Keff$ positions deterministically, while \emph{Semantic Selection} ranks candidate relevance over compact block summaries to pick non-contiguous items. \emph{Learned Adaptive Selection} applies a request-level selector over contextual and summary features, and \emph{Lazy Physical Retrieval} defers raw token reads until after selection so unselected ranges are skipped. \emph{Pruning and Merging} compress representations post-retrieval by dropping or combining tokens. By contrast, \emph{Policy-Level Budget Adaptation} (Global History Policy) compiles operator preferences into a fixed budget or deterministic two-budget mixture over bounded recent retrieval, avoiding per-request selector inference and summary reads (\cref{fig:bg_history_mechanisms}).
+\emph{Full History} retains all available interactions up to the system cap as an unconstrained reference. \emph{Fixed-$\Kbud$ truncation} selects the $\Keff = \min(\Kbud, \Nlen)$ newest items; it reduces physically retrieved tokens only when storage fetches that bounded suffix directly rather than reading the full history first (as in our serving path). \emph{Random Selection} samples $\Keff$ positions from $\hist$ (via deterministic seeded sampling in our baseline), whereas \emph{Semantic Selection} picks candidate-relevant non-contiguous items---in our implementation by scoring precomputed block summaries. \emph{Learned Adaptive Selection} runs a per-request selector over contextual and summary features, while \emph{Lazy Physical Retrieval} defers raw reads until after selection. \emph{Pruning and Merging} compress representations post-retrieval ($R_{\mathrm{model}} \le R_{\mathrm{read}}$). Finally, \emph{Policy-Level Budget Adaptation} (Global History Policy) compiles operator preferences into a fixed budget or deterministic two-budget mixture over bounded recent retrieval, avoiding per-request selector inference and summary reads (\cref{fig:bg_history_mechanisms}).
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{background/fig_bg_02_history_mechanisms.pdf}
-  \caption{Illustrative comparison of four history-management mechanisms on an eight-item sequence. Recent-$\Kbud$ bounds both storage reads and model inputs; selective retrieval adds summary reads; representation compression cuts model inputs only after retrieving a longer raw sequence.}
+  \includegraphics[width=0.83\textwidth]{background/fig_bg_02_history_mechanisms.pdf}
+  \caption{Illustrative comparison of four history-management mechanisms on an eight-item sequence. Under bounded suffix lookup, recent-$\Kbud$ limits both reads and model tokens; our summary-based selective retrieval path requires auxiliary block summaries; representation compression reduces model inputs only after retrieving a longer raw sequence.}
   \label{fig:bg_history_mechanisms}
 \end{figure}
 
 \subsection{Efficient Retrieval and Serving Resources}
 \label{sec:bg_serving}
 
-At serving time, histories reside in indexed storage partitioned across horizontal \emph{shards} to limit per-file size and contention. Indexed key-and-position lookups fetch only the requested slice rather than scanning full records, and optional Bloom filters can skip exact lookups for absent keys. Summary-based policies also store \emph{compact block summaries} (quantized block mean vectors) to score history segments before reading raw tokens. \emph{Eager retrieval} reads the full history before selection, whereas \emph{lazy retrieval} reads only selected ranges.
+At serving time, histories reside in indexed storage partitioned across horizontal \emph{shards} to bound per-file size and potentially reduce concurrent lock contention. Indexed key-and-position lookups retrieve only the requested history slice rather than scanning full records, and optional Bloom filters can skip exact lookups for absent keys. Summary-based paths additionally store \emph{compact block summaries} (quantized block mean vectors) to score segments before raw-token reads. \emph{Eager retrieval} reads the full history before selection, whereas \emph{lazy retrieval} reads only selected ranges.
 
-Consistent accounting separates three payload quantities and two compute quantities: \emph{logical payload bytes} (modeled retrieved tokens plus any summary rows), \emph{serialized RPC bytes} (measured HTTP/JSON message bodies over a network link), and \emph{physical storage I/O} (disk reads, distinct from warm-cache lookups); and \emph{linear MACs} (ranker multiply--accumulate counts) versus \emph{complete FLOPs} (which also include nonlinearities, normalizations, and selector overhead). \Cref{fig:bg_serving_decomposition} outlines the logical serving stages; optional data transfer applies only when storage is networked, and measured end-to-end latency reflects concurrency and queuing rather than a sum of independent stage percentiles.
+Consistent accounting separates \emph{logical payload bytes} (modeled token plus summary bytes), \emph{serialized RPC bytes} (measured HTTP/JSON bodies), and \emph{physical storage I/O} (disk reads, distinct from warm-cache lookups), as well as ranker \emph{linear MACs} versus \emph{complete FLOPs} (which include nonlinearities, normalizations, and selector overhead). \Cref{fig:bg_serving_decomposition} depicts these stages; optional transfer applies only to networked storage, and measured end-to-end latency reflects concurrency and queuing rather than an arithmetic sum of independent stage percentiles.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{background/fig_bg_03_serving_decomposition.pdf}
-  \caption{Logical serving-resource decomposition of a ranking request. Optional data transfer applies to networked storage; measured end-to-end latency percentiles reflect concurrency and queuing across stages and are not a sum of independent stage percentiles.}
+  \includegraphics[width=0.83\textwidth]{background/fig_bg_03_serving_decomposition.pdf}
+  \caption{Logical serving-resource decomposition of a ranking request. Optional data transfer applies to networked storage; measured end-to-end latency percentiles reflect concurrency and queuing across stages and are not an unconditional sum of independent stage percentiles.}
   \label{fig:bg_serving_decomposition}
 \end{figure}
 
 \subsection{Evaluation Metrics and Pareto Optimality}
 \label{sec:bg_metrics}
 
-Over $M$ evaluation requests with binary labels $y_m \in \{0,1\}$ and predictions $\hat{y}_m \in (0,1)$, \emph{AUC} measures global pairwise ranking discrimination, whereas \emph{Group AUC (gAUC)} averages per-user $\mathrm{AUC}_{\usr}$ weighted by request count $M_{\usr}$ across the set $\mathcal{U}_{\pm}$ of users with both label classes, and \emph{Binary Cross-Entropy (Log Loss)} evaluates probabilistic accuracy:
+Over $M$ requests with binary labels $y_m \in \{0,1\}$ and predicted probabilities $\hat{y}_m \in (0,1)$, \emph{AUC} measures global pairwise discrimination with standard tie handling, $\mathrm{AUC} = \Pr(s_{+} > s_{-}) + \tfrac{1}{2}\Pr(s_{+} = s_{-})$, where $s_{+}$ and $s_{-}$ denote the ranking scores of randomly drawn positive and negative examples. \emph{Group AUC (gAUC)} weights per-user $\mathrm{AUC}_{\usr}$ by user request count $M_{\usr}$ across the set $\mathcal{U}_{\pm}$ of users having both positive and negative examples, and \emph{Binary Cross-Entropy (Log Loss)} penalizes inaccurate predicted probabilities:
 \begin{equation}
   \mathrm{gAUC} = \frac{\sum_{\usr \in \mathcal{U}_{\pm}} M_{\usr}\,\mathrm{AUC}_{\usr}}{\sum_{\usr \in \mathcal{U}_{\pm}} M_{\usr}},
   \qquad
   \mathcal{L}_{\mathrm{BCE}} = -\frac{1}{M}\sum_{m=1}^{M}\Bigl[y_m \log\hat{y}_m + (1 - y_m)\log(1 - \hat{y}_m)\Bigr].
   \label{eq:bg_metrics}
 \end{equation}
-Because AUC evaluates ordering while $\mathcal{L}_{\mathrm{BCE}}$ penalizes miscalibrated probabilities, the two metrics can rank policies differently. Systems metrics cover effective ($\Keff$), retrieved, and model-input tokens; logical and RPC bytes; linear MACs; \emph{throughput} (completed requests/s); and measured latency percentiles \emph{p50} (median), \emph{p95} (95th percentile, exceeded by 5\% of requests), and \emph{p99} (99th percentile tail latency), summarized in \cref{tab:bg_metrics}.
+Because AUC evaluates ordering while $\mathcal{L}_{\mathrm{BCE}}$ evaluates probability accuracy, they can rank policies differently; \cref{tab:bg_metrics} summarizes all quality, resource, and serving metrics (including median p50 and tail p95/p99 latency).
 
-For a quality objective $Q(\policy)$ to maximize and $R$ resource costs $C_1(\policy),\ldots,C_R(\policy)$ to minimize, feasible policy $\policy_a$ \emph{Pareto-dominates} $\policy_b$ ($\policy_a \succ \policy_b$) iff
-\begin{equation}
-  Q(\policy_a) \ge Q(\policy_b) \quad\text{and}\quad C_r(\policy_a) \le C_r(\policy_b)\;\;\forall r \in \{1,\ldots,R\},
-  \label{eq:bg_pareto}
-\end{equation}
-with at least one strict inequality. The non-dominated set forms the empirical Pareto frontier, which is a descriptive point comparison and does not by itself establish statistical superiority without paired uncertainty intervals.
+For quality objective $Q(\policy)$ (maximize) and $R$ resource costs $C_1(\policy),\ldots,C_R(\policy)$ (minimize), feasible policy $\policy_a$ \emph{Pareto-dominates} $\policy_b$ ($\policy_a \succ \policy_b$) iff $Q(\policy_a) \ge Q(\policy_b)$ and $C_r(\policy_a) \le C_r(\policy_b)$ for all $r \in \{1,\ldots,R\}$, with at least one strict inequality. The non-dominated set forms the empirical Pareto frontier, which is descriptive and does not by itself establish statistical superiority without paired uncertainty intervals.
 
 \input{tables/background/tab_bg_metrics}
 
 \subsection{Related Work Synthesis}
 \label{sec:bg_related_work}
 
-Relevant prior research spans four methodological themes, compared concisely in \cref{tab:literature_comparison}.
-
-\textbf{Behavioral interest modeling.} Deep Interest Network (DIN) \cite{zhou2018din} introduced candidate-aware local activation over user histories, and He et al.\ \cite{he2023ubmsurvey} survey modern user behavior modeling, grounding the predictive premise of \textbf{RQ1} and \textbf{RQ2}.
-
-\textbf{Efficient long-history retrieval and compression.} To scale attention to $10^4$--$10^6$ interactions, UBR4CTR \cite{qin2020ubr4ctr} and SIM \cite{pi2020sim} index histories for fixed top-$\Kbud$ retrieval; ETA \cite{chen2021eta} and SDIM \cite{cao2022sdim} use hashing and sampling; TWIN \cite{chang2023twin} aligns retrieval and ranking attention; and TWIN V2 \cite{si2024twinv2} adds offline hierarchical clustering. Recent production systems further scale fixed shapes: Make It Long, Keep It Fast \cite{guan2026makeitlong} introduces linear target-to-history cross-attention, request-level batching, and length-extrapolative training for 10K Douyin sequences; SequenceO1 \cite{guan2026sequenceo1} pairs recent 10K windows with cached learned sketches at 100K scale; and TransAct V2 \cite{xia2026transactv2} combines 16K+ Pinterest lifelong retrieval with request deduplication, fused Triton kernels, and explicit $O(L)$ storage and $O(NL)$ network cost accounting. These systems validate industrial scalability at far larger traffic volumes than our lab setting, while fixing deployment budgets rather than compiling operator policies across variable caps (\textbf{RQ2}, \textbf{RQ3}).
-
-\textbf{Adaptive history processing.} Closest to \textbf{RQ1} and \textbf{RQ2}, SAR \cite{antaris2021sar} learns per-user recent sequence lengths via actor--critic RL after encoding the full history for accuracy alone; Rendle and Zhang \cite{rendle2023reducing} study interaction-data minimization via windows, caps, and subsetting; LAIN \cite{zhang2026lain} conditions CTR attention on observed length $\Nlen$ without reducing retrieval; and DP-Rec \cite{katariya2026dprec} applies contrastive-entropy dynamic latent patching on KuaiRand to trace NDCG@10--TFLOPs Pareto frontiers around a target average patch count after reading raw sequences.
-
-\textbf{Resource-aware serving and evaluation rigor.} DeepRecSys \cite{gupta2020deeprecsys} characterizes neural recommendation batching and tail latency, while RecPipe \cite{gupta2021recpipe} optimizes quality--tail-latency--throughput Pareto frontiers across multi-stage cascades and hardware (\textbf{RQ4}). Embedding Subspace Partitioning (ESP) \cite{zhang2026esp} enables retraining-free serving-time operator weighting for multi-objective retrieval (\textbf{RQ3}), though over relevance weights rather than history budgets. Finally, offline leakage studies \cite{ji2023leakage,sun2023evaluation} show that timeline violations distort offline comparisons, directly motivating our dual-cohort KuaiRand audit alongside dataset-specific benchmarks on KuaiRec, VK-LSVD, and WeChat D2Co \cite{gao2022kuairand,gao2022kuairec,poslavsky2026vklsvd,zhao2023d2co}.
+Inspected literature closest to \textbf{RQ1}--\textbf{RQ4} spans four themes (\cref{tab:literature_comparison}). \textbf{Behavioral interest modeling} began with candidate-aware activation in DIN \cite{zhou2018din}, surveyed by He et al.\ \cite{he2023ubmsurvey} (\textbf{RQ1}--\textbf{RQ2}). \textbf{Long-history retrieval and compression} scales attention to $10^4$--$10^6$ events via search indices (UBR4CTR \cite{qin2020ubr4ctr}, SIM \cite{pi2020sim}), hashing/sampling (ETA \cite{chen2021eta}, SDIM \cite{cao2022sdim}), clustering (TWIN \cite{chang2023twin}, TWIN V2 \cite{si2024twinv2}), and production stacks using linear attention, batching, cached sketches, or fused kernels \cite{guan2026makeitlong,guan2026sequenceo1,xia2026transactv2} at fixed deployment shapes (\textbf{RQ2}--\textbf{RQ3}). \textbf{Adaptive history processing} explores post-retrieval RL length selection (SAR \cite{antaris2021sar}), data reduction \cite{rendle2023reducing}, length-conditioned attention (LAIN \cite{zhang2026lain}), and dynamic latent patching (DP-Rec \cite{katariya2026dprec}) (\textbf{RQ1}--\textbf{RQ2}). Finally, \textbf{resource-aware serving} studies batching and tail latency (DeepRecSys \cite{gupta2020deeprecsys}), cascade co-design (RecPipe \cite{gupta2021recpipe}, \textbf{RQ4}), and retraining-free multi-objective weighting (ESP \cite{zhang2026esp}, \textbf{RQ3}).
 
 \input{tables/background/tab_bg_related_work}

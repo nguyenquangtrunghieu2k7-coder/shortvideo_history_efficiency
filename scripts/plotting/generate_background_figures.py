@@ -115,9 +115,9 @@ def save_fig(fig, stem: str):
 
 def make_fig_bg_01():
     """FIG-BG-01: Conceptual candidate-conditioned short-video ranking pipeline."""
-    fig, ax = plt.subplots(figsize=(7.6, 2.25))
+    fig, ax = plt.subplots(figsize=(7.6, 1.98))
     ax.set_xlim(0, 12.6)
-    ax.set_ylim(0, 3.55)
+    ax.set_ylim(0.08, 3.45)
     ax.axis("off")
 
     # Upstream dashed candidate generation
@@ -248,9 +248,9 @@ def make_fig_bg_01():
 
 def make_fig_bg_02():
     """FIG-BG-02: Illustrative comparison of four history-management mechanisms."""
-    fig, ax = plt.subplots(figsize=(7.6, 3.45))
+    fig, ax = plt.subplots(figsize=(7.6, 3.05))
     ax.set_xlim(0, 12.2)
-    ax.set_ylim(-0.35, 5.15)
+    ax.set_ylim(-0.32, 5.10)
     ax.axis("off")
 
     # Non-overlapping column headers aligned strictly to each column span
@@ -280,7 +280,7 @@ def make_fig_bg_02():
         },
         {
             "y": 1.58,
-            "label": "3. Selective\nRetrieval",
+            "label": "3. Summary-Based\nSelective Retrieval",
             "selected": [2, 5, 8],
             "color": NAVY,
             "fill": NAVY_FILL,
@@ -305,7 +305,7 @@ def make_fig_bg_02():
 
     for tr in tracks:
         y = tr["y"]
-        ax.text(0.08, y + bh / 2, tr["label"], ha="left", va="center", fontsize=9.0, fontweight="bold", color=INK, linespacing=1.22)
+        ax.text(0.06, y + bh / 2, tr["label"], ha="left", va="center", fontsize=8.5, fontweight="bold", color=INK, linespacing=1.20)
 
         if tr["mode"] == "selective":
             for bidx, bx in enumerate([x0, x0 + 4 * dx]):
@@ -395,9 +395,9 @@ def make_fig_bg_02():
 
 def make_fig_bg_03():
     """FIG-BG-03: Logical serving-resource decomposition across request stages."""
-    fig, ax = plt.subplots(figsize=(7.6, 2.38))
+    fig, ax = plt.subplots(figsize=(7.6, 2.08))
     ax.set_xlim(0, 12.2)
-    ax.set_ylim(0, 3.85)
+    ax.set_ylim(0.05, 3.80)
     ax.axis("off")
 
     stages = [
