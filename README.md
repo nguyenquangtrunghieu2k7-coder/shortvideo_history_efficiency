@@ -5,11 +5,27 @@ Research reference implementation for reducing the history-processing cost of sh
 ## Start here
 
 - [Global deployment and reproducibility](deploy/global/README.md)
+- [Interactive research dashboard](dashboard/README.md)
 - [Global release results](reports/global_release_v1/REPORT.md) and [Docker smoke evidence](reports/global_release_v1/docker_smoke.txt)
 - [Docker and Cloud Sensitivity benchmark results](reports/global_release_v1/BENCHMARK_RESULTS.md)
 - [Experiment catalog](reports/README.md)
 - [Source and research map](docs/REPOSITORY_MAP.md)
 - [Historical material and artifact recovery](docs/history/README.md)
+
+## Research dashboard
+
+Explore the Global Policy architecture, offline quality and resource trade-offs, Docker and Cloud Sensitivity results, compiler behavior and the execution audit. The dashboard reads the committed public reports, including the audited Cloud Sensitivity results.
+
+![Global Policy research dashboard showing the benchmark totals and serving architecture](dashboard/preview.png)
+
+From the repository root:
+
+```bash
+python -m pip install -r dashboard/requirements.txt
+python -m streamlit run dashboard/app.py
+```
+
+[Dashboard guide and verification](dashboard/README.md)
 
 ## Final architecture
 
