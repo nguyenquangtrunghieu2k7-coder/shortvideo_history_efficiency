@@ -1,22 +1,38 @@
 % ============================================================================
 % sections/01_introduction.tex — Chapter 1. Introduction
-% Provisional allocation: 1 page
+% Target allocation: ~1 A4 page
 % ============================================================================
 \section{Introduction}
 \label{sec:introduction}
 
-\skeletonnote{Introduce the short-video behavioral history serving problem for readers with introductory AI knowledge, motivate the Global History Policy (GHP) over a frozen Shared Behavioral Ranker (\cref{sec:proposed_framework}), and outline report structure.}
+\subsection{Motivation and Research Context}
+\label{sec:intro_motivation}
+
+Short-video platforms rely on candidate-conditioned ranking models to estimate whether a user will engage with a candidate video given recent viewing behavior. While behavioral histories carry strong predictive signal, processing long histories incurs coupled systems costs: larger storage lookup volumes and data transfers, heavier attention computation inside the ranker, higher tail latency, and increased contention under concurrency. Because deployment constraints shift across operating regimes, training a separate ranking model for every history budget is impractical. Managing behavioral history as a controllable resource over one shared ranker is therefore a central engineering and modeling challenge. In this report, \emph{adaptive} in the title refers primarily to \emph{policy-level adaptation}: adapting active history policies to changing quality preferences, hard per-request caps, and expected budgets without retraining the ranker, distinct from learned request-dependent contextual selection (evaluated here as a comparator).
+
+\subsection{Research Gap}
+\label{sec:intro_gap}
+
+Prior research establishes long-history modeling, selective retrieval, compression, and efficient serving along separate fronts. Industrial ranking systems scale fixed windows via two-stage search, consistent target attention, offline clustering, linear cross-attention, cached sketches, and fused GPU kernels \cite{pi2020sim,chang2023twin,si2024twinv2,guan2026makeitlong,guan2026sequenceo1,xia2026transactv2}. Sequence-adaptation studies investigate RL-selected lengths \cite{antaris2021sar}, interaction-data reduction \cite{rendle2023reducing}, length-conditioned attention \cite{zhang2026lain}, and dynamic latent patching \cite{katariya2026dprec}. Serving-systems studies explore quality--latency Pareto frontiers over model cascades \cite{gupta2021recpipe} and retraining-free preference weighting in multi-objective retrieval \cite{zhang2026esp}. Among these inspected works, however, configurable history budgets, pre-inference retrieval reduction, and retraining-free policy compilation are rarely combined and evaluated jointly over a shared ranker, and post-retrieval token reduction can mask storage-read and selector overheads. This study addresses that architectural and empirical gap by integrating a frozen Shared Behavioral Ranker, bounded indexed retrieval, and a validation-calibrated Global History Policy (GHP) compiler, and evaluating competing history policies jointly on quality and systems resources.
 
 \subsection{Research Questions}
 \label{sec:research_questions}
 
-This technical report investigates four approved research questions:
-\begin{description}[leftmargin=3.2em, labelwidth=2.6em, labelsep=0.6em]
+This investigation addresses four research questions:
+\begin{description}[leftmargin=2.9em, labelwidth=2.3em, labelsep=0.5em, itemsep=0.5pt, topsep=2pt]
   \item[\textbf{RQ1.}] How much historical information is necessary to preserve recommendation quality?
   \item[\textbf{RQ2.}] Which history-selection strategies offer favorable quality--resource trade-offs?
   \item[\textbf{RQ3.}] Can business preferences be translated into efficient serving policies without retraining the ranker?
   \item[\textbf{RQ4.}] How does the proposed framework behave under increasing storage size, concurrency, and network constraints?
 \end{description}
 
-\skeletonnote{Map RQ1--RQ4 directly to \cref{sec:methodology}, \cref{sec:quality_resource}, \cref{sec:scalability}, and \cref{sec:conclusion} during drafting.}
+\subsection{Contributions}
+\label{sec:intro_contributions}
 
+Grounded in verified literature and experimental scope, this report delivers four contributions:
+\begin{enumerate}[leftmargin=1.4em, itemsep=0.5pt, topsep=2pt]
+  \item \textbf{Integrated history-management framework:} Uniting a shared variable-budget behavioral ranker, sharded indexed storage, and a bounded recent-history serving path requiring one indexed lookup and zero block-summary reads per request (\cref{sec:proposed_framework}).
+  \item \textbf{Retraining-free policy compilation:} Implementing the Global History Policy (GHP) compiler to map quality--resource preferences, nominal hard caps, and expected token targets into fixed or deterministic two-budget serving plans over a frozen ranker (\cref{sec:ghp_compiler}).
+  \item \textbf{Controlled empirical policy evaluation:} Comparing 14 fixed budgets and multiple policy families across two explicitly separated KuaiRand-1K cohorts (canonical retrospective and corrected strict-chronological) plus three dataset-specific short-video benchmarks (\cref{sec:quality_resource}).
+  \item \textbf{Reproducible serving and scalability evaluation:} Measuring closed-loop concurrency, open-loop offered and sustained load, remote-storage network sensitivity, warm indexed storage scaling, and matched native CPU telemetry under explicitly bounded single-host conditions (\cref{sec:scalability}).
+\end{enumerate}

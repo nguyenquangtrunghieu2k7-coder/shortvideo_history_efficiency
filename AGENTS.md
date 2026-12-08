@@ -25,6 +25,12 @@ Before performing **any** planning, writing, plotting, editing, or verification 
 - **Git publishing rule (author-approved):** This report workspace is version-controlled on its own dedicated orphan branch `report/technical-report` pushed to `https://github.com/nguyenquangtrunghieu2k7-coder/shortvideo_history_efficiency`, keeping the local workspace separate and leaving `release/global-policy-v1-clean` completely untouched.
 - **Backup before edit:** Never overwrite existing files in this workspace without first saving a timestamped backup copy in `backups/`.
 
+## Modular Workspace Organization
+
+- Keep all substantive chapter prose outside `main.tex` in `sections/*.tex`, imported via `\input{sections/...}` (prefer `\input` over `\include` to avoid unnecessary forced page breaks).
+- Import substantial reusable table fragments via `\input{tables/<topic>/...}` and vector figure assets via `\includegraphics{figures/<topic>/...}`.
+- Follow the modular directory convention (`figures/{background,architecture,dataset,evaluation,scalability,interface,source}/`, `tables/{background,dataset,architecture,evaluation,scalability}/`, `scripts/{plotting,verification}/`), creating only subdirectories needed for the active batch and avoiding over-fragmentation into 1–2 paragraph files.
+
 ## Batch Execution Discipline
 
 1. Work on **one explicitly requested batch at a time**. Do not automatically start the next batch.

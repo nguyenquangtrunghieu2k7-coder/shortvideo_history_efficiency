@@ -31,12 +31,26 @@ ShortVideo-Technical-Report/
 ├── preamble.tex                # Minimal black-and-white A4 typography & macros
 ├── references.bib              # Verified BibLaTeX bibliography (24 entries)
 ├── latexmkrc                   # latexmk build configuration (output in build/)
-├── sections/                   # Modular report chapters (00 through 10)
-├── figures/                    # Compiled vector PDF figures (and source/ for SVGs)
-├── tables/                     # Reusable monochrome LaTeX table fragments
-├── scripts/                    # Reproducible figure/table generation scripts
+├── sections/                   # Modular report chapters (00 through 10, via \input)
+├── figures/                    # Compiled vector PDF figures by topic (created as needed):
+│   ├── background/             #   Ch. 1–2 conceptual & background diagrams
+│   ├── architecture/           #   [planned] Ch. 4 model & system architecture diagrams
+│   ├── dataset/                #   [planned] Ch. 3 dataset figures
+│   ├── evaluation/             #   [planned] Ch. 6 experimental quality–resource figures
+│   ├── scalability/            #   [planned] Ch. 7 serving & scalability figures
+│   ├── interface/              #   [planned] Ch. 8 interactive interface screenshots
+│   └── source/                 #   Editable vector SVG sources
+├── tables/                     # Reusable monochrome LaTeX booktabs fragments (created as needed):
+│   ├── background/             #   Ch. 2 metric definitions & related-work table
+│   ├── dataset/                #   [planned] Ch. 3 dataset tables
+│   ├── architecture/           #   [planned] Ch. 4 architecture & policy tables
+│   ├── evaluation/             #   [planned] Ch. 6 policy & cross-dataset tables
+│   └── scalability/            #   [planned] Ch. 7 serving & storage tables
+├── scripts/                    # Reproducible scripts (created as needed):
+│   ├── plotting/               #   Vector figure-generation scripts
+│   └── verification/           #   [planned] Targeted report verification scripts
 ├── build/                      # Compiled PDF (build/main.pdf) and aux files
-└── backups/                    # Pre-edit file backups
+└── backups/                    # Pre-edit timestamped backups
 ```
 
 ## Compilation Instructions

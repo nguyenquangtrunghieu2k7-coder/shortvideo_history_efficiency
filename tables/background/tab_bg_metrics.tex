@@ -1,0 +1,29 @@
+% ============================================================================
+% tables/background/tab_bg_metrics.tex — Compact Quality & Resource Metrics
+% Monochrome booktabs table (TAB-BG-01)
+% ============================================================================
+\begin{table}[htbp]
+  \centering
+  \caption{Core predictive quality, resource-accounting, and serving-performance metrics used in this investigation.}
+  \label{tab:bg_metrics}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.05}
+  \begin{tabularx}{\textwidth}{@{}L{2.85cm}Y L{2.15cm}L{3.55cm}@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Interpretation} & \textbf{Unit / Dir.} & \textbf{Role in Investigation} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Predictive Quality}} \\
+    AUC & Global probability a positive ranks above a negative & $[0,1]$ ($\uparrow$) & Primary ranking discrimination metric \\
+    Group AUC (gAUC) & Request-weighted mean per-user AUC over two-class users & $[0,1]$ ($\uparrow$) & Intra-user ranking sensitivity \\
+    Log Loss (BCE) & Mean negative log-likelihood of predicted probabilities & nats ($\downarrow$) & Probabilistic accuracy; GHP calibration \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{Resource Accounting and Serving}} \\
+    Effective / Read / Model Tokens & Clamped $\Keff$, storage rows read, and attention inputs & tokens/req ($\downarrow$) & Separates truncation, retrieval, compression \\
+    Logical / RPC Bytes & Modeled token+summary bytes vs.\ measured RPC bodies & bytes/req ($\downarrow$) & Captures summary overhead and link load \\
+    Linear MACs & Multiply--accumulate operations in ranker linear layers & MACs/req ($\downarrow$) & Model compute proxy (not full FLOPs) \\
+    Latency (p50, p95, p99) & Median and upper-tail measured end-to-end latency & ms ($\downarrow$) & Tail-latency stability under concurrency \\
+    Throughput & Completed requests per second under matched load & req/s ($\uparrow$) & System capacity under fixed CPU/RAM \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

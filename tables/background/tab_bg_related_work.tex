@@ -1,0 +1,27 @@
+% ============================================================================
+% tables/background/tab_bg_related_work.tex — Compact Related-Work Comparison
+% Monochrome booktabs table (TAB-01, sourced from LITERATURE_MATRIX.md §5)
+% ============================================================================
+\begin{table}[htbp]
+  \centering
+  \caption{Methodological comparison of inspected long-history, adaptive, and resource-aware recommendation approaches alongside the proposed Global History Policy (GHP) framework. Asterisks (*) mark properties not established from the inspected abstract and publisher metadata.}
+  \label{tab:literature_comparison}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.06}
+  \begin{tabularx}{\textwidth}{@{}L{2.55cm}L{2.65cm}L{2.05cm}L{1.65cm}L{2.25cm}Y@{}}
+    \toprule
+    \textbf{Approach} & \textbf{Primary Mechanism} & \textbf{Budget / Control} & \textbf{No-Retrain Change} & \textbf{Retrieval vs.\ Reduction} & \textbf{Serving / System Eval.} \\
+    \midrule
+    SIM, TWIN, TWIN V2 \cite{pi2020sim,chang2023twin,si2024twinv2} & Two-stage search, consistent GSU, offline clustering & Fixed top-$K$ per deployment & No & Indexed / cached lookup before ESU & Industrial online CTR and serving latency \\
+    Make It Long, SequenceO1 \cite{guan2026makeitlong,guan2026sequenceo1} & Linear STCA, RLB, Sketch Attention + KV cache & Fixed 10K suffix / 1K sketch & Partial (extrapolation) & Full read on miss; $O(1)$ sketch on hit & Billion-scale Douyin production serving \\
+    TransAct V2 \cite{xia2026transactv2} & Lifelong NN search + fused Triton kernel & Fixed lifelong window (16K+) & No & Target selection + request dedup & Production GPU p99 and network cost model \\
+    SAR \cite{antaris2021sar} & Actor--critic RL recent-$K$ selection & Per-user learned length (acc.) & No & Post-retrieval (reads full history) & Offline accuracy only \\
+    Rendle \& Zhang \cite{rendle2023reducing} & Interaction-data reduction / subsetting & Retention windows / caps & Not established* & Pre-training stored reduction & Not established* (offline quality curves) \\
+    LAIN \cite{zhang2026lain} & Length-conditioned prompts \& attention & Adapts internals to observed $N$ & No & No retrieval reduction & Offline CTR across length strata \\
+    DP-Rec \cite{katariya2026dprec} & Entropy-guided dynamic latent patching & Target mean patch count $\hat{M}$ & Limited (sweeps configs) & Post-retrieval latent compression & Offline NDCG@10 vs.\ TFLOPs frontier \\
+    RecPipe, ESP \cite{gupta2021recpipe,zhang2026esp} & Multi-stage HW co-design / subspace weights & SLA cascade or multi-obj.\ weights & Partial / Yes & Not history-length retrieval & Measured QPS/p99 (RecPipe); online A/B (ESP) \\
+    \textbf{GHP + Shared Ranker (Ours)} & Compiled fixed or 2-budget hash mixture + indexed lookup & Operator $\prefw$, hard caps \& avg.\ budget & \textbf{Yes} (policy reload) & \textbf{Pre-inference} bounded lookup (0 summaries) & Single-host Docker, RPC network, 1$\times$--10$\times$ storage, native pilot \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

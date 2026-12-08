@@ -175,7 +175,7 @@ Maintain `EVIDENCE_REGISTRY.md`. For every material scientific claim, record: Cl
 - Never interpret resource proxies (read tokens, logical bytes, linear MACs, normalized cost index) as actual financial costs.
 - Never describe synthetic history records as independent real users, or replayed HTTP requests as independent evaluation examples.
 - Do not sum overlapping experiment categories or mix offered arrivals with completed requests.
-- The reported temporal split-key discrepancy requires targeted verification in a later batch: distinguish legitimate user overlap and overlapping history windows from actual temporal membership or information leakage, without prematurely declaring the split valid or invalid.
+- **Dual KuaiRand evaluation cohorts (finalized Batch 02/03):** Preserve both the canonical retrospective time-overlapping cohort (`8561ac6`, comprehensive 125-policy comparisons and matched system benchmarks) and the corrected strict-chronological cohort (`891dc1c`, primary temporal quality evidence) as explicitly separate retrospective cohorts. Never pool corrected chronological quality scores with canonical serving latencies, and uphold all four chronological interpretation boundaries recorded in `EVIDENCE_REGISTRY.md` (§3.9).
 - Never omit material evidence merely to improve appearance. Propose or execute targeted experiments only in an approved batch.
 - If any seeded value differs from its authoritative artifact, preserve the authoritative artifact value and log the discrepancy.
 
@@ -184,6 +184,7 @@ Maintain `EVIDENCE_REGISTRY.md`. For every material scientific claim, record: Cl
 ## 11. Report Structure, Format, and Length
 
 - **Format:** A4, single-column LaTeX, 11 pt Latin Modern body font, clean academic margins, traditional minimal black-and-white academic typography (color restricted strictly to scientific plots, technical diagrams, and Chapter 8 interface screenshots).
+- **Modular workspace convention (added Batch 03):** `main.tex` performs master assembly and imports chapters via `\input{sections/...}` (preferring `\input` over `\include` to avoid unnecessary forced page breaks). Substantial reusable tables reside under `tables/{background,dataset,architecture,evaluation,scalability}/`, vector PDFs under `figures/{background,architecture,dataset,evaluation,scalability,interface}/` with editable sources in `figures/source/`, and scripts under `scripts/{plotting,verification}/`. Create only directories needed for the active batch and avoid excessive fragmentation into one- or two-paragraph files.
 - **Target length:** 27–29 pages.
 - **Absolute maximum:** 30 pages (including cover, contents, figures, tables, references, and reproducibility information).
 - Avoid unnecessary forced page breaks between chapters/sections; the page budget below is a planning allocation.
