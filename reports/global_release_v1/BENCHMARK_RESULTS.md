@@ -13,6 +13,8 @@ The quick runs used the existing 16-request workload with one worker and one rep
 
 Every run passed the hot reload, malformed-policy fallback, recovery, HTTP contract, deterministic action, resource counter and cached-score parity gates. The score tolerance was 2e-5.
 
+The full Cloud Sensitivity tables include 16 targeted replacements for confirmed macOS sleep overlaps. Another 25 original `local_direct` trials have timing windows that intersect sleep or a transition, with insufficient evidence to attribute the overlap to measurement. [Execution integrity audit](EXECUTION_INTEGRITY.md)
+
 ## Docker
 
 Selected profiles from the 18-profile suite. Each cell reports the median trial p95 in milliseconds and median throughput in requests per second.
@@ -35,7 +37,7 @@ Eight-worker slice of the five-environment run. Each profile cell reports the me
 
 | Environment | Fixed-50 p95 / injected | Full-2048 p95 / injected | Budget-30 p95 / injected |
 | --- | ---: | ---: | ---: |
-| local_direct | 62.78 / 0.00 | 61.89 / 0.00 | 54.82 / 0.00 |
+| local_direct | 47.99 / 0.00 | 61.89 / 0.00 | 54.82 / 0.00 |
 | rpc_loopback | 48.19 / 0.00 | 61.65 / 0.00 | 46.94 / 0.00 |
 | same_zone_fast | 47.11 / 0.51 | 47.94 / 0.56 | 47.14 / 0.51 |
 | remote_moderate | 48.93 / 2.07 | 51.04 / 2.63 | 48.82 / 2.05 |

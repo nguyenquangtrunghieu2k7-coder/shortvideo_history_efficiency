@@ -254,5 +254,10 @@
     "Closed-loop clients, median of trial quantiles, model lock serializes inference.",
     "Remote scenario adds a separately limited storage container; not equal-total-hardware comparison.",
     "No cloud billing, energy or production SLA inference."
-  ]
+  ],
+  "execution_integrity": {
+    "report": "../EXECUTION_INTEGRITY.md",
+    "original_trials_replaced": 16,
+    "retained_trials_with_uncertain_overlap": 25
+  }
 }

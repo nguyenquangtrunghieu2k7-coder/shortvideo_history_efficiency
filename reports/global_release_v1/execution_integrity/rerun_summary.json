@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "suite": "cloud",
+  "git_commit": "2c16657dc509112b6e7532498338228067578035",
+  "host": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "docker_version": "29.9.3",
+  "compose_version": "5.7.1",
+  "snapshot_id": "b69bcdb96caf49bab627a1ce580c002c",
+  "checkpoint_sha256": "92e5b1da3385295b650eea592bb1e0107a9a17bb554c050eec8232b6a42c3449",
+  "workload_sha256": "63ef926e35445b3155b7c19e001a128b96a9dc4830d68bcf43ffc51a3d489196",
+  "recommendation_cpus": 2,
+  "recommendation_memory": "6g",
+  "remote_storage_cpus": 2,
+  "remote_storage_memory": "2g",
+  "requests": 4096,
+  "errors": 0,
+  "max_score_delta": 8.940696716308594e-08,
+  "scenarios": [
+    {
+      "status": "PASS",
+      "environment": "local_direct",
+      "requests": 3072,
+      "max_score_delta": 8.940696716308594e-08,
+      "image_id": "sha256:c9b32e25bb0fcc28820fb0d67efc4e8d2f629c67d336387511d08458408a2fb4",
+      "image_platform": "linux/arm64"
+    },
+    {
+      "status": "PASS",
+      "environment": "rpc_loopback",
+      "requests": 512,
+      "max_score_delta": 8.940696716308594e-08,
+      "image_id": "sha256:c9b32e25bb0fcc28820fb0d67efc4e8d2f629c67d336387511d08458408a2fb4",
+      "image_platform": "linux/arm64",
+      "storage_image_id": "sha256:c317cf8c48b881a9f4cf585a629509813536e357775e4e4d7463614988e77c41"
+    },
+    {
+      "status": "PASS",
+      "environment": "same_zone_fast",
+      "requests": 256,
+      "max_score_delta": 8.940696716308594e-08,
+      "image_id": "sha256:c9b32e25bb0fcc28820fb0d67efc4e8d2f629c67d336387511d08458408a2fb4",
+      "image_platform": "linux/arm64",
+      "storage_image_id": "sha256:c317cf8c48b881a9f4cf585a629509813536e357775e4e4d7463614988e77c41"
+    },
+    {
+      "status": "PASS",
+      "environment": "remote_moderate",
+      "requests": 256,
+      "max_score_delta": 7.450580596923828e-08,
+      "image_id": "sha256:c9b32e25bb0fcc28820fb0d67efc4e8d2f629c67d336387511d08458408a2fb4",
+      "image_platform": "linux/arm64",
+      "storage_image_id": "sha256:c317cf8c48b881a9f4cf585a629509813536e357775e4e4d7463614988e77c41"
+    }
+  ],
+  "first_warmup": "2026-12-08T07:43:46.355063+07:00",
+  "final_trial_end": "2026-12-08T07:45:47.315046+07:00",
+  "observed_sleep_events": 0,
+  "linux_recommender_manifest": "sha256:e064faacc3a1c55acbf6b24fa302d8568e1424a7240d7c30f433cc039c4506a2",
+  "resume_summary_note": "Targeted measurements completed. The normal full-suite tradeoff exporter requires matched baselines, so this summary was validated from the per-environment results and trial CSV."
+}
