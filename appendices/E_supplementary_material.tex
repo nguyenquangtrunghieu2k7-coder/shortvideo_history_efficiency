@@ -1,0 +1,32 @@
+% ============================================================================
+% appendices/E_supplementary_material.tex — Appendix E: Supplementary Literature
+% and Interface Material (created in Batch 05A)
+% ============================================================================
+\section{Supplementary Literature and Interface Material}
+\label{app:supplementary_material}
+
+This appendix provides the extended related-work comparison table and supplementary conceptual serving diagram relocated from \cref{sec:background}, together with space for supplementary interface material if justified in \cref{sec:visualization}.
+
+\subsection{Extended Related-Work Comparison}
+\label{app:related_work_table}
+
+\Cref{tab:literature_comparison} summarizes the nine methodological groups synthesized in \cref{sec:bg_related_work}, comparing primary mechanisms, budget controls, retraining-free adaptation capabilities, retrieval versus post-retrieval reduction, and serving evaluation scope.
+
+\input{tables/background/tab_bg_related_work}
+
+\subsection{Supplementary Serving-Resource Decomposition}
+\label{app:serving_decomposition}
+
+\Cref{fig:bg_serving_decomposition} illustrates the logical stages of a candidate-conditioned ranking request introduced in \cref{sec:bg_mechanisms_serving}, distinguishing optional networked data transfer from local indexed lookup and noting that measured end-to-end tail latency reflects concurrency and queuing rather than an arithmetic sum of independent stage percentiles.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\textwidth]{background/fig_bg_03_serving_decomposition.pdf}
+  \caption{Logical serving-resource decomposition of a ranking request. Optional data transfer applies to networked storage; measured end-to-end latency percentiles reflect concurrency and queuing across stages and are not an unconditional sum of independent stage percentiles.}
+  \label{fig:bg_serving_decomposition}
+\end{figure}
+
+\subsection{Supplementary Interface Material}
+\label{app:interface_material}
+
+\skeletonnote{Reserved only if additional interactive interface views or operational workflow details are scientifically justified when drafting \cref{sec:visualization}.}

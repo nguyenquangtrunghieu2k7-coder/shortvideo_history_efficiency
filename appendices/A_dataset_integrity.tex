@@ -1,0 +1,36 @@
+% ============================================================================
+% appendices/A_dataset_integrity.tex — Appendix A: Dataset Construction and
+% Evaluation Integrity (created in Batch 05A)
+% ============================================================================
+\section{Dataset Construction and Evaluation Integrity}
+\label{app:dataset_integrity}
+
+This appendix provides the detailed KuaiRand-1K split statistics, exact temporal boundaries, causal-history reconstruction audit, event-identity discrepancy analysis, and chronological out-of-vocabulary (OOV) characterization supporting \cref{sec:dataset_problem}.
+
+\subsection{Detailed Split Statistics and History-Length Distributions}
+\label{app:data_splits}
+
+\Cref{tab:data_splits} reports the verified example counts, distinct user coverage, positive rates, mean and median available history lengths $\Nlen$, and UTC spans for both the retrospective and chronological KuaiRand-1K evaluation cohorts over the same \num{43027} eligible \code{long\_view} examples. Available history length $\Nlen$ is strongly right-skewed on both test cohorts ($M_{\mathrm{test}} = 6{,}455$; \cref{fig:data_characterization}a):
+\begin{itemize}[itemsep=1pt, topsep=2pt]
+  \item \textbf{Retrospective test cohort} (\num{922} users, \num{535} positives): mean $\Nlen = 562.83$, median $411.0$, population standard deviation $498.35$, 90th/95th/99th percentiles $1{,}275$ / $1{,}804.5$ / $2{,}048$, \num{8} empty histories (\qty{0.12}{\percent}), and \num{227} capped histories (\qty{3.52}{\percent}).
+  \item \textbf{Chronological test cohort} (\num{761} users, \num{515} positives): mean $\Nlen = 598.69$, median $405.0$, population standard deviation $549.37$, 90th/95th/99th percentiles $1{,}395.8$ / $2{,}048.0$ / $2{,}048.0$, \num{21} empty histories (\qty{0.33}{\percent}), and \num{362} capped histories (\qty{5.61}{\percent}).
+\end{itemize}
+Distinct from raw interactions (\num{11756073}) and eligible labeled examples (\num{43027}), the shipped validation-plus-test serving snapshot audited in \cref{sec:scalability} stores \num{12909} histories, \num{7343971} history-token rows, and \num{235529} compact summary rows across eight SQLite shards totaling \num{153780948} bytes (\qty{146.66}{\mebi\byte}).
+
+\input{tables/dataset/tab_data_splits}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\textwidth]{dataset/fig_data_03_characterization.pdf}
+  \caption{Empirical KuaiRand-1K characterization across cohorts. \textbf{(a)} Test history-length stratum counts ($M_{\mathrm{test}} = 6{,}455$) for the retrospective and chronological cohorts. \textbf{(b)} Out-of-vocabulary (OOV) rates under the strictly train-only chronological vocabulary (\num{1460193} items plus \code{<UNK>}); zero test examples or OOV tokens are removed.}
+  \label{fig:data_characterization}
+\end{figure}
+
+\subsection{Causal-History Reconstruction, Split-Key Audit, and OOV Coverage}
+\label{app:audit_oov}
+
+Independent reconstruction of all \num{43027} causal histories directly from KuaiRand-1K's \num{11713045} standard-log interactions verified \num{43027}/\num{43027} exact ordered-sequence and declared-length matches (zero mismatches). Within tied historical timestamps, reconstruction preserved original CSV row order; the $L_{\max} = 2{,}048$ cap cut through a timestamp tie in \num{1273} examples. The strict upper boundary $t_i < \ts$ excluded \num{216223} exact-$\ts$ same-user standard-interaction occurrences across the \num{43027} reconstructed windows, and zero exact lower-boundary interactions ($t_i = \ts - 24\,\mathrm{h}$) were observed.
+
+To verify split-level temporal integrity, an event-identity join on $(\usr, \cand, \ts)$ compared the legacy split parquets against the strictly chronological split tables. While both representations partition the exact same \num{43027} events into identical sizes (\num{30118} / \num{6454} / \num{6455}), \num{0}/\num{43027} rows shared matching integer keys: \code{eval\_idx} followed user-major CSV order whereas \code{evaluation\_id} followed time-major order. Joining \code{eval\_idx} to \code{evaluation\_id} in the canonical pipeline preserved disjoint evaluation IDs and strictly causal per-request histories, but interleaved timestamps across splits: \num{898} of \num{922} users shared between retrospective train and test had at least one training event at or after their earliest test event, and \num{4385} retrospective training IDs fall inside the chronological test partition. The chronological cohort eliminates this overlap with exact inter-split gaps of \qty{6177}{\milli\second} (train--validation) and \qty{7434}{\milli\second} (validation--test).
+
+Vocabulary construction also differs between cohorts. The retrospective cohort uses a frozen vocabulary of \num{1868274} items plus padding index~0, leaving \num{2503594} additional raw-log items outside the vocabulary and yielding \qty{0}{\percent} candidate and history-token OOV within the eligible evaluation set. The chronological cohort builds its vocabulary strictly from training examples and training histories (\num{1460193} items plus padding index~0 and one reserved \code{<UNK>} slot). Under this train-only vocabulary (\cref{fig:data_characterization}b), candidate OOV is \qty{0.87}{\percent} (\num{56}/\num{6454}) in validation and \qty{1.18}{\percent} (\num{76}/\num{6455}) in test, whereas history-token OOV reaches \qty{48.50}{\percent} (\num{1.79}M tokens) in validation and \qty{71.82}{\percent} (\num{2775418}/\num{3864518} tokens) in test. All chronological interpretations adhere to four boundaries: (1) \qty{71.82}{\percent} establishes absence from the train-only vocabulary rather than post-cutoff item upload; (2) \code{<UNK>} has a zero frozen behavioral vector while still passing through the learned hashed residual embedding; (3) cross-cohort differences cannot be attributed to OOV alone because split membership, vocabulary, and fitted parameters all differ; and (4) chronological adaptive comparators are offline recalibrated policies rather than newly executed HTTP serving benchmarks.

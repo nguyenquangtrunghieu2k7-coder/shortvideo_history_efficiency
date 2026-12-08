@@ -15,6 +15,7 @@ Before performing **any** planning, writing, plotting, editing, or verification 
    - `NOTATION.md` (authoritative mathematical symbols and LaTeX macros)
    - `FIGURE_TABLE_REGISTRY.md` (planned/completed figures, tables, styling, provenance)
    - `LITERATURE_MATRIX.md` and `references.bib` (verified citations and literature comparison)
+   - `CONTENT_MAP.md` (main-body vs. appendix content relocation map)
 
 ## Workspace Separation & Repository Safety
 
@@ -25,11 +26,14 @@ Before performing **any** planning, writing, plotting, editing, or verification 
 - **Git publishing rule (author-approved):** This report workspace is version-controlled on its own dedicated orphan branch `report/technical-report` pushed to `https://github.com/nguyenquangtrunghieu2k7-coder/shortvideo_history_efficiency`, keeping the local workspace separate and leaving `release/global-policy-v1-clean` completely untouched.
 - **Backup before edit:** Never overwrite existing files in this workspace without first saving a timestamped backup copy in `backups/`.
 
-## Modular Workspace Organization
+## Modular Workspace Organization & Main-Body vs. Appendix Architecture
 
-- Keep all substantive chapter prose outside `main.tex` in `sections/*.tex`, imported via `\input{sections/...}` (prefer `\input` over `\include` to avoid unnecessary forced page breaks).
+- Follow the research-oriented technical report structure established in **Batch 05A**: a concise, independently understandable main body (Chapters 1–9, ~16–17 pages) supported by modular technical appendices (`appendices/A_dataset_integrity.tex` through `appendices/E_supplementary_material.tex`, ~6 pages), within a total target of 27–29 pages and an absolute hard ceiling of 30 pages.
+- Keep all substantive chapter prose outside `main.tex` in `sections/*.tex` (Chapters `00`–`09`) and all technical appendix prose in `appendices/*.tex` (`A`–`E`), imported via `\input{...}` with continuous pagination and no standalone empty appendix divider page.
+- Never use appendices to conceal essential methodological limitations, unfavorable findings, or conditions required to interpret main conclusions. Enforce the per-chapter Main-Body vs. Appendix allocation rules specified in `REPORT_CONTRACT.md` (§11b).
+- Log every substantial content relocation, consolidation, or PDF exclusion in `CONTENT_MAP.md`.
 - Import substantial reusable table fragments via `\input{tables/<topic>/...}` and vector figure assets via `\includegraphics{figures/<topic>/...}`.
-- Follow the modular directory convention (`figures/{background,architecture,dataset,evaluation,scalability,interface,source}/`, `tables/{background,dataset,architecture,evaluation,scalability}/`, `scripts/{plotting,verification}/`), creating only subdirectories needed for the active batch and avoiding over-fragmentation into 1–2 paragraph files.
+- Follow the modular directory convention (`sections/`, `appendices/`, `figures/{background,architecture,dataset,evaluation,scalability,interface,source}/`, `tables/{background,dataset,architecture,evaluation,scalability}/`, `scripts/{plotting,verification}/`), creating only subdirectories needed for the active batch and avoiding over-fragmentation into 1–2 paragraph files.
 
 ## Batch Execution Discipline
 

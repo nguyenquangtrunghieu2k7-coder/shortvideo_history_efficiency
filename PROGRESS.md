@@ -7,8 +7,9 @@
   - Batch 01 — Focused Literature Review and Research Gap (**APPROVED**, commit `14ddc3c0ac36d99dba615c156bae6c905c933d8a`)
   - Batch 02 — Targeted Scientific Integrity Verification and Minimal Academic Layout (**APPROVED**, commit `2418ec4d768978a0ebb825ad63b1d8ccc2070e42`)
   - Batch 03 — Introduction and Theoretical Background (**APPROVED with minor revisions**, commit `1f2c53708a7b0c44996a5dc5307bbce899677bc4`)
-  - Batch 04 — Dataset, Evaluation Protocols and Mathematical Problem Formulation (**COMPLETE**, awaiting author review)
-- **Next batch:** Batch 05 — Proposed Framework (Chapter 4) *(awaiting explicit author instruction)*
+  - Batch 04 — Dataset, Evaluation Protocols and Mathematical Problem Formulation (**APPROVED scientifically; refactoring requested**, commit `e14b636a3706cb1e6d334d45fcf07f3620d03ac9`)
+  - Batch 05A — Research-Oriented Report Refactoring and Appendix Organization (**COMPLETE**, awaiting author review)
+- **Next batch:** Batch 05B — Proposed Framework (Chapter 4 + Appendix B extensions) *(awaiting explicit author instruction)*
 - **Last updated:** 2026-12-08
 
 ---
@@ -21,48 +22,40 @@
 - **Report Git branch:** `report/technical-report` (`build/main.pdf` tracked)
 - **Compilation command:** `cd ~/Documents/ShortVideo-Technical-Report && latexmk`
 - **PDF output path:** `~/Documents/ShortVideo-Technical-Report/build/main.pdf`
-- **Current total PDF page count:** **17 pages** (A4 `595.276 x 841.89 pts`; front matter = 3 pages [Cover, Abstract skeleton, 1-page ToC], **Chapters 1–2 = ~4.8 pages** [Ch. 1 = 1.00 p. on p. 1; Ch. 2 = ~3.85 pp. across pp. 2–5 with both tables landing cleanly inside Ch. 2 on p. 5], **Chapter 3 = ~3.77 pages** [pp. 6–9 incl. 2 two-panel vector figures, 1 split-statistics table, and 4 equations], remaining skeleton Ch. 4–9 ≈ 2.4 pp., References + Reproducibility skeleton ≈ 3.0 pp.)
+- **Current total PDF page count:** **17 pages** (A4 `595.276 x 841.89 pts`; front matter = 3 pages [Cover, Abstract skeleton, 1-page ToC], **Chapters 1–3 = ~4.88 pages** [Ch. 1 = 1.00 p. on p. 1; Ch. 2 = ~1.88 pp. across pp. 2–3; Ch. 3 = 2.00 pp. across pp. 4–5], remaining skeleton Ch. 4–9 ≈ 2.2 pp., References ≈ 1.9 pp., Technical Appendices A–E ≈ 4.5 pp. [pp. 10–14])
 - **Compilation & verification status:**
   - `latexmk -g`: exit code `0`, **0 errors, 0 LaTeX warnings, 0 overfull/underfull hboxes**
-  - `biber`: **0 warnings, 0 errors**, all **24 / 24** bibliography citations resolved cleanly (dataset citations moved out of Ch. 2 into Ch. 3)
-  - All figure (`\cref{fig:...}`), table (`\cref{tab:...}`), equation (`\cref{eq:...}`), and section cross-references resolved
-  - Embedded selectable text verified in `build/main.pdf` (`pdftotext`) and all 5 vector PDFs (`pdffonts`)
-  - Visual page inspection performed on rendered PNGs of Chapters 1–3 (Arabic pp. 1–9)
-  - Monochrome black-and-white document typography verified (`0` non-black RGB operators outside embedded figures/patterns)
+  - `biber`: **0 warnings, 0 errors**, all **24 / 24** bibliography citations resolved cleanly
+  - **0 duplicate labels** across `sections/`, `appendices/`, and `tables/`; all `\cref` appendix references render cleanly as `Appendix A`, `Appendix B`, `Appendix E`, `Table A.1`, `Figure A.1`, `Table B.1`, `Table E.1`, `Figure E.1`
+  - Extractable text verified (`pdftotext`) and monochrome black-and-white typography verified (`0` non-black RGB operators outside embedded figures/patterns)
+  - Visual inspection completed across ToC, Chapters 1–3, and Appendices A–E with zero overlap, clipping, or unnecessary blank pages
 
 ---
 
-## Batch 04 Deliverables
+## Batch 05A Deliverables
 
-### Task A — Targeted Revisions to Chapters 1 & 2
-- **Page reduction:** Tightened Chapters 1 + 2 combined from ~5.6 pages down to **~4.8 pages** (Ch. 1 = 1.0 p., Ch. 2 = ~3.8 pp., with Table 2.1 and Table 2.2 both fitting cleanly on Page 5 before Chapter 3 begins on Page 6) without altering global body font, margins, or figure readability.
-- **Mathematical & scientific corrections applied (`sections/02_background.tex`, `tables/background/*`, `scripts/plotting/generate_background_figures.py`):**
-  1. Conceptual attention equation (`\cref{eq:bg_attention_concept}`): explicitly conditioned on $\Keff > 0$ with zero-vector default for $\Keff = 0$, and renamed attention weights from $a_j$ to $w_j$ to prevent symbol collision with policy action $a \in \mathcal{A}$ in Chapter 3.
-  2. AUC definition: included explicit tie term $\Pr(s_{+} > s_{-}) + \tfrac{1}{2}\Pr(s_{+} = s_{-})$ in prose and Table 2.1.
-  3. Probability terminology: replaced all "calibrated probabilities" phrasing with "predicted probabilities", explicitly noting sigmoid maps scores into $(0,1)$ without guaranteeing empirical calibration.
-  4. Mechanism scoping: distinguished Fixed-$\Kbud$ specification from bounded suffix lookup, scoped Semantic Selection to our block-summary implementation (`FIG-BG-02` label updated to "Summary-Based Selective Retrieval"), scoped Random Selection to deterministic seeded sampling, and distinguished $\Nlen$, $\Kbud$, $\Keff$, $R_{\mathrm{read}}$, and $R_{\mathrm{model}}$.
-  5. Removed unsupported universal/causal claims on sharding contention and uniform averaging.
-  6. Table 2.2 (`tab_bg_related_work.tex`): conservatively scoped `No-Retrain Change` (`Not reported`, `Not evaluated`, `No (joint RL training)`, `Not established*`, `Length extrap. / Not reported`, `Stage switch / Yes`) and expanded abbreviations.
-  7. Citation relocation: moved dataset citations (`gao2022kuairand`, `gao2022kuairec`, `poslavsky2026vklsvd`, `zhao2023d2co`) out of §2.6 into Chapter 3, keeping temporal evaluation citations (`ji2023leakage`, `sun2023evaluation`) in §3.4.
+### 1. Research-Oriented Hierarchy & Page Reduction (Chapters 1–3)
+- **Previous vs. Revised Chapters 1–3 allocation:** Reduced from **~8.6 pages** (Batch 04: Ch. 1 = 1.00 p., Ch. 2 = ~3.85 pp., Ch. 3 = ~3.77 pp.) to **~4.88 pages** (Ch. 1 = 1.00 p., Ch. 2 = ~1.88 pp., Ch. 3 = 2.00 pp.), freeing ~3.7 pages in the main body without shrinking body font, margins, or legibility.
+- **Chapter 1 (`sections/01_introduction.tex`, 1.00 p.):** Retained motivation, policy-level adaptation framing, standalone literature-backed research gap, verbatim RQ1–RQ4, and four contributions.
+- **Chapter 2 (`sections/02_background.tex`, ~1.88 pp.):** Consolidated to `Background and Related Work` (§2.1–§2.4), retaining scoring & conceptual attention equations (`eq:bg_scoring`, `eq:bg_attention_concept`), history mechanisms & `FIG-BG-02`, resource-accounting distinctions, tie-aware AUC / gAUC / BCE & Pareto dominance (`eq:bg_metrics`), and concise 4-line related-work synthesis.
+- **Chapter 3 (`sections/03_dataset_problem.tex`, 2.00 pp.):** Consolidated to §3.1–§3.3, retaining all nine mandatory core elements (KuaiRand-1K identity/rationale, `11,756,073` raw vs. `43,027` eligible, `long_view` definition, causal `[t-24h, t)` 2,048-cap window + Eq. (3.1), `FIG-DATA-01/02`, `43,027/43,027` causal reconstruction statement, external portability datasets, Retrospective vs. Chronological cohorts, confirmed split-key discrepancy summary, `71.82%` chronological history-token OOV finding with all five mandatory interpretation boundaries, and general multi-objective formulation Eq. (3.2) with hard-cap vs. expected-budget contrast).
 
-### Task B — Chapter 3 (`sections/03_dataset_problem.tex`, ~3.77 pages)
-- **§3.1 Dataset and Target Construction:** KuaiRand-1K raw/standard/random/eligible statistics (`11,756,073` raw, `11,713,045` standard, `43,028` random minus 1 duplicate = `43,027` eligible, `3,621` positives / `8.42%`), verified official `long_view` definition (`KuaiRand-1K/README.md` line 182), benchmark selection rationale, and brief introduction of the three external portability datasets (KuaiRec 2.0, VK-LSVD, WeChat D2Co) with dataset-specific training/label caveats.
-- **§3.2 Causal Behavioral History Construction:** Formalized $\hist = \mathrm{Recent}_{L_{\max}}(\{e_i^{\usr} \in \mathcal{E}_{\usr} : \ts - 24\,\mathrm{h} \le t_i < \ts\})$ (`L_max = 2,048`, chronological order + CSV-order tie break), Full History vs. lifetime clarification, recent-$\Kbud$ suffix (`\Keff = \min(\Kbud, \Nlen)`, retaining short/empty histories), verified `43,027/43,027` reconstruction and `216,223` exact-$\ts$ excluded occurrences across windows, and per-request causal history vs. split-level separation.
-- **§3.3 Dataset Characterization:** Retrospective and chronological test spread statistics, shipped serving snapshot cardinality (`12,909` histories, `7,343,971` tokens, `235,529` summaries, `146.66 MiB`), OOV definition and train-only chronological OOV rates (`0.87%`/`1.18%` candidate; `48.50%`/`71.82%` history tokens) adhering to all four Batch 02 interpretation boundaries.
-- **§3.4 Evaluation Protocols:** Retrospective cohort vs. Chronological cohort (`+6,177 ms` / `+7,434 ms` gaps), concise single-paragraph split-key root-cause summary (`eval_idx` vs. `evaluation_id`), and four explicit reporting/interpretation boundaries.
-- **§3.5 Mathematical Problem Formulation:** Request $x = (\usr, \cand, \ts, \hist)$, action $a \in \mathcal{A}$, request-dependent vs. policy-level compiled policies over frozen shared ranker $\rparam$, four distinct resource functions ($R_{\mathrm{read}}$, $R_{\mathrm{model}}$, $B_{\mathrm{logical}}$, $C_{\mathrm{MAC}}$) with recent-$\Kbud$ special case, general multi-objective optimization over $\mathcal{D}$ with feasibility/hard-cap and optional expected-budget constraints, BCE vs. AUC/gAUC distinction, and compact conceptual contrast between expected average budget ($\bar{B} = 30$) and hard per-request cap ($K_{\max} = 30$).
+### 2. Modular Technical Appendices (`appendices/A..E.tex`)
+- **`appendices/A_dataset_integrity.tex` (Appendix A):** Relocated complete 6-row split statistics table (`Table A.1`), test percentiles/spread and serving-snapshot cardinality, empirical distribution & OOV figure (`Figure A.1`), exact causal reconstruction counts (`216,223` exact-$t$ occurrences, `1,273` cap ties), complete event-identity audit (`0/43,027` key matches, `898/922` users, `4,385` train IDs in chrono test, `+6,177/+7,434 ms` gaps), and full vocabulary/OOV denominators.
+- **`appendices/B_algorithmic_details.tex` (Appendix B):** Relocated monochrome metric-definition table (`Table B.1`) and reserved §B.2 for Batch 05B ranker, policy-compiler, pseudocode, and resource-accounting derivations.
+- **`appendices/C_extended_results.tex` (Appendix C):** Reserved skeleton for extended fixed-budget tables, ablations, secondary frontiers, history cohorts, and additional uncertainty estimates.
+- **`appendices/D_system_reproducibility.tex` (Appendix D):** Migrated `sections/10_reproducibility.tex` cleanly (removed duplicate from `sections/`, preserved `\label{sec:reproducibility}` alongside `\label{app:system_reproducibility}`).
+- **`appendices/E_supplementary_material.tex` (Appendix E):** Relocated extended 9-row related-work comparison table (`Table E.1`), supplementary serving-resource decomposition diagram (`Figure E.1`), and reserved §E.3 for optional interface material.
+- **`FIG-BG-01` (`fig_bg_01_ranking_pipeline.pdf`):** Preserved in `figures/background/` and `figures/source/` but excluded from the PDF to avoid repeating §2.1 prose ahead of the richer Chapter 4 end-to-end architecture diagram (`FIG-03`).
 
-### Figures, Tables & Registries Created/Updated
-- `figures/dataset/fig_data_01_02_pipeline_and_window.pdf` (+ `figures/source/...svg`): Combined data construction + dual protocols & illustrative causal history window (`FIG-DATA-01/02`)
-- `figures/dataset/fig_data_03_characterization.pdf` (+ `figures/source/...svg`): Empirical 6-cohort test history-length distribution & chronological OOV rates (`FIG-DATA-03`)
-- Reproducible script: `scripts/plotting/generate_dataset_figures.py`
-- `tables/dataset/tab_data_splits.tex`: Monochrome split statistics table comparing Retrospective and Chronological cohorts (`TAB-DATA-01`)
-- Updated `NOTATION.md`, `FIGURE_TABLE_REGISTRY.md`, and `EVIDENCE_REGISTRY.md` (`EV-DATA-04`: official `long_view` definition and verified chronological test 6-cohort counts).
+### 3. Governance, Registries & Content Map Updated
+- Created `CONTENT_MAP.md` recording every relocated, consolidated, and excluded content/visual block.
+- Updated `REPORT_CONTRACT.md` (research-oriented hierarchy, selectively adopted SOICT writing rules, revised 28.5-page planning budget, persistent §11b Main-Body vs. Appendix rules), `AGENTS.md`, `README.md`, `NOTATION.md`, and `FIGURE_TABLE_REGISTRY.md`.
 
 ---
 
 ## Decisions Requiring Author Approval
 
-1. **Chapter 3 page allocation (~3.77 pages vs. ~3.0-page provisional target):** Chapter 3 occupies ~3.77 pages (cleanly spanning Pages 6–9) while presenting two full two-panel vector figures, one complete dual-cohort split table, and four numbered equations at full print legibility (total Chapters 1–3 = ~8.6 pages, comfortably within the 30-page report budget). Confirm whether to retain this balanced layout.
+1. **Batch 05A structure & page balance:** Chapters 1–3 occupy ~4.88 pages (Ch. 1 = 1.00 p., Ch. 2 = ~1.88 pp., Ch. 3 = 2.00 pp., strictly under 5.0 pages, down from ~8.6 pages), with Chapter 4 starting cleanly at the top of Page 6 and Appendices A–E under continuous pagination after References. Confirm approval of this layout and `CONTENT_MAP.md` relocations.
 2. **Cover page metadata placeholders (`main.tex`):** Still pending from Batch 00 (School/Department/Lab, Supervisor(s), Research Partner, Submission Date).
-3. **Next batch authorization:** Confirm approval of Batch 04 and readiness to proceed to Batch 05 (Chapter 4: Proposed Framework).
+3. **Next batch authorization:** Confirm readiness to proceed to **Batch 05B (Chapter 4 — Proposed Framework and Appendix B extensions)**.

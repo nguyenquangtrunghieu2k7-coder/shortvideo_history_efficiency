@@ -26,26 +26,33 @@ ShortVideo-Technical-Report/
 ├── LITERATURE_MATRIX.md        # Verified literature review comparison matrix
 ├── RESEARCH_GAP_DRAFT.md       # Research gap synthesis and contribution framing
 ├── EVALUATION_INTEGRITY.md     # Split-key verification and chronological audit
+├── CONTENT_MAP.md              # Main-body vs. appendix content relocation map
 ├── README.md                   # This file
-├── main.tex                    # Master LaTeX entry point (includes sections/*)
+├── main.tex                    # Master LaTeX entry point (sections/* + appendices/*)
 ├── preamble.tex                # Minimal black-and-white A4 typography & macros
 ├── references.bib              # Verified BibLaTeX bibliography (24 entries)
 ├── latexmkrc                   # latexmk build configuration (output in build/)
-├── sections/                   # Modular report chapters (00 through 10, via \input)
-├── figures/                    # Compiled vector PDF figures by topic (created as needed):
-│   ├── background/             #   Ch. 1–2 conceptual & background diagrams
+├── sections/                   # Modular main-body chapters (00 through 09, via \input)
+├── appendices/                 # Modular technical appendices (A through E, via \input):
+│   ├── A_dataset_integrity.tex #   Detailed splits, audits, and chronological OOV
+│   ├── B_algorithmic_details.tex # Metric table & extended model/compiler derivations
+│   ├── C_extended_results.tex  #   [planned] Extended policy comparisons & cohorts
+│   ├── D_system_reproducibility.tex # System config, telemetry & reproducibility
+│   └── E_supplementary_material.tex # Extended related-work table & supplementary figs
+├── figures/                    # Compiled vector PDF figures by topic:
+│   ├── background/             #   Ch. 2 & App. E conceptual diagrams
 │   ├── architecture/           #   [planned] Ch. 4 model & system architecture diagrams
-│   ├── dataset/                #   [planned] Ch. 3 dataset figures
+│   ├── dataset/                #   Ch. 3 & App. A dataset construction & characterization
 │   ├── evaluation/             #   [planned] Ch. 6 experimental quality–resource figures
 │   ├── scalability/            #   [planned] Ch. 7 serving & scalability figures
 │   ├── interface/              #   [planned] Ch. 8 interactive interface screenshots
 │   └── source/                 #   Editable vector SVG sources
-├── tables/                     # Reusable monochrome LaTeX booktabs fragments (created as needed):
-│   ├── background/             #   Ch. 2 metric definitions & related-work table
-│   ├── dataset/                #   [planned] Ch. 3 dataset tables
+├── tables/                     # Reusable monochrome LaTeX booktabs fragments:
+│   ├── background/             #   App. B metric definitions & App. E related-work table
+│   ├── dataset/                #   App. A dual-cohort split statistics table
 │   ├── architecture/           #   [planned] Ch. 4 architecture & policy tables
-│   ├── evaluation/             #   [planned] Ch. 6 policy & cross-dataset tables
-│   └── scalability/            #   [planned] Ch. 7 serving & storage tables
+│   ├── evaluation/             #   [planned] Ch. 6 / App. C policy & cross-dataset tables
+│   └── scalability/            #   [planned] Ch. 7 / App. D serving & storage tables
 ├── scripts/                    # Reproducible scripts (created as needed):
 │   ├── plotting/               #   Vector figure-generation scripts
 │   └── verification/           #   [planned] Targeted report verification scripts

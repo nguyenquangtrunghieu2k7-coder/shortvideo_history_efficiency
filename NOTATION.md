@@ -25,25 +25,25 @@ This registry defines the canonical symbols, LaTeX macros (declared in `preamble
 | $y \in \{0, 1\}$ | Binary label | Observed binary engagement label (`long_view` or dataset-specific proxy) | Ch. 2 (§2.1) |
 | $z = g_\theta(u, c, \tilde{H})$ | Scalar ($\mathbb{R}$) | Unnormalized ranking score (logit) produced by the ranker | Ch. 2 (§2.1) |
 | $\hat{y} = f_\theta(u, c, \tilde{H}) = \sigma(z)$ | Scalar ($(0,1)$) | Predicted engagement probability via logistic sigmoid $\sigma(z) = (1 + e^{-z})^{-1}$ | Ch. 2 (§2.1) |
-| $\mathbf{e}_i \in \mathbb{R}^d$ | Vector | Dense $d$-dimensional embedding vector for item $i$ ($d = 32$ in Ch. 4) | Ch. 2 (§2.2) |
-| $w_j(\cand, \mathbf{e}_{i_j})$, $\mathbf{p}(\cand, \tilde{H})$ | Scalar / Vector | Conceptual candidate-aware attention weight ($\sum w_j = 1$ for $\Keff > 0$; zero vector for $\Keff = 0$) and aggregated interest vector (renamed from $a_j$ in Batch 04 to avoid collision with action $a \in \mathcal{A}$; exact 2-head equations in Ch. 4) | Ch. 2 (§2.2) |
-| $s_{+}, s_{-}$ | Scalars ($\mathbb{R}$) | Ranking scores of randomly drawn positive and negative examples in tie-aware AUC: $\Pr(s_{+} > s_{-}) + \tfrac{1}{2}\Pr(s_{+} = s_{-})$ | Ch. 2 (§2.5) |
-| $M$, $M_u$, $\mathcal{U}_{\pm}$ | Integers / Set | Total evaluation requests, requests for user $u$, and users having both positive and negative labels | Ch. 2 (§2.5) |
-| $\mathrm{AUC}_u$, $\mathrm{gAUC}$, $\mathcal{L}_{\mathrm{BCE}}$ | Scalars | Per-user AUC, request-weighted Group AUC, and mean Binary Cross-Entropy (Log Loss) | Ch. 2 (§2.5) |
-| $Q(\pi)$, $C_r(\pi)$, $\succ$ | Scalars / Relation | Policy quality objective (maximize), $r$-th resource cost (minimize), and Pareto dominance | Ch. 2 (§2.5) |
+| $\mathbf{e}_i \in \mathbb{R}^d$ | Vector | Dense $d$-dimensional embedding vector for item $i$ ($d = 32$ in Ch. 4) | Ch. 2 (§2.1) |
+| $w_j(\cand, \mathbf{e}_{i_j})$, $\mathbf{p}(\cand, \tilde{H})$ | Scalar / Vector | Conceptual candidate-aware attention weight ($\sum w_j = 1$ for $\Keff > 0$; zero vector for $\Keff = 0$) and aggregated interest vector (renamed from $a_j$ in Batch 04 to avoid collision with action $a \in \mathcal{A}$; exact 2-head equations in Ch. 4 / App. B) | Ch. 2 (§2.1) |
+| $s_{+}, s_{-}$ | Scalars ($\mathbb{R}$) | Ranking scores of randomly drawn positive and negative examples in tie-aware AUC: $\Pr(s_{+} > s_{-}) + \tfrac{1}{2}\Pr(s_{+} = s_{-})$ | Ch. 2 (§2.3) |
+| $M$, $M_u$, $\mathcal{U}_{\pm}$ | Integers / Set | Total evaluation requests, requests for user $u$, and users having both positive and negative labels | Ch. 2 (§2.3) |
+| $\mathrm{AUC}_u$, $\mathrm{gAUC}$, $\mathcal{L}_{\mathrm{BCE}}$ | Scalars | Per-user AUC, request-weighted Group AUC, and mean Binary Cross-Entropy (Log Loss) | Ch. 2 (§2.3) |
+| $Q(\pi)$, $C_r(\pi)$, $\succ$ | Scalars / Relation | Policy quality objective (maximize), $r$-th resource cost (minimize), and Pareto dominance | Ch. 2 (§2.3) |
 
-## 2b. Dataset & Problem Formulation Symbols (Registered in Batch 04)
+## 2b. Dataset & Problem Formulation Symbols (Registered in Batch 04; Section Refs Updated Batch 05A)
 
 | Symbol | Type / Domain | Meaning | First Use |
 |---|---|---|---|
-| $\mathcal{E}_u$, $e_i^u = (v_i, t_i)$ | Stream / Event | User $u$'s standard-log interaction stream and individual timestamped item event (item $v_i$, UTC timestamp $t_i$) | Ch. 3 (§3.2) |
-| $L_{\max}$, $\mathrm{Recent}_{L_{\max}}(\cdot)$ | Integer / Operator | Maximum causal history length ($L_{\max} = 2{,}048$) and trailing-sequence extractor ordered by $t_i$ (CSV-order tie break) | Ch. 3 (§3.2) |
-| $x = (u, c, t, H_u(t))$ | Tuple | Complete ranking request with causal available history | Ch. 3 (§3.5) |
-| $a \in \mathcal{A}$, $a_K$, $T_a(x)$ | Action / Set / Map | Discrete history-management action, recent-$K$ action, and resulting processed model-input sequence $\tilde{H} = T_a(x)$ | Ch. 3 (§3.5) |
-| $R_{\mathrm{read}}(x, a)$, $R_{\mathrm{model}}(x, a)$ | Integers ($\ge 0$) | Physically retrieved (read) history tokens and model-input attention tokens (distinct from $N$, $K$, $K_{\mathrm{eff}}$) | Ch. 2 (§2.3) / Ch. 3 (§3.5) |
-| $B_{\mathrm{logical}}(x, a)$, $C_{\mathrm{MAC}}(x, a)$ | Real / Integer ($\ge 0$) | Logical retrieval payload bytes (raw tokens + optional summaries) and ranker linear multiply-accumulate count | Ch. 3 (§3.5) |
-| $\mathbf{c}(x, a)$, $\mathcal{D}$, $\Pi$, $\mathcal{A}_{\mathrm{feas}}(x)$ | Vector / Dist. / Sets | Per-request resource vector, reference request distribution, policy class, and per-request feasible action set (hard caps) | Ch. 3 (§3.5) |
-| $K_{\max}$, $\bar{B}$ | Integer / Real ($\ge 0$) | Hard per-request history cap vs. expected average read-token budget constraint | Ch. 3 (§3.5) |
+| $\mathcal{E}_u$, $e_i^u = (v_i, t_i)$ | Stream / Event | User $u$'s standard-log interaction stream and individual timestamped item event (item $v_i$, UTC timestamp $t_i$) | Ch. 3 (§3.1) |
+| $L_{\max}$, $\mathrm{Recent}_{L_{\max}}(\cdot)$ | Integer / Operator | Maximum causal history length ($L_{\max} = 2{,}048$) and trailing-sequence extractor ordered by $t_i$ (CSV-order tie break) | Ch. 3 (§3.1) |
+| $x = (u, c, t, H_u(t))$ | Tuple | Complete ranking request with causal available history | Ch. 3 (§3.3) |
+| $a \in \mathcal{A}$, $a_K$, $T_a(x)$ | Action / Set / Map | Discrete history-management action, recent-$K$ action, and resulting processed model-input sequence $\tilde{H} = T_a(x)$ | Ch. 3 (§3.3) |
+| $R_{\mathrm{read}}(x, a)$, $R_{\mathrm{model}}(x, a)$ | Integers ($\ge 0$) | Physically retrieved (read) history tokens and model-input attention tokens (distinct from $N$, $K$, $K_{\mathrm{eff}}$) | Ch. 2 (§2.2) / Ch. 3 (§3.3) |
+| $B_{\mathrm{logical}}(x, a)$, $C_{\mathrm{MAC}}(x, a)$ | Real / Integer ($\ge 0$) | Logical retrieval payload bytes (raw tokens + optional summaries) and ranker linear multiply-accumulate count | Ch. 2 (§2.2) / Ch. 3 (§3.3) |
+| $\mathbf{c}(x, a)$, $\mathcal{D}$, $\Pi$, $\mathcal{A}_{\mathrm{feas}}(x)$ | Vector / Dist. / Sets | Per-request resource vector, reference request distribution, policy class, and per-request feasible action set (hard caps) | Ch. 3 (§3.3) |
+| $K_{\max}$, $\bar{B}$ | Integer / Real ($\ge 0$) | Hard per-request history cap vs. expected average read-token budget constraint | Ch. 3 (§3.3) |
 
 ### Reserved Implementation Extension Symbols (To Be Verified in Ch. 4 Batch)
 

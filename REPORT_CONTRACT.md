@@ -60,6 +60,10 @@ Each research question must be explicitly connected to its experimental methodol
 - Preserve material scientific limitations while stating them compactly.
 - **Never** mention personal execution incidents, laptop sleep, interrupted sessions, or debugging history anywhere in the reader-facing report; keep execution audit details outside the report.
 
+### Selectively Adopted Research-Thesis Writing Principles (Added Batch 05A)
+- **Adopted:** Develop one principal idea per paragraph with logically connected supporting sentences; connect problem, limitations, research direction, and contributions in the Introduction; keep Background strictly relevant; frame Related Work around methodological strengths, limitations, and motivation; open Proposed Method with an overview diagram and end-to-end workflow before component details; use pseudocode to supplement rather than replace algorithmic explanation; explain baseline selection, configurations, conditions, and repetitions in Experimental Methodology; interpret, compare, and discuss every major result rather than merely listing numbers; ensure every retained figure, table, equation, and citation serves a clear purpose and is referenced; keep Conclusions focused on established findings, unresolved limitations, and future directions; and write the eventual English abstract at ~200–350 words covering problem, direction, proposed solution, contributions, and quantitative findings.
+- **Explicitly Not Adopted:** Graduation-thesis page minimums (e.g., 3–6-page Introduction or lengthy standalone theory chapter), duplicate cover/signature/declaration/acknowledgment forms, Vietnamese front matter, standalone Lists of Figures/Tables, mandatory repetitive chapter-summary subsections, physical binding constraints, or changing the BibLaTeX/Biber numerical citation toolchain.
+
 ---
 
 ## 5. Educational Writing Approach
@@ -181,34 +185,46 @@ Maintain `EVIDENCE_REGISTRY.md`. For every material scientific claim, record: Cl
 
 ---
 
-## 11. Report Structure, Format, and Length
+## 11. Report Structure, Format, and Length (Refactored Batch 05A)
 
 - **Format:** A4, single-column LaTeX, 11 pt Latin Modern body font, clean academic margins, traditional minimal black-and-white academic typography (color restricted strictly to scientific plots, technical diagrams, and Chapter 8 interface screenshots).
-- **Modular workspace convention (added Batch 03):** `main.tex` performs master assembly and imports chapters via `\input{sections/...}` (preferring `\input` over `\include` to avoid unnecessary forced page breaks). Substantial reusable tables reside under `tables/{background,dataset,architecture,evaluation,scalability}/`, vector PDFs under `figures/{background,architecture,dataset,evaluation,scalability,interface}/` with editable sources in `figures/source/`, and scripts under `scripts/{plotting,verification}/`. Create only directories needed for the active batch and avoid excessive fragmentation into one- or two-paragraph files.
-- **Target length:** 27–29 pages.
-- **Absolute maximum:** 30 pages (including cover, contents, figures, tables, references, and reproducibility information).
-- Avoid unnecessary forced page breaks between chapters/sections; the page budget below is a planning allocation.
+- **Research-oriented hierarchy:** Concise, independently understandable main body (~16–17 pages) plus modular technical appendices A–E (~6 pages) under continuous pagination with `\appendix` after References and no blank standalone Appendix divider page. Appendices provide mathematical depth, implementation detail, extended evidence, and reproducibility—never concealing material limitations, adverse findings, or interpretation boundaries required by the main conclusions.
+- **Modular workspace convention:** `main.tex` performs master assembly and imports chapters via `\input{sections/...}` (`00`–`09`) and technical appendices via `\input{appendices/...}` (`A`–`E`). Substantial reusable tables reside under `tables/{background,dataset,architecture,evaluation,scalability}/`, vector PDFs under `figures/{background,architecture,dataset,evaluation,scalability,interface}/` with editable sources in `figures/source/`, and scripts under `scripts/{plotting,verification}/`. Log all structural content relocations in `CONTENT_MAP.md`.
+- **Target length:** Main scientific body ~16–17 pages; total final PDF **27–29 pages**; **absolute hard maximum: 30 pages** (including cover, abstract, contents, main body, references, and all appendices).
+- Avoid unnecessary forced page breaks between chapters/sections; prioritize readability and never shrink global body font, margins, figure labels, or line spacing to artificially hit page targets.
 
-| Section | File | Provisional Pages |
+| Component | File(s) | Planned Pages |
 |---|---|---:|
-| Cover page | `main.tex` | 1 |
-| Abstract and Concise Executive Overview | `sections/00_abstract.tex` | 1 |
-| Table of Contents | `main.tex` | 1 |
-| Chapter 1. Introduction | `sections/01_introduction.tex` | 1 |
-| Chapter 2. Theoretical Background and Related Work | `sections/02_background.tex` | 3 |
-| Chapter 3. Dataset and Problem Formulation | `sections/03_dataset_problem.tex` | 3 |
-| Chapter 4. Proposed Framework *(technical core)* | `sections/04_proposed_framework.tex` | 5 |
-| Chapter 5. Experimental Methodology | `sections/05_methodology.tex` | 2 |
-| Chapter 6. History Policy and Quality–Resource Evaluation | `sections/06_quality_resource.tex` | 4 |
-| Chapter 7. System Performance and Scalability | `sections/07_scalability.tex` | 4 |
-| Chapter 8. Interactive Visualization and Policy Exploration | `sections/08_visualization.tex` | 1 |
-| Chapter 9. Conclusion and Research Scope | `sections/09_conclusion.tex` | 1 |
-| References and Reproducibility | `references.bib`, `sections/10_reproducibility.tex` | 2 |
-| **Total provisional allocation** | | **29** |
+| Cover, Abstract and Contents | `main.tex`, `sections/00_abstract.tex` | 3.0 |
+| 1. Introduction | `sections/01_introduction.tex` | 1.0 |
+| 2. Background and Related Work | `sections/02_background.tex` | 1.5 |
+| 3. Dataset and Problem Formulation | `sections/03_dataset_problem.tex` | 1.5 |
+| 4. Proposed Framework *(technical core)* | `sections/04_proposed_framework.tex` | 4.0 |
+| 5. Experimental Methodology | `sections/05_methodology.tex` | 1.5 |
+| 6. Quality–Resource Evaluation | `sections/06_quality_resource.tex` | 3.0 |
+| 7. System Performance and Scalability | `sections/07_scalability.tex` | 3.0 |
+| 8. Interactive Visualization | `sections/08_visualization.tex` | 0.5 |
+| 9. Conclusion | `sections/09_conclusion.tex` | 0.5 |
+| References | `references.bib` | 3.0 |
+| Technical Appendices (A–E) | `appendices/A..E.tex` | 6.0 |
+| **Total planned allocation** | | **28.5** |
 
-- Chapter 4 is the technical core.
-- Chapters 6 and 7 directly address the supervisors' three evaluation requirements.
-- Chapter 8 demonstrates the actual implemented framework interactively rather than merely repeating benchmark tables.
+### 11b. Main-Body vs. Appendix Allocation Rules (Persistent for Future Batches)
+
+- **Appendix A (`appendices/A_dataset_integrity.tex`):** Detailed 6-row split statistics, exact UTC boundaries and millisecond gaps, causal-history reconstruction audit, event-identity discrepancy, corrected chronological protocol details, and full vocabulary/OOV denominators and distribution plots.
+- **Chapter 4 (Proposed Framework) vs. Appendix B (`appendices/B_algorithmic_details.tex`):**
+  - *Main body:* Overall architecture diagram, Shared Behavioral Ranker, essential behavioral representation and attention mathematics, exact GHP compiler objective and constraints, fixed and two-budget mixture solutions, deterministic assignment, indexed bounded serving path, and design rationale.
+  - *Appendix B:* Metric-definition reference table, extended derivations, tensor-by-tensor specifications, detailed pseudocode, supporting selector/retrieval mechanisms, and full resource-accounting formulas.
+- **Chapter 5 (Experimental Methodology) vs. Appendices:**
+  - *Main body:* Evaluation protocols, baseline selection, comparison fairness, calibration methodology, metrics and statistical uncertainty, and essential workload/hardware conditions.
+  - *Appendices (B/D):* Full hyperparameters, detailed environment configurations, complete experimental grids, and reproduction instructions.
+- **Chapter 6 (Quality–Resource Evaluation) vs. Appendix C (`appendices/C_extended_results.tex`):**
+  - *Main body:* Representative baseline results, main fixed-budget trends, principal Pareto frontiers, GHP budget calibration, chronological evaluation findings, comparisons with optimized alternatives, and cross-dataset findings needed to support conclusions (every result interpreted and tied to RQ1–RQ3).
+  - *Appendix C:* Extended tables, secondary frontiers, additional ablations, cohort-level analysis, and additional uncertainty estimates. Do not dump all 125 configurations into the PDF; reference authoritative repository artifacts (`unified_policies.csv`).
+- **Chapter 7 (System Performance and Scalability) vs. Appendix D (`appendices/D_system_reproducibility.tex`):**
+  - *Main body:* Essential matched serving comparisons, concurrency scaling, offered-load and sustained-load findings, storage cardinality scaling, and network-sensitivity findings (tied to RQ4).
+  - *Appendix D:* Detailed telemetry, hardware/Docker/network/storage benchmark configurations, extended numerical tables, terminology-to-artifact mappings (`M4`/`M5`/`M6`/`Global Policy v1`), hashes/digests, and reproduction commands.
+- **Appendix E (`appendices/E_supplementary_material.tex`):** Extended related-work comparison table, supplementary serving-resource diagram, and optional supplementary interface material only if justified in Chapter 8.
 
 ---
 

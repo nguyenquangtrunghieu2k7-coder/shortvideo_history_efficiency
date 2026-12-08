@@ -1,0 +1,20 @@
+% ============================================================================
+% appendices/B_algorithmic_details.tex — Appendix B: Extended Model and
+% Algorithmic Details (created in Batch 05A; ranker/GHP details added Batch 05B)
+% ============================================================================
+\section{Extended Model and Algorithmic Details}
+\label{app:algorithmic_details}
+
+This appendix collects extended definitions, mathematical derivations, tensor specifications, pseudocode, and resource-accounting formulas supporting \cref{sec:background,sec:dataset_problem,sec:proposed_framework}.
+
+\subsection{Metric and Resource-Accounting Definitions}
+\label{app:metric_definitions}
+
+\Cref{tab:bg_metrics} consolidates the predictive-quality, resource-accounting, and serving-performance metrics introduced in \cref{sec:bg_metrics}. Throughout the study, token counts explicitly separate available causal length $\Nlen$, effective selected length $\Keff$, physically retrieved tokens $R_{\mathrm{read}}$, and ranker attention inputs $R_{\mathrm{model}}$; payload accounting separates modeled logical bytes (raw tokens plus optional block summaries), serialized HTTP/JSON RPC bytes, and physical storage I/O; and compute accounting distinguishes ranker linear multiply--accumulate counts ($C_{\mathrm{MAC}}$) from complete FLOPs.
+
+\input{tables/background/tab_bg_metrics}
+
+\subsection{Extended Ranker, Policy-Compiler, and Accounting Derivations}
+\label{app:ranker_ghp_details}
+
+\skeletonnote{Reserved for Batch 05B: extended behavioral co-occurrence representation derivations, tensor-by-tensor Shared Behavioral Ranker specifications (\code{m4\_ranker.py}, \code{m4\_behavior.py}), Global History Policy optimization derivations and pseudocode (\code{global\_policy.py}), supporting selector and retrieval mechanisms, and exact byte/linear-MAC accounting formulas.}

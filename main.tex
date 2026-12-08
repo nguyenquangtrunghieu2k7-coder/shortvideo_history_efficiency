@@ -65,9 +65,18 @@
 \input{sections/09_conclusion}
 
 % ============================================================================
-% REFERENCES AND REPRODUCIBILITY (Provisional allocation: 2 pages)
+% REFERENCES AND TECHNICAL APPENDICES (Continuous pagination; no blank divider)
 % ============================================================================
 \printbibliography[heading=bibintoc, title={References}]
-\input{sections/10_reproducibility}
+
+\appendix
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+\crefalias{section}{appendix}
+\crefalias{subsection}{appendix}
+\input{appendices/A_dataset_integrity}
+\input{appendices/B_algorithmic_details}
+\input{appendices/C_extended_results}
+\input{appendices/D_system_reproducibility}
+\input{appendices/E_supplementary_material}
 
 \end{document}
