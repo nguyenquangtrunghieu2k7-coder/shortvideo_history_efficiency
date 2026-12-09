@@ -1,15 +1,28 @@
 % ============================================================================
 % sections/09_conclusion.tex — Chapter 9. Conclusion and Research Scope
-% Provisional allocation: 1 page
+% Target allocation: ~0.75–0.85 A4 page (Batch 09B)
 % ============================================================================
 \section{Conclusion and Research Scope}
 \label{sec:conclusion}
 
 \subsection{Synthesis of Findings Across RQ1--RQ4}
 \label{sec:conclusion_synthesis}
-\skeletonnote{Provide concise, condition-scoped answers to RQ1--RQ4 (\cref{sec:research_questions}) grounded directly in \cref{sec:quality_resource} and \cref{sec:scalability}.}
+
+\paragraph{RQ1 (History requirements).}
+History utility depends on metric, vocabulary coverage, and split chronology, confirming Full History is a reference rather than a guaranteed upper bound. Retrospectively, Fixed-50 cuts mean read tokens by 91.32\% versus Full (48.84 vs.\ 562.83) with close observed AUC (0.707100 vs.\ 0.707887; $\Delta = -0.000787$, 95\% CI $[-0.003615, +0.002125]$, not establishing noninferiority). Under strict chronology (71.82\% test history-token OOV), No History exceeds Full in pooled AUC (0.661667 vs.\ 0.652010; $+0.009658$, $[+0.003852, +0.016026]$), yet Full retains the lowest observed Fixed-$\Kbud$ Log Loss (0.295681).
+
+\paragraph{RQ2 (Quality--resource trade-offs).}
+Selection families optimize different resource axes without a universal winner. Random-50 and Semantic-50 achieve competitive retrospective quality; learned selectors can reduce raw reads or improve Log Loss and dataset-specific AUC (notably $+0.013825$, CI $[+0.006990, +0.021033]$, over GHP \code{q0.9} on VK-LSVD) while incurring block-summary payload and selector latency. Pruning and merging reduce model tokens only post-retrieval. GHP delivers summary-free bounded recent retrieval and configurable budgets; however, the extended retrospective comparator set contains stronger AUC--resource points (Random-50, Semantic-100, matched context-free mixtures), whereas GHP Budget-20 and Budget-30 remain non-dominated for Log Loss versus logical payload.
+
+\paragraph{RQ3 (Preference compilation).}
+The validation-calibrated GHP compiler maps operator weights, hard nominal caps, and an optional expected average-token target to fixed or deterministic SHA-256 two-budget mixtures over one frozen ranker without retraining (two-budget support follows from the single expected-resource LP). Budget-30 realizes mean read tokens close to 30 in both KuaiRand cohorts (29.93 retrospective; 30.08 chronological), while keeping hard per-request caps distinct from calibration-distribution expectations. The local \emph{History Policy Explorer} (\cref{sec:visualization}) demonstrates interactive compilation and evidence inspection without mutating serving state.
+
+\paragraph{RQ4 (Scalability and operational behavior).}
+Under the tested 2-CPU Docker setup, bounded histories avoid Full History's observed 32-worker collapse (Budget-30: 578.89 vs.\ 56.47\,req/s; p95 70.10 vs.\ 1,430.61\,ms). Open-loop sweeps expose finite saturation limits via queue buildup and pre-admission drops (up to 38.86\%) despite zero admitted HTTP errors. Across $1\times$--$10\times$ warm-access cloned-key snapshots, Fixed-50 native lookup p95 stays 0.119--0.122\,ms and Docker spanning p95 stays 47.99--48.89\,ms, while Full fixed-placement Docker p95 rises to 68.04\,ms at $10\times$. Under controlled 10\,ms / 10\,Mbps per-flow delay injection, Budget-30 cuts serialized RPC bodies by 91.68\% and is associated with 25.47\% lower p95 and 15.32\% higher throughput than Full.
 
 \subsection{Research Scope and Future Directions}
 \label{sec:conclusion_scope}
-\skeletonnote{Compactly state material scientific limitations (single-host container scope, warm-cache synthetic storage expansion, exploratory split-key verification scope, resource proxies vs. monetary billing) and concrete next technical directions.}
 
+Key limitations bound these results: canonical splits exhibit a verified key-namespace overlap, and the corrected chronological cohort overlaps previously inspected records rather than forming an untouched prospective holdout; high chronological OOV (71.82\%) co-occurs with split and weight differences; bootstrap intervals are pointwise without repeated-training variance; and serving evidence reflects single-host Docker containers, warm-access cloned-key storage, post-response \code{time.sleep} delay injection, five-minute sustained runs, and logical resource proxies rather than multi-region production clusters, cold disk I/O, energy, or billing.
+
+Concrete next directions include: (1) prospective chronological evaluation on unseen logs; (2) cold-item representations isolating vocabulary coverage from temporal shift; (3) drift-aware recalibration and realized-budget monitoring; (4) contextual selection explicitly pricing summary, selector, and storage overhead; (5) multi-host, cold-cache serving evaluations; and (6) multi-constraint compilation beyond the single expected-resource two-budget LP. Overall, this work provides a configurable, reproducible history-management framework uniting shared variable-budget ranking, indexed bounded retrieval, preference-conditioned policy compilation, and interactive evidence exploration with transparent empirical boundaries.

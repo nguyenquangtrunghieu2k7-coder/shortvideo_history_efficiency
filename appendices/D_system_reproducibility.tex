@@ -1,35 +1,34 @@
 % ============================================================================
 % appendices/D_system_reproducibility.tex — Appendix D: System Configuration
-% and Reproducibility (populated in Batch 06; telemetry expanded in Ch. 7)
+% and Reproducibility (compact Batch 09B pagination)
 % ============================================================================
 \section{System Configuration and Reproducibility}
 \label{app:system_reproducibility}
 \label{sec:reproducibility}
 
-This appendix consolidates the terminology-to-artifact mapping, verified training and calibration settings, benchmark environments, and authoritative provenance hashes backing \cref{sec:proposed_framework,sec:methodology}. Complete per-trial CSV telemetry and executable commands reside in the versioned research repository rather than being duplicated in full here.
-
 \subsection{Repository Provenance and Terminology Mapping}
 \label{app:provenance_mapping}
 
-Canonical experimental evidence originates from branch \code{\EvidenceBranch} at commit \code{\EvidenceCommitShort} (full SHA in \code{CANONICAL\_\allowbreak CONFIGURATIONS.md}), while the isolated strict-chronological validation cohort originates from branch \code{experiment/\allowbreak chronological-\allowbreak validation-\allowbreak v1} at commit \code{891dc1c} (\code{chronological\_\allowbreak validation\_\allowbreak v1/\allowbreak summary.json}). Descriptive report terms map deterministically to repository components: \emph{Shared Behavioral Ranker} $\leftrightarrow$ \code{M4 Behavior} (\code{m4\_\allowbreak ranker.py}, \code{m4\_\allowbreak behavior.py}); \emph{Full History} / \emph{Fixed-$\Kbud$} $\leftrightarrow$ \code{recent\_<K>} / \code{fixed\_<K>} (\code{global\_\allowbreak serving.py}, \code{m3\_\allowbreak store.py}); \emph{Random} and \emph{Semantic Selection} $\leftrightarrow$ \code{random50} and \code{semantic\_<K>} (\code{m3\_\allowbreak product.py}); \emph{Lazy Adaptive Selection} $\leftrightarrow$ INT8 lazy fused Ridge (\code{m3\_\allowbreak product.py}); \emph{Learned Adaptive Selection} $\leftrightarrow$ \code{M5} ExtraTrees with \code{FastPredictor} and recovered \code{M6} winner \code{m5\_\allowbreak extra\_\allowbreak trees} (\code{m5\_\allowbreak selector.py}, \code{m5\_\allowbreak fast\_\allowbreak predictor.py}); and \emph{Global History Policy (GHP)} $\leftrightarrow$ \code{Global Policy v1} (\code{global\_\allowbreak policy.py}, \code{global\_\allowbreak serving.py}).
+Canonical retrospective evidence resides on branch \code{release/\allowbreak global-\allowbreak policy-\allowbreak v1-\allowbreak clean} at commit \code{\EvidenceCommitShort} (\code{CANONICAL\_\allowbreak CONFIGURATIONS.md}); strict-chronological evidence resides on branch \code{experiment/\allowbreak chronological-\allowbreak validation-\allowbreak v1} at commit \code{891dc1c} (\code{summary.json}). Terminology maps to repository modules as: \emph{Shared Behavioral Ranker} $\leftrightarrow$ \code{M4 Behavior} (\code{m4\_\allowbreak ranker.py}, \code{m4\_\allowbreak behavior.py}); \emph{Full History} / \emph{Fixed-$\Kbud$} $\leftrightarrow$ \code{recent\_<K>} / \code{fixed\_<K>} (\code{global\_\allowbreak serving.py}, \code{m3\_\allowbreak store.py}); \emph{Random} / \emph{Semantic} $\leftrightarrow$ \code{random50} / \code{semantic\_<K>} (\code{m3\_\allowbreak product.py}); \emph{Lazy Adaptive} $\leftrightarrow$ INT8 lazy fused Ridge; \emph{Learned Adaptive} $\leftrightarrow$ ExtraTrees \code{FastPredictor} (\code{m5\_\allowbreak selector.py}, \code{m5\_\allowbreak fast\_\allowbreak predictor.py}); and \emph{Global History Policy (GHP)} $\leftrightarrow$ \code{Global Policy v1} (\code{global\_\allowbreak policy.py}, \code{global\_\allowbreak serving.py}).
 
-\subsection{Experimental Environment and Configuration Reference}
+\subsection{Experimental Configuration and Supporting Telemetry}
 \label{app:config_reference}
+\label{app:systems_telemetry}
 
-\Cref{tab:repro_config} summarizes verified training, calibration, uncertainty, serving, storage, network, and external-dataset configurations, explicitly distinguishing CLI defaults from executed run settings where they differ.
+\Cref{tab:repro_config} consolidates verified training, calibration, uncertainty, serving, storage, network, and external-dataset protocols; \cref{tab:app_systems_telemetry} records non-duplicated supporting system telemetry backing \cref{sec:scalability} (complete per-trial CSVs remain archived in \code{scalability/} and \code{cloud\_\allowbreak sensitivity/}).
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
   \centering
   \caption{Reproducibility reference for training, calibration, uncertainty, and serving protocols (full ledgers in \code{CANONICAL\_\allowbreak CONFIGURATIONS.md} and repository JSON artifacts).}
   \label{tab:repro_config}
   \scriptsize
-  \setlength{\tabcolsep}{3.5pt}
-  \renewcommand{\arraystretch}{0.96}
-  \begin{tabularx}{\textwidth}{@{}L{2.85cm}Y@{}}
+  \setlength{\tabcolsep}{3.4pt}
+  \renewcommand{\arraystretch}{0.94}
+  \begin{tabularx}{\textwidth}{@{}L{2.55cm}Y@{}}
     \toprule
     \textbf{Axis} & \textbf{Verified Configuration and Authoritative Provenance} \\
     \midrule
-    Ranker training & $d = 32$, \code{AdamW} ($\text{lr}=7{\times}10^{-4}$, wd $0.01$), grad-clip $5.0$, BCE + mode aux.\ losses, no distillation in retained Behavior. Defaults: \code{m4\_train.py} \num{12} epochs (batch \num{32}, patience \num{3}, seed \num{42}); \code{m4\_release.py} \num{10} epochs. Committed logs: canonical \num{4} executed epochs (best ep.~1, score $0.728833$; \code{behavior.training.json}; local uncommitted \code{config.json} not treated as committed evidence); chronological \num{5} executed epochs (best ep.~2, score $0.677400$; \code{training\_log.json}); external runs \num{12} max epochs. \\
+    Ranker training & $d = 32$, \code{AdamW} ($\text{lr}=7{\times}10^{-4}$, wd $0.01$), grad-clip $5.0$, BCE + mode aux.\ losses, no distillation in Behavior. Defaults: \code{m4\_train.py} \num{12} epochs (batch \num{32}, patience \num{3}, seed \num{42}); \code{m4\_release.py} \num{10} epochs. Committed logs: canonical \num{4} epochs (best ep.~1, $0.728833$; \code{behavior.training.json}; local uncommitted \code{config.json} excluded); chronological \num{5} epochs (best ep.~2, $0.677400$; \code{training\_log.json}); external \num{12} max epochs. \\
     Checkpoint sel. & Mean validation AUC over 7 conditions: Recent-50/2048, Semantic-50/128, Prune-50, Merge-50, Hybrid-50. \\
     Calibration & User-grouped 65\% user shuffle (seed \num{42}): retrospective \num{4366} fit / \num{2088} rem.; chronological \num{4219} fit (\num{457} of \num{704} val users) / \num{2235} rem. Original 8-action grid $\mathcal{K}_0$. \\
     Bootstrap & \num{500} user-cluster replicates, seed \num{42}, 95\% percentile CI (\num{922} retro / \num{761} chrono test users). Canonical: AUC, gAUC, Log Loss; chronological: AUC vs.\ Full and Fixed-50. \\
@@ -42,10 +41,5 @@ Canonical experimental evidence originates from branch \code{\EvidenceBranch} at
     \bottomrule
   \end{tabularx}
 \end{table}
-
-\subsection{Supporting Measured System Telemetry}
-\label{app:systems_telemetry}
-
-\Cref{tab:app_systems_telemetry} consolidates non-duplicated supporting timings, sampled memory, sustained-run counts, and isolated build telemetry backing \cref{sec:scalability} (full CSVs in \code{scalability/} and \code{cloud\_\allowbreak sensitivity/}).
 
 \input{tables/scalability/tab_app_systems_telemetry}

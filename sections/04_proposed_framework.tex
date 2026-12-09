@@ -80,7 +80,7 @@ The GHP compiler operates over $\mathcal{K}_0 = \{0, 1, 5, 10, 20, 50, 100, 2048
   J(k) = \alpha\,\frac{\Delta_{\ell}(k)}{0.01} + (1 - \alpha)\,c(k).
   \label{eq:ghp_objective}
 \end{equation}
-Here $\Delta_{\ell}(k)$ is neither AUC, a per-request guarantee, nor necessarily nonnegative; on canonical calibration (\cref{fig:ghp_compilation}), $\alpha \le 0.75$ picks $k = 0$, whereas $\alpha = 0.90$ picks fixed $k = 50$ ($\bar{n}(50) = 48.975034$, $\bar{\ell}(50) = 0.281758$, $J = 0.1901$).
+Here $\Delta_{\ell}(k)$ is neither AUC, a per-request guarantee, nor necessarily nonnegative; on canonical calibration (\cref{fig:ghp_compilation}), $\alpha \in \{0, 0.25, 0.50, 0.75\}$ picks $k = 0$, whereas $\alpha = 0.90$ picks fixed $k = 50$ ($\bar{n}(50) = 48.975034$, $\bar{\ell}(50) = 0.281758$, $J = 0.1901$).
 
 \paragraph{Hard feasibility caps and exact two-budget compilation.}
 Hard caps filter $\mathcal{K}_0$ on nominal $k$ to form $\mathcal{K}_f$: $k \le K_{\max}$, $16k \le B_{\max}$, and $21{,}696 + 6{,}288\max(k, 1) \le C_{\max}$ where specified (bounding modeled tokens, bytes, and MACs since $\Keff \le k$, not latency, CPU, I/O, or billing; empty $\mathcal{K}_f$ rejects the policy). Without average budget $\bar{B}$, GHP picks the feasible fixed action minimizing $J(k)$. With $\bar{B}$, it solves the linear program over mixture weights $\{\lambda_k\}_{k \in \mathcal{K}_f}$:

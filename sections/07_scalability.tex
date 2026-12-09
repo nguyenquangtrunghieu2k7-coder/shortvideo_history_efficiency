@@ -20,7 +20,7 @@ Under identical local conditions (separate single-client processes, two Torch th
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{scalability/fig_sys_01_matched_serving.pdf}
+  \includegraphics[width=0.87\textwidth]{scalability/fig_sys_01_matched_serving.pdf}
   \caption{Measured quality--latency frontiers across strictly separate domains (\num{256} keys): (a) native CPU pilot (measured HTTP AUC, 1 client, 2 threads) and (b) Published Docker (parity-verified AUC, 8w).}
   \label{fig:measured_system_frontier}
 \end{figure}
@@ -34,7 +34,7 @@ Higher concurrency exposes sharp divergence (\cref{fig:concurrency_scaling}; 2 C
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.88\textwidth]{scalability/fig_sys_02_concurrency.pdf}
+  \includegraphics[width=0.85\textwidth]{scalability/fig_sys_02_concurrency.pdf}
   \caption{Closed-loop concurrency scaling (1--32w, 2 CPUs / 6 GiB Docker, \num{256} keys, 3 repeats; \code{concurrency\_summary.csv}): (a) throughput and (b) p95 (solid) and p99 (dotted/open) latency (log scale).}
   \label{fig:concurrency_scaling}
 \end{figure}
@@ -46,7 +46,7 @@ Open-loop testing decouples arrivals from completions using 32 persistent worker
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\textwidth]{scalability/fig_sys_03_offered_load.pdf}
+  \includegraphics[width=0.88\textwidth]{scalability/fig_sys_03_offered_load.pdf}
   \caption{Open-loop offered-load sweep (32w, 64-slot FIFO, \num{235242} arrivals; \code{offered\_summary.csv}) vs.\ absolute offered rate: (a) achieved RPS, (b) pre-admission drops, and (c) client queue p95.}
   \label{fig:offered_sustained_load}
 \end{figure}
@@ -60,7 +60,7 @@ To isolate keyspace growth at constant history-length distributions, signed snap
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\textwidth]{scalability/fig_sys_04_storage_cardinality.pdf}
+  \includegraphics[width=0.88\textwidth]{scalability/fig_sys_04_storage_cardinality.pdf}
   \caption{Isolated $1\times$--$10\times$ cloned-key storage scaling (\code{storage\_summary.csv}): (a) snapshot size and token rows, (b) warm native lookup p95, and (c) 8w Docker HTTP p95 (fixed vs.\ spanning).}
   \label{fig:storage_scaling}
 \end{figure}
@@ -77,7 +77,7 @@ where $D_{\mathrm{base}}$ is configured base delay (ms), and the bandwidth term 
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{scalability/fig_sys_05_network_sensitivity.pdf}
+  \includegraphics[width=0.86\textwidth]{scalability/fig_sys_05_network_sensitivity.pdf}
   \caption{Controlled 5-environment storage network sensitivity at 8w (\code{cloud\_\allowbreak sensitivity/\allowbreak comparison.csv}): (a) median trial p95 (local direct issues zero RPCs) and (b) 10\,ms / 10\,Mbps RPC body and injected delay.}
   \label{fig:network_sensitivity}
 \end{figure}

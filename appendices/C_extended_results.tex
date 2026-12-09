@@ -1,30 +1,15 @@
 % ============================================================================
 % appendices/C_extended_results.tex — Appendix C: Extended Experimental Results
-% Populated in Batch 07 (~1.2–1.5 pages; full 125-policy CSV stays in repo)
 % ============================================================================
 \section{Extended Experimental Results}
 \label{app:extended_results}
-
-This appendix provides the complete 14-budget dual-cohort Fixed-$\Kbud$ table, supporting ranker and selector design ablations, retrospective history-length strata, and exploratory matched-quality margin results backing \cref{sec:quality_resource}. The complete 125-configuration evaluation matrix and per-policy gAUC/Log Loss confidence intervals remain archived in \code{policy\_comparison/\allowbreak unified\_policies.csv} (\EvidenceCommitShort) and \code{chronological\_validation\_v1/\allowbreak policy\_results.csv} (\code{891dc1c}) rather than being duplicated verbatim here.
-
-\subsection{Complete Fourteen-Budget Fixed-K Results}
 \label{app:fixed_k_14}
-
-\Cref{tab:app_fixed_k_14} lists all 14 evaluated nominal budgets for both KuaiRand-1K cohorts separately, illustrating the retrospective AUC plateau alongside the chronological AUC--Log Loss divergence and shared $K = 1$ dip analyzed in \cref{sec:qr_fixed_k}.
-
-\input{tables/evaluation/tab_app_fixed_k_14}
-
-\subsection{Supporting Design Ablations}
 \label{app:design_ablations}
-
-\Cref{tab:app_ablations} consolidates the canonical architecture-selection, shared-versus-specialist ranker, selector model/feature, and lazy/fused retrieval ablations referenced in \cref{sec:qr_policy_comparison}. Specialist checkpoints intentionally vary model training and are kept separate from frozen-checkpoint policy comparisons; native single-client HTTP timings from the historical lazy/fused ablation are evaluated separately from containerized serving in \cref{sec:scalability}.
-
-\input{tables/evaluation/tab_app_ablations}
-
-\subsection{Matched Constraints, History Strata, and Quality Margins}
 \label{app:cohorts_margins}
 
-\Cref{tab:qr_matched_budget} summarizes validation-matched average-token and normalized-cost comparisons (\cref{sec:qr_frontiers}), while \cref{tab:app_cohorts_margins} details retrospective performance across all six available-length strata (\cref{sec:qr_fixed_k}) together with the four exploratory AUC-loss margin selections relative to Full History. Complete matched-budget operating points across all six read-token targets and six normalized-cost caps reside in \code{frontier/\allowbreak matched\_budget.csv}.
+This appendix consolidates extended lookup tables backing \cref{sec:quality_resource}: the complete 14-budget dual-cohort Fixed-$\Kbud$ sweep (\cref{tab:app_fixed_k_14}), supporting ranker and selector design ablations (\cref{tab:app_ablations}), validation-matched constraints (\cref{tab:qr_matched_budget}), and retrospective history-length strata and matched-quality margins (\cref{tab:app_cohorts_margins}). Complete 125-configuration and per-policy CI matrices remain archived in \code{policy\_\allowbreak comparison/\allowbreak unified\_\allowbreak policies.csv} (\EvidenceCommitShort) and \code{chronological\_\allowbreak validation\_\allowbreak v1/\allowbreak policy\_\allowbreak results.csv} (\code{891dc1c}).
 
+\input{tables/evaluation/tab_app_fixed_k_14}
+\input{tables/evaluation/tab_app_ablations}
 \input{tables/evaluation/tab_qr_matched_budget}
 \input{tables/evaluation/tab_app_cohorts_margins}

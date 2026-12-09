@@ -1,14 +1,17 @@
 % ============================================================================
-% sections/00_abstract.tex — Abstract and Concise Executive Overview
-% Provisional allocation: 1 page
+% sections/00_abstract.tex — Final Abstract (Batch 09B; ~305 words + Keywords)
+% Allocation: 1 page
 % ============================================================================
 \phantomsection
-\addcontentsline{toc}{section}{Abstract and Executive Overview}
+\addcontentsline{toc}{section}{Abstract}
 \section*{Abstract}
 \label{sec:abstract}
 
-\skeletonnote{Abstract to be drafted after Chapters 1--9 are completed. Summarize the problem, the Global History Policy and Shared Behavioral Ranker framework (\cref{sec:proposed_framework}), verified quality--resource findings (\cref{sec:quality_resource}), scalability findings (\cref{sec:scalability}), and research scope (\cref{sec:conclusion}).}
+Candidate-conditioned short-video rankers rely on user behavioral histories to predict engagement, yet processing long interaction sequences increases storage retrieval volume, payload transfer, inference computation, and tail latency under concurrent load. This report investigates how much behavioral history is required to preserve useful ranking quality and how history-processing budgets can adapt to changing operational preferences without retraining the ranker.
 
-\subsection*{Executive Overview}
-\skeletonnote{Concise structured executive overview aligning the four research questions (\cref{sec:introduction}) with verified experimental outcomes and supervisor evaluation criteria (scalability, quality--resource frontiers, and controlled history policy comparison).}
+We present an integrated framework combining a Shared Behavioral Ranker trained across variable history lengths, bounded indexed recent-history retrieval, and a validation-calibrated Global History Policy (GHP) compiler. Given operator quality--resource weights, nominal hard caps, and an optional expected average-token budget, the compiler resolves a fixed budget or deterministic hash-assigned two-budget mixture over the frozen ranker without per-request learned selector inference or block-summary reads. A companion local policy explorer exposes the compiler alongside archived offline and serving evidence for interactive inspection.
 
+Controlled KuaiRand-1K evaluations separate a canonical retrospective cohort from a strict-chronological cohort with a train-only vocabulary, complemented by dataset-specific refits on KuaiRec~2.0, VK-LSVD, and WeChat D2Co. Retrospectively, Fixed-50 reduces mean read tokens by 91.32\% versus Full History (48.84 versus 562.83) while attaining close observed AUC (0.707100 versus 0.707887; paired difference $-0.000787$, 95\% CI $[-0.003615, +0.002125]$, without establishing noninferiority). Chronologically, No History exceeds Full History in pooled AUC (0.661667 versus 0.652010; $+0.009658$, $[+0.003852, +0.016026]$), whereas Full History retains the lowest Fixed-$K$ Log Loss, showing metric- and cohort-dependent history utility. Without retraining, GHP Budget-30 tracks its 30-token expectation closely in both cohorts (29.93 retrospective and 30.08 chronological mean tokens), while comparative frontiers confirm that GHP does not universally dominate learned or semantic selectors. In single-host 2-CPU Docker benchmarks at 32 workers, Budget-30 reaches $10.25\times$ Full History throughput (578.89 versus 56.47 requests/s); warm indexed lookup stays nearly stable across tenfold cloned-key storage growth, and under controlled 10\,ms / 10\,Mbps delay injection, Budget-30 cuts serialized RPC bodies by 91.68\% and observed p95 latency by 25.47\%. These results deliver a configurable, reproducible history-management framework with empirically characterized quality--resource trade-offs.
+
+\vspace{8pt}
+\noindent\textbf{Keywords:} Short-video recommendation; behavioral history; resource-aware inference; policy compilation; indexed retrieval; scalability.

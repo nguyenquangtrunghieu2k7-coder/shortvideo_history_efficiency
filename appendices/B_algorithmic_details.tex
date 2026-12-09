@@ -10,7 +10,7 @@ This appendix provides metric definitions, behavioral representation derivations
 \subsection{Metric and Resource-Accounting Definitions}
 \label{app:metric_definitions}
 
-\Cref{tab:bg_metrics} consolidates the quality, resource, and serving metrics from \cref{sec:bg_metrics}, keeping $\Nlen$, $\Keff$, $R_{\mathrm{read}}$, and $R_{\mathrm{model}}$ distinct alongside logical bytes vs.\ RPC bytes vs.\ physical I/O and linear MACs ($C_{\mathrm{MAC}}$) vs.\ complete FLOPs.
+\Cref{tab:bg_metrics} summarizes the quality, resource, and serving definitions from \cref{sec:bg_metrics}.
 
 \input{tables/background/tab_bg_metrics}
 
@@ -27,7 +27,7 @@ Randomized truncated SVD ($3$ power iterations, seed~$42$) factorizes $\mathbf{P
 \subsection{Ranker Tensor Dimensions and Linear-MAC Accounting}
 \label{app:tensor_accounting}
 
-\Cref{tab:arch_tensors} details the tensor shapes and exact \code{nn.Linear} MAC counts for single-request recent-mode inference in \code{m4\_ranker.py} and \code{global\_serving.py}, distinguishing valid length $L_{\mathrm{val}} = \Keff$ from actual tensor length $T = \max(L_{\mathrm{val}}, 1)$ (yielding \num{27984} MACs at $\Keff = 0$ and \num{336096} at Fixed-50). Optional prune/merge modes execute additional linear gates not included in this recent-mode formula.
+\Cref{tab:arch_tensors} lists single-request recent-mode tensor shapes and exact \code{nn.Linear} MACs (\code{m4\_\allowbreak ranker.py}, \code{global\_\allowbreak serving.py}; \num{27984} MACs at $\Keff = 0$, \num{336096} at Fixed-50). Optional prune/merge modes add linear gates outside this formula.
 
 \input{tables/architecture/tab_arch_tensors}
 
