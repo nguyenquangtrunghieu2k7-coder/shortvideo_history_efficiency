@@ -116,3 +116,4 @@ def test_optional_mac_cap_and_infeasible_below_empty_minimum(store: EvidenceStor
 def test_invalid_inputs_rejected_strictly(store: EvidenceStore, bad_doc: dict) -> None:
     with pytest.raises(ValueError):
         compile_policy_view(store, "retrospective", bad_doc)
+

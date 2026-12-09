@@ -23,9 +23,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    server = create_server(host=args.host, port=args.port, repo_root=args.repo_root)
-    host, port = server.server_address
-    print(f"History Policy Explorer running at http://{host}:{port} (Ctrl+C to stop)", flush=True)
+    try:
+        server = create_server(host=args.host, port=args.port, repo_root=args.repo_root)
+    except ValueError as exc:
+        parser.error(str(exc))
+    host, port = server.server_address[:2]
+    url_host = f"[{host}]" if ":" in host else host
+    print(f"History Policy Explorer running at http://{url_host}:{port} (Ctrl+C to stop)", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

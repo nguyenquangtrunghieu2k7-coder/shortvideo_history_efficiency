@@ -184,3 +184,4 @@ def test_deterministic_tie_and_assignment(store: EvidenceStore) -> None:
     assert sum(item["count"] for item in batch_mix["distribution"]) == 100
     for sample in batch_mix["samples"]:
         assert sample["selected_k"] == select(r1, sample["key"])
+

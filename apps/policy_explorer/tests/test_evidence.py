@@ -9,7 +9,11 @@ import pytest
 
 from apps.policy_explorer import compiler_adapter
 from apps.policy_explorer.compiler_adapter import compile_policy_view
-from apps.policy_explorer.evidence import EvidenceError, EvidenceStore
+from apps.policy_explorer.evidence import (
+    EvidenceError,
+    EvidenceStore,
+    effective_assignment_signature,
+)
 
 
 @pytest.fixture(scope="module")
@@ -110,3 +114,46 @@ def test_compiler_adapter_never_imports_publish() -> None:
                 assert node.func.id != "publish"
             elif isinstance(node.func, ast.Attribute):
                 assert node.func.attr != "publish"
+
+
+def test_exact_threshold_matching_rejects_near_identical_probabilities(store: EvidenceStore) -> None:
+    b30_archived = store.get_compiled_plans("retrospective")["budget_30"]
+    exact_match = store.match_archived_test_result("retrospective", b30_archived)
+    assert exact_match is not None
+    assert exact_match["policy_id"] == "global_budget_30"
+    assert exact_match["assignment_threshold"] == int(b30_archived["prob_b"] * (1 << 64))
+
+    # Perturb prob_b by 1e-10 (smaller than old 1e-9 tolerance) -> distinct uint64 threshold -> MUST NOT match
+    perturbed = dict(b30_archived)
+    perturbed["prob_b"] = b30_archived["prob_b"] + 1e-10
+    assert int(perturbed["prob_b"] * (1 << 64)) != int(b30_archived["prob_b"] * (1 << 64))
+    assert store.match_archived_test_result("retrospective", perturbed) is None
+
+    # Small positive prob_b (1e-10) has nonzero uint64 threshold -> MUST NOT be classified as fixed K=0
+    tiny_mix = dict(b30_archived, k_a=0, k_b=50, prob_b=1e-10)
+    sig_tiny = effective_assignment_signature(0, 50, 1e-10)
+    assert sig_tiny[0] == "mixture"
+    assert sig_tiny[3] == int(1e-10 * (1 << 64)) > 0
+    assert store.match_archived_test_result("retrospective", tiny_mix) is None
+
+    # Degenerate prob_b=1.0 behaves identically to constant k_b under select()
+    assert effective_assignment_signature(0, 50, 1.0) == ("fixed", 50, 50, 0)
+    assert effective_assignment_signature(0, 50, 0.0) == ("fixed", 0, 0, 0)
+
+
+def test_extended_pareto_comparator_scope_and_ties(store: EvidenceStore) -> None:
+    qr = store.get_quality_resource_payload("retrospective")
+    ext = qr["extended_pareto_datasets"]
+    assert "auc|read_tokens" in ext
+    assert "logloss|logical_bytes" in ext
+
+    auc_tok = {r["policy"]: r for r in ext["auc|read_tokens"]}
+    assert len(auc_tok) == 125
+    # Matched context-free operating points present and non-dominated in extended AUC vs read_tokens
+    assert auc_tok["matched_context_free_read_tokens_10"]["non_dominated"] is True
+    assert auc_tok["matched_context_free_read_tokens_20"]["non_dominated"] is True
+    # Published GHP Budget-30 is dominated in extended AUC vs read_tokens, but non-dominated in Log Loss vs logical_bytes
+    assert auc_tok["global_budget_30"]["non_dominated"] is False
+    ll_bytes = {r["policy"]: r for r in ext["logloss|logical_bytes"]}
+    assert ll_bytes["global_budget_20"]["non_dominated"] is True
+    assert ll_bytes["global_budget_30"]["non_dominated"] is True

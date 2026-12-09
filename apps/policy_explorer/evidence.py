@@ -42,6 +42,24 @@ def _parse_bool(val: str | None) -> bool:
     return (val or "").strip().lower() in {"true", "1", "yes"}
 
 
+def effective_assignment_signature(k_a: int, k_b: int, prob_b: float) -> tuple[str, int, int, int]:
+    """Compute exact global_policy.select() assignment identity using the 64-bit threshold.
+
+    Matches src/integration/global_policy.py verbatim:
+        h = int.from_bytes(sha256(("global-v1:" + key).encode()).digest()[:8], "big")
+        return k_b if h < int(prob_b * 2**64) else k_a
+    """
+    ka = int(k_a)
+    kb = int(k_b)
+    p = float(prob_b)
+    threshold = int(p * (1 << 64))
+    if ka == kb or threshold <= 0:
+        return ("fixed", ka, ka, 0)
+    if threshold >= (1 << 64):
+        return ("fixed", kb, kb, 0)
+    return ("mixture", ka, kb, threshold)
+
+
 class EvidenceStore:
     """Read-only, manifest-allowlisted access to pinned research aggregate artifacts."""
 
@@ -176,32 +194,26 @@ class EvidenceStore:
         return presets
 
     def match_archived_test_result(
-        self, cohort: str, plan: dict[str, Any], tol: float = 1e-9
+        self, cohort: str, plan: dict[str, Any]
     ) -> dict[str, Any] | None:
         """Strictly match a compiled plan against archived test evaluations.
 
-        Requires exact cohort, exact (k_a, k_b), mixture prob_b within tol, and
-        verified assignment semantics (fixed or SHA-256 global-v1 mixture).
-        Returns None for arbitrary newly compiled plans (never interpolates).
+        Uses exact SHA-256 uint64 threshold semantics from global_policy.select():
+        h < int(prob_b * 2**64). Never approximates assignment thresholds with a
+        floating-point tolerance and never interpolates test metrics.
         """
-        k_a = int(plan["k_a"])
-        k_b = int(plan["k_b"])
-        prob_b = float(plan["prob_b"])
-        is_fixed = (k_a == k_b) or (abs(prob_b) <= tol)
+        target_sig = effective_assignment_signature(plan["k_a"], plan["k_b"], plan["prob_b"])
 
         if cohort == "retrospective":
             archived_plans = self.get_compiled_plans("retrospective")
             unified = self.load_csv("retrospective_unified_policies")
             by_policy = {r["policy"]: r for r in unified}
 
-            # 1) Match against archived global compiled plans first (exact k_a, k_b, prob_b)
+            # 1) Match against archived global compiled plans via exact assignment signature
             matched_keys: list[str] = []
             for pkey, aplan in archived_plans.items():
-                ak_a, ak_b, ap = int(aplan["k_a"]), int(aplan["k_b"]), float(aplan["prob_b"])
-                a_fixed = (ak_a == ak_b) or (abs(ap) <= tol)
-                if is_fixed and a_fixed and k_a == ak_a:
-                    matched_keys.append(pkey)
-                elif (not is_fixed) and (not a_fixed) and (k_a, k_b) == (ak_a, ak_b) and abs(prob_b - ap) <= tol:
+                asig = effective_assignment_signature(aplan["k_a"], aplan["k_b"], aplan["prob_b"])
+                if target_sig == asig:
                     matched_keys.append(pkey)
 
             row = None
@@ -213,10 +225,9 @@ class EvidenceStore:
                     matched_policy_id = cand_id
                     break
 
-            # 2) For fixed budgets on the original grid not covered by an archived global plan,
-            #    exact fixed-K semantics match recent_<K> on the identical frozen ranker.
-            if row is None and is_fixed:
-                cand_id = f"recent_{k_a}"
+            # 2) Genuine constant-action fixed budgets on the original grid match recent_<K>
+            if row is None and target_sig[0] == "fixed":
+                cand_id = f"recent_{target_sig[1]}"
                 if cand_id in by_policy:
                     row = by_policy[cand_id]
                     matched_policy_id = cand_id
@@ -229,6 +240,8 @@ class EvidenceStore:
                 "cohort": "retrospective",
                 "policy_id": matched_policy_id,
                 "matched_plan_keys": matched_keys,
+                "assignment_algorithm": "sha256_global_v1_uint64",
+                "assignment_threshold": target_sig[3],
                 "family": row["family"],
                 "equivalence_class": row["exact_score_resource_equivalence"],
                 "examples": int(row["examples"]),
@@ -246,29 +259,30 @@ class EvidenceStore:
                 "artifact_key": "retrospective_unified_policies",
                 "artifact_path": self.get_artifact_meta("retrospective_unified_policies")["path"],
                 "revision": self.get_artifact_meta("retrospective_unified_policies")["revision"],
-                "note": "Exact match to archived retrospective test evaluation (6,455 examples, 922 users). Separate from validation calibration estimates.",
+                "note": "Exact threshold match to archived retrospective test evaluation (6,455 examples, 922 users). Separate from validation calibration estimates.",
             }
 
-        # Chronological cohort
+        # Chronological cohort: verify exact assignment signature against archived compiled_plans & policy_results
+        archived_plans_c = self.get_compiled_plans("chronological")
         rows = self.load_csv("chronological_policy_results")
-        best_row = None
+        by_policy_c = {r["policy"]: r for r in rows}
+
         matched_keys_c: list[str] = []
-        for r in rows:
-            rk_a = _parse_optional_int(r.get("k_a"))
-            rk_b = _parse_optional_int(r.get("k_b"))
-            rp = _parse_optional_float(r.get("prob_b"))
-            if rk_a is None or rk_b is None or rp is None:
-                continue
-            r_fixed = (rk_a == rk_b) or (abs(rp) <= tol)
-            if is_fixed and r_fixed and k_a == rk_a:
-                if r["policy"].startswith("global_"):
-                    matched_keys_c.append(r["policy"])
-                if best_row is None or (not best_row["policy"].startswith("global_") and r["policy"].startswith("global_")):
-                    best_row = r
-            elif (not is_fixed) and (not r_fixed) and (k_a, k_b) == (rk_a, rk_b) and abs(prob_b - rp) <= tol:
-                best_row = r
-                matched_keys_c.append(r["policy"])
+        for pkey, aplan in archived_plans_c.items():
+            asig = effective_assignment_signature(aplan["k_a"], aplan["k_b"], aplan["prob_b"])
+            if target_sig == asig:
+                matched_keys_c.append(pkey)
+
+        best_row = None
+        for pkey in matched_keys_c:
+            if pkey in by_policy_c:
+                best_row = by_policy_c[pkey]
                 break
+
+        if best_row is None and target_sig[0] == "fixed":
+            cand_id = f"fixed_{target_sig[1]}"
+            if cand_id in by_policy_c:
+                best_row = by_policy_c[cand_id]
 
         if best_row is None:
             return None
@@ -278,6 +292,8 @@ class EvidenceStore:
             "cohort": "chronological",
             "policy_id": best_row["policy"],
             "matched_plan_keys": matched_keys_c,
+            "assignment_algorithm": "sha256_global_v1_uint64",
+            "assignment_threshold": target_sig[3],
             "family": best_row["family"],
             "equivalence_class": best_row["policy"],
             "examples": 6455,
@@ -295,7 +311,7 @@ class EvidenceStore:
             "artifact_key": "chronological_policy_results",
             "artifact_path": self.get_artifact_meta("chronological_policy_results")["path"],
             "revision": self.get_artifact_meta("chronological_policy_results")["revision"],
-            "note": "Exact match to archived strict-chronological test evaluation (6,455 examples, 761 users, 71.82% test history-token OOV). Paired CIs exist for AUC only (not gAUC or Log Loss).",
+            "note": "Exact threshold match to archived strict-chronological test evaluation (6,455 examples, 761 users, 71.82% test history-token OOV). Paired CIs exist for AUC only (not gAUC or Log Loss).",
         }
 
     def get_quality_resource_payload(self, cohort: str) -> dict[str, Any]:
@@ -347,9 +363,22 @@ class EvidenceStore:
             fixed_k_sweep.sort(key=lambda x: x["k"])
 
             pareto_index: dict[str, dict[str, bool]] = {}
+            extended_pareto_datasets: dict[str, list[dict[str, Any]]] = {}
             for pr in pareto_rows:
                 key = f"{pr['quality_metric']}|{pr['resource_metric']}"
-                pareto_index.setdefault(key, {})[pr["policy"]] = _parse_bool(pr["non_dominated"])
+                nd = _parse_bool(pr["non_dominated"])
+                pareto_index.setdefault(key, {})[pr["policy"]] = nd
+                extended_pareto_datasets.setdefault(key, []).append(
+                    {
+                        "policy": pr["policy"],
+                        "family": pr["family"],
+                        "equivalence_class": pr["exact_score_resource_equivalence"],
+                        "quality": float(pr["quality"]),
+                        "resource": float(pr["resource"]),
+                        "non_dominated": nd,
+                        "dominated_by_fixed": _parse_bool(pr["dominated_by_fixed"]),
+                    }
+                )
 
             equiv_classes = len({p["equivalence_class"] for p in policies})
             families = sorted({p["family"] for p in policies})
@@ -368,10 +397,12 @@ class EvidenceStore:
                 "fixed_k_sweep": fixed_k_sweep,
                 "policies": policies,
                 "archived_pareto_membership": pareto_index,
+                "extended_pareto_datasets": extended_pareto_datasets,
                 "cross_dataset": cross_dataset,
                 "cohort_note": (
                     "Canonical retrospective KuaiRand-1K cohort (time-overlapping split, 6,455 examples, 922 users). "
-                    "125 named configurations collapse to 97 exact score-resource equivalence classes."
+                    "The unified comparison table and archived extended Pareto set cover 125 compatible configurations "
+                    "(97 exact score-resource equivalence classes, including 12 matched context-free operating points)."
                 ),
             }
 
@@ -431,6 +462,7 @@ class EvidenceStore:
             "fixed_k_sweep": fixed_k_sweep,
             "policies": policies,
             "archived_pareto_membership": {},
+            "extended_pareto_datasets": {},
             "cross_dataset": cross_dataset,
             "cohort_note": (
                 "Strict chronological KuaiRand-1K cohort (train-only vocabulary, 71.82% test history-token OOV, "

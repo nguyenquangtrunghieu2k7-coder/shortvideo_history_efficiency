@@ -776,16 +776,22 @@
     });
   }
 
-  function computeFilteredFrontier(points, qKey, rKey) {
-    const maxQ = qKey !== "logloss";
-    const sorted = [...points].sort((a, b) => a[rKey] - b[rKey] || (maxQ ? b[qKey] - a[qKey] : a[qKey] - b[qKey]));
+  function computeFilteredFrontier(points, maxQ) {
+    const EPS = 1e-12;
     const nd = new Set();
-    let bestQ = maxQ ? -Infinity : Infinity;
-    for (const p of sorted) {
-      if ((maxQ && p[qKey] > bestQ + 1e-12) || (!maxQ && p[qKey] < bestQ - 1e-12)) {
-        nd.add(p.policy);
-        bestQ = p[qKey];
+    for (const p of points) {
+      let dominated = false;
+      for (const o of points) {
+        const betterOrEqR = o.resource <= p.resource + EPS;
+        const betterOrEqQ = maxQ ? o.quality >= p.quality - EPS : o.quality <= p.quality + EPS;
+        const strictlyBetterR = o.resource < p.resource - EPS;
+        const strictlyBetterQ = maxQ ? o.quality > p.quality + EPS : o.quality < p.quality - EPS;
+        if (betterOrEqR && betterOrEqQ && (strictlyBetterR || strictlyBetterQ)) {
+          dominated = true;
+          break;
+        }
       }
+      if (!dominated) nd.add(p.policy);
     }
     return nd;
   }
@@ -795,18 +801,41 @@
     if (!d) return;
     const qKey = $("#qr-pareto-q").value;
     const rKey = $("#qr-pareto-r").value;
-    const filtered = d.policies.filter((p) => state.qrSelectedFamilies.has(p.family));
+    const maxQ = qKey !== "logloss";
     const isFullSet = state.qrSelectedFamilies.size === d.families.length;
     const archivedKey = `${qKey}|${rKey}`;
-    const archivedMap = isFullSet && d.archived_pareto_membership ? d.archived_pareto_membership[archivedKey] : null;
-    const ndSet = archivedMap
-      ? new Set(Object.entries(archivedMap).filter(([, v]) => v).map(([k]) => k))
-      : computeFilteredFrontier(filtered, qKey, rKey);
+    const archivedRows = isFullSet && d.extended_pareto_datasets ? d.extended_pareto_datasets[archivedKey] : null;
+
+    let plotRows;
+    let ndSet;
+    let modeLabel;
+    let sourceLabel;
+    if (archivedRows && archivedRows.length > 0) {
+      plotRows = archivedRows;
+      ndSet = new Set(archivedRows.filter((r) => r.non_dominated).map((r) => r.policy));
+      modeLabel = "Authoritative archived extended frontier (includes matched context-free operating points)";
+      sourceLabel = "algorithmic_extended_pareto.csv (125 configs)";
+    } else {
+      plotRows = d.policies
+        .filter((p) => state.qrSelectedFamilies.has(p.family))
+        .map((p) => ({
+          policy: p.policy,
+          family: p.family,
+          equivalence_class: p.equivalence_class,
+          quality: p[qKey],
+          resource: p[rKey],
+        }));
+      ndSet = computeFilteredFrontier(plotRows, maxQ);
+      modeLabel = isFullSet
+        ? `${d.cohort === "chronological" ? "Chronological" : "Displayed"} empirical frontier (${plotRows.length} policies; exact ties preserved)`
+        : `Filtered empirical frontier (${plotRows.length} displayed configs; does not imply full-comparator dominance)`;
+      sourceLabel = isFullSet ? d.artifact_path.split("/").pop() : "Filtered subset";
+    }
 
     const svg = $("#svg-qr-pareto");
     clearSvg(svg);
-    const xs = filtered.map((p) => p[rKey]);
-    const ys = filtered.map((p) => p[qKey]);
+    const xs = plotRows.map((p) => p.resource);
+    const ys = plotRows.map((p) => p.quality);
     const xMax = Math.max(...xs) * 1.06 || 1;
     const yMinRaw = Math.min(...ys);
     const yMaxRaw = Math.max(...ys);
@@ -818,43 +847,73 @@
       xTicks: niceTicks(0, xMax, 5),
       yTicks: niceTicks(yMinRaw - yPad, yMaxRaw + yPad, 5),
       xLabel: rKey.replace("_", " "),
-      yLabel: `${qKey.toUpperCase()} (${qKey === "logloss" ? "lower" : "higher"} is better)`,
+      yLabel: `${qKey.toUpperCase()} (${maxQ ? "higher" : "lower"} is better)`,
       xFmt: (v) => (rKey === "linear_macs" ? `${(v / 1000).toFixed(0)}k` : v.toFixed(0)),
       yFmt: (v) => v.toFixed(4),
     });
 
-    // Frontier polyline
-    const frontierPts = filtered.filter((p) => ndSet.has(p.policy)).sort((a, b) => a[rKey] - b[rKey]);
-    if (frontierPts.length >= 2) {
+    // Group identical (resource, quality) coordinates so tied non-dominated configs stay transparent
+    const groups = new Map();
+    plotRows.forEach((p) => {
+      const gk = `${p.resource.toFixed(6)}|${p.quality.toFixed(6)}`;
+      if (!groups.has(gk)) groups.set(gk, []);
+      groups.get(gk).push(p);
+    });
+
+    const ndGroups = [];
+    for (const members of groups.values()) {
+      if (members.some((p) => ndSet.has(p.policy))) {
+        ndGroups.push(members);
+      }
+    }
+    ndGroups.sort((a, b) => a[0].resource - b[0].resource);
+    if (ndGroups.length >= 2) {
       svg.appendChild(svgEl("polyline", {
-        points: frontierPts.map((p) => `${sx(p[rKey])},${sy(p[qKey])}`).join(" "),
+        points: ndGroups.map((g) => `${sx(g[0].resource)},${sy(g[0].quality)}`).join(" "),
         fill: "none", stroke: COLORS.charcoal, "stroke-width": 1.6, "stroke-dasharray": "4,2",
       }));
     }
 
-    filtered.forEach((p) => {
-      const isGhp = p.family.toLowerCase().includes("global");
-      const isNd = ndSet.has(p.policy);
-      const col = isGhp ? COLORS.navy : p.family.toLowerCase().includes("fixed") ? COLORS.teal : p.family.toLowerCase().includes("extra") || p.family.toLowerCase().includes("learned") ? COLORS.orange : COLORS.olive;
+    for (const members of groups.values()) {
+      const rep = members[0];
+      const isNd = members.some((p) => ndSet.has(p.policy));
+      const isGhp = members.some((p) => p.family.toLowerCase().includes("global"));
+      const isCf = members.some((p) => p.family.toLowerCase().includes("context-free matched"));
+      const col = isGhp
+        ? COLORS.navy
+        : isCf
+        ? COLORS.purple
+        : rep.family.toLowerCase().includes("fixed")
+        ? COLORS.teal
+        : rep.family.toLowerCase().includes("extra") || rep.family.toLowerCase().includes("learned")
+        ? COLORS.orange
+        : COLORS.olive;
       const dot = svgEl("circle", {
-        cx: sx(p[rKey]), cy: sy(p[qKey]), r: isGhp ? 4.8 : isNd ? 4.3 : 3.2,
+        cx: sx(rep.resource), cy: sy(rep.quality), r: isGhp ? 4.9 : isNd ? 4.4 : 3.2,
         fill: isNd || isGhp ? col : "#cbd5e1",
         stroke: isNd ? "#0f172a" : "#ffffff",
-        "stroke-width": isNd ? 1.1 : 0.6,
+        "stroke-width": isNd ? 1.15 : 0.6,
         opacity: isNd || isGhp ? 0.95 : 0.65,
         style: "cursor:pointer;",
       });
+      const names = members.map((p) => p.policy);
+      const labelHtml =
+        names.length === 1
+          ? `<strong>${rep.policy}</strong> (${rep.family})`
+          : `<strong>${names.length} tied configs</strong>: ${names.slice(0, 4).join(", ")}${names.length > 4 ? ` (+${names.length - 4} more)` : ""}`;
       dot.addEventListener("mousemove", (e) => {
-        showTip(e, `<strong>${p.policy}</strong> (${p.family})<br>${qKey.toUpperCase()}: ${p[qKey].toFixed(6)}<br>${rKey}: ${rKey === "linear_macs" ? fmtInt(p[rKey]) : p[rKey].toFixed(2)}<br>Non-dominated: ${isNd ? "Yes" : "No"}`);
+        showTip(
+          e,
+          `${labelHtml}<br>${qKey.toUpperCase()}: ${rep.quality.toFixed(6)}<br>${rKey}: ${rKey === "linear_macs" ? fmtInt(rep.resource) : rep.resource.toFixed(2)}<br>Non-dominated: ${isNd ? "Yes" : "No"}`
+        );
       });
       dot.addEventListener("mouseleave", hideTip);
       svg.appendChild(dot);
-    });
+    }
 
-    $("#qr-pareto-status").textContent = archivedMap
-      ? `Authoritative archived full-set frontier (${frontierPts.length} points).`
-      : `Filtered empirical frontier (${frontierPts.length} points; does not imply full-comparator dominance).`;
-    $("#qr-pareto-source").textContent = archivedMap ? "algorithmic_extended_pareto.csv" : "Filtered subset";
+    const ndPolicyCount = plotRows.filter((p) => ndSet.has(p.policy)).length;
+    $("#qr-pareto-status").textContent = `${modeLabel} — ${ndGroups.length} distinct frontier coordinates (${ndPolicyCount} configs incl. ties).`;
+    $("#qr-pareto-source").textContent = sourceLabel;
   }
 
   function renderQrTable() {

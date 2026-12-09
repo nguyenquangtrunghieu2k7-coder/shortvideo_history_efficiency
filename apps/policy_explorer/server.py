@@ -5,13 +5,15 @@ Uses Python standard-library http.server; requires no external web framework or 
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import mimetypes
+import socket
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from .compiler_adapter import (
     compile_policy_view,
@@ -24,12 +26,34 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 MAX_BODY_BYTES = 256 * 1024
 
 
+def validate_loopback_host(host: str) -> tuple[str, int]:
+    """Enforce loopback-only binding and return (normalized_host, address_family)."""
+    if not isinstance(host, str) or not host.strip():
+        raise ValueError("Host must be a non-empty loopback address (e.g., 127.0.0.1, localhost, ::1).")
+    h = host.strip()
+    if h.lower() == "localhost":
+        return ("127.0.0.1", socket.AF_INET)
+    try:
+        ip = ipaddress.ip_address(h)
+    except ValueError as exc:
+        raise ValueError(
+            f"Non-loopback or invalid bind host {host!r} rejected: "
+            "History Policy Explorer is restricted to loopback addresses only (127.0.0.1, localhost, ::1)."
+        ) from exc
+    if not ip.is_loopback:
+        raise ValueError(
+            f"Non-loopback bind host {host!r} rejected: "
+            "History Policy Explorer is restricted to loopback addresses only (127.0.0.1, localhost, ::1)."
+        )
+    return (str(ip), socket.AF_INET6 if ip.version == 6 else socket.AF_INET)
+
+
 def _json_bytes(payload: dict[str, Any]) -> bytes:
     return json.dumps(payload, allow_nan=False).encode("utf-8")
 
 
 class PolicyExplorerServer(ThreadingHTTPServer):
-    """ThreadingHTTPServer carrying a shared read-only EvidenceStore."""
+    """ThreadingHTTPServer carrying a shared read-only EvidenceStore (loopback only)."""
 
     daemon_threads = True
     allow_reuse_address = True
@@ -40,9 +64,11 @@ class PolicyExplorerServer(ThreadingHTTPServer):
         store: EvidenceStore,
         static_dir: Path = STATIC_DIR,
     ) -> None:
+        host, family = validate_loopback_host(server_address[0])
+        self.address_family = family
         self.store = store
         self.static_dir = Path(static_dir)
-        super().__init__(server_address, PolicyExplorerHandler)
+        super().__init__((host, server_address[1]), PolicyExplorerHandler)
 
 
 class PolicyExplorerHandler(BaseHTTPRequestHandler):
@@ -66,7 +92,11 @@ class PolicyExplorerHandler(BaseHTTPRequestHandler):
         self._send_bytes(status, "application/json; charset=utf-8", _json_bytes(payload))
 
     def _read_json_body(self) -> dict[str, Any]:
-        length = int(self.headers.get("Content-Length", "0"))
+        raw_len = self.headers.get("Content-Length", "0")
+        try:
+            length = int(raw_len)
+        except ValueError as exc:
+            raise ValueError("Invalid Content-Length header.") from exc
         if length <= 0 or length > MAX_BODY_BYTES:
             raise ValueError(f"Request body length must be between 1 and {MAX_BODY_BYTES} bytes.")
         raw = self.rfile.read(length)
@@ -127,18 +157,22 @@ class PolicyExplorerHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.OK, self.server.store.get_evidence_methodology_payload())
                 return
 
-            # Static asset routing (strictly confined to static_dir)
+            # Static asset routing (strict path-aware containment inside static_dir)
             if path == "/":
                 rel = "index.html"
             elif path.startswith("/static/"):
-                rel = path[len("/static/"):]
+                rel = unquote(path[len("/static/"):])
             else:
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found."})
                 return
 
-            target = (self.server.static_dir / rel).resolve()
+            if not rel or rel.startswith("/") or "\\" in rel:
+                self._send_json(HTTPStatus.NOT_FOUND, {"error": "Static asset not found."})
+                return
+
             static_root = self.server.static_dir.resolve()
-            if not str(target).startswith(str(static_root)) or not target.is_file():
+            target = (static_root / rel).resolve()
+            if not target.is_relative_to(static_root) or not target.is_file():
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": "Static asset not found."})
                 return
 
@@ -161,6 +195,8 @@ class PolicyExplorerHandler(BaseHTTPRequestHandler):
             body = self._read_json_body()
             if path == "/api/compile":
                 cohort = body.get("cohort", "retrospective")
+                if not isinstance(cohort, str):
+                    raise ValueError("cohort must be a string ('retrospective' or 'chronological').")
                 doc = body.get("document")
                 if not isinstance(doc, dict):
                     raise ValueError("Missing 'document' object in compile request.")
@@ -172,23 +208,29 @@ class PolicyExplorerHandler(BaseHTTPRequestHandler):
 
             if path == "/api/assign":
                 cohort = body.get("cohort", "retrospective")
+                if not isinstance(cohort, str):
+                    raise ValueError("cohort must be a string ('retrospective' or 'chronological').")
                 doc = body.get("document")
                 key = body.get("key", "demo-0001")
                 avail = body.get("available_history_length")
+                batch_prefix = body.get("batch_prefix", "demo")
+                batch_count = body.get("batch_count", 100)
                 if not isinstance(doc, dict):
                     raise ValueError("Missing 'document' object in assignment request.")
+                if type(batch_count) is not int:
+                    raise ValueError("batch_count must be an integer between 1 and 1000.")
                 compiled = compile_policy_view(self.server.store, cohort, doc)
                 single = select_single_key(compiled["compiled_plan"], key, avail)
                 batch = demo_batch_assignment(
                     compiled["compiled_plan"],
-                    prefix=str(body.get("batch_prefix", "demo")),
-                    count=int(body.get("batch_count", 100)),
+                    prefix=batch_prefix,
+                    count=batch_count,
                 )
                 self._send_json(HTTPStatus.OK, {"single": single, "batch": batch})
                 return
 
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint not found."})
-        except ValueError as exc:
+        except (ValueError, TypeError) as exc:
             self._send_json(HTTPStatus.UNPROCESSABLE_ENTITY, {"error": str(exc)})
         except EvidenceError as exc:
             self._send_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})

@@ -16,7 +16,7 @@ This application is a **read-only research exploration tool**, not a production 
 
 ## Architecture
 
-- **Backend:** Python standard-library `ThreadingHTTPServer` (`apps/policy_explorer/server.py`), bound strictly to loopback (`127.0.0.1`) by default.
+- **Backend:** Python standard-library `ThreadingHTTPServer` (`apps/policy_explorer/server.py`), enforcing loopback-only binding (`127.0.0.1`, `localhost`, `::1`; non-loopback hosts are rejected) and path-aware static containment (`Path.is_relative_to`).
 - **Compiler Integration:** `apps/policy_explorer/compiler_adapter.py` directly imports and executes `compile_policy` and `select` from `src/integration/global_policy.py` together with preference validation and constants from `src/integration/m5_selector.py`.
 - **Evidence Provenance:** `apps/policy_explorer/evidence.py` loads 17 aggregate CSV/JSON artifacts read-only from pinned Git commits via `git show` and verifies every blob against SHA-256 digests recorded in `apps/policy_explorer/evidence_manifest.json`. Arbitrary Git paths are never exposed over HTTP.
 - **Frontend:** Vanilla HTML, CSS, and JavaScript (`apps/policy_explorer/static/`) with native SVG scientific charts and hover tooltips. Runs completely offline with zero CDN dependencies.
@@ -67,6 +67,8 @@ cd ~/Documents/ShortVideo-Policy-Explorer
 ~/shortvideo_history_efficiency/.venv/bin/python -m pytest apps/policy_explorer/tests -v
 ```
 
+The test suite contains **52 automated tests** covering exact parity across all **27 archived compiled plans** (15 retrospective + 12 chronological), exact SHA-256 uint64 assignment threshold matching (`h < int(prob_b * 2**64)`), hard-cap and average-token constraint validation, extended Pareto comparator scope, loopback-only host enforcement, path-aware static containment, and controlled HTTP error handling.
+
 ## Policy Document Export
 
 Policy Studio provides separate copy/download controls for:
@@ -76,6 +78,7 @@ Policy Studio provides separate copy/download controls for:
 ## Scientific Interpretation Boundaries
 
 - **Calibration estimates** (`expected_tokens`, `expected_logical_bytes = 16 * expected_tokens`, exact calibration-row `expected_linear_macs`, `expected_bce`) describe validation-fit expectations, not realized test metrics, predicted test AUC, predicted HTTP latency, monetary cloud costs, or fleet-wide guarantees.
-- Custom compiled plans without an exact archived evaluation display *"No archived test evaluation for this exact plan."* Test metrics are never interpolated.
+- Custom compiled plans without an exact SHA-256 assignment-threshold match to an archived evaluated plan display *"No archived test evaluation for this exact plan."* Test metrics are never interpolated, and numerically close mixture probabilities with distinct uint64 thresholds are not falsely labeled exact matches.
+- In Quality–Resource Lab, the unfiltered retrospective Pareto view plots exact archived coordinates and non-dominated membership from `algorithmic_extended_pareto.csv` (all 125 compatible configurations including 12 matched context-free operating points); family filtering switches to an explicitly labeled filtered empirical frontier preserving exact objective ties.
 - Synthetic keys (`demo-0001..demo-0100`) illustrate deterministic SHA-256 assignment and are not dataset users; no engagement probability is fabricated.
 - Scalability Lab visualizes archived single-host benchmarks (`8561ac6`), not live monitoring; native CPU and Docker timings are never pooled, and client queue p95 is never summed with response p95.

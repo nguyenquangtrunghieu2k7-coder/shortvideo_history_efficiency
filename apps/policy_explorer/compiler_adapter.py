@@ -342,3 +342,4 @@ def demo_batch_assignment(
         "distribution": distribution,
         "samples": sample_assignments,
     }
+
