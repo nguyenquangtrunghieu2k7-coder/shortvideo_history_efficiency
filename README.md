@@ -44,15 +44,15 @@ ShortVideo-Technical-Report/
 │   ├── architecture/           #   Ch. 4 model, system & GHP compilation diagrams
 │   ├── dataset/                #   Ch. 3 & App. A dataset construction & characterization
 │   ├── evaluation/             #   Ch. 6 experimental quality–resource figures
-│   ├── scalability/            #   [planned] Ch. 7 serving & scalability figures
-│   ├── interface/              #   [planned] Ch. 8 interactive interface screenshots
+│   ├── scalability/            #   Ch. 7 serving & scalability vector figures
+│   ├── interface/              #   Ch. 8 interactive History Policy Explorer screenshot
 │   └── source/                 #   Editable vector SVG sources
 ├── tables/                     # Reusable monochrome LaTeX booktabs fragments:
 │   ├── background/             #   App. B metric definitions & App. E related-work table
 │   ├── dataset/                #   App. A dual-cohort split statistics table
 │   ├── architecture/           #   Ch. 4/App. B tensor & calibration table fragments
 │   ├── evaluation/             #   Ch. 6 / App. C policy, ablation & cross-dataset tables
-│   └── scalability/            #   [planned] Ch. 7 / App. D serving & storage tables
+│   └── scalability/            #   Ch. 7 / App. D serving & storage tables
 ├── scripts/                    # Reproducible scripts (created as needed):
 │   ├── plotting/               #   Vector figure-generation scripts
 │   └── verification/           #   [planned] Targeted report verification scripts

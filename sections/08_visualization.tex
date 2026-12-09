@@ -1,10 +1,22 @@
 % ============================================================================
 % sections/08_visualization.tex — Chapter 8. Interactive Visualization and
-% Policy Exploration
-% Provisional allocation: 1 page
+% Policy Exploration (Batch 09A; target: ~0.75–1.0 A4 page incl. 1 screenshot)
 % ============================================================================
 \section{Interactive Visualization and Policy Exploration}
 \label{sec:visualization}
 
-\skeletonnote{Demonstrate the actual implemented interactive framework for operator policy exploration, live preference/budget inspection, and serving trade-off visibility. Include verified interface screenshot(s) in the dedicated Chapter 8 batch.}
+\paragraph{Purpose and design.}
+The empirical analyses in \cref{sec:quality_resource,sec:scalability} span multiple budgets, cohorts, policy families, and serving regimes. To let operators translate quality--resource preferences into feasible policies and inspect supporting evidence directly, we built \emph{History Policy Explorer} (\code{apps/\allowbreak policy\_\allowbreak explorer/} on isolated branch \code{feature/\allowbreak policy-\allowbreak explorer}, commit \code{22518b6}; reproducibility notes in \cref{app:interface_material}). The interface is a local, read-only exploration and decision-support application rather than an independent scientific experiment or a production traffic controller.
 
+\paragraph{Implementation and workflow.}
+A Python standard-library loopback server (\code{127.0.0.1}) serves a zero-CDN HTML, CSS, and native-SVG frontend with four views: \emph{Policy Studio}, \emph{Quality--Resource Lab}, \emph{Scalability Lab}, and \emph{Evidence \& Methodology}. Policy Studio invokes the canonical Python functions \code{compile\_\allowbreak policy()} and \code{select()} (\code{global\_\allowbreak policy.py}) with validation from \code{m5\_\allowbreak selector.py} rather than reimplementing optimization in JavaScript. Operators switch between retrospective (\EvidenceCommitShort, \num{4366} fit requests) and strict chronological (\code{891dc1c}, \num{4219} requests, \num{457} users) calibration tables over the eight-action grid $\mathcal{K}_0$, configure $\prefw \in [0,1]$ (cost weight $1 - \prefw$), resource weights, nominal hard caps (\code{max\_\allowbreak read\_\allowbreak tokens}, optional byte/MAC caps), and optional expected \code{average\_\allowbreak tokens}, or load archived presets. All 17 archived CSV/JSON artifacts load read-only from pinned Git commits verified by SHA-256 digests in \code{evidence\_\allowbreak manifest.json}. Compiler-derived \emph{calibration estimates} remain strictly separated from archived test evaluations: exact test metrics appear only when cohort, actions, mixture weight, and assignment semantics match an evaluated configuration, whereas custom plans report \emph{``No archived test evaluation for this exact plan''} without interpolating AUC, Log Loss, or latency. Policy Studio also illustrates deterministic synthetic-key assignment via \code{select()}, exports input and compiled JSON documents for offline review, and never invokes \code{publish()}.
+
+\begin{figure}[htbp]
+  \centering
+  {\setlength{\fboxsep}{0pt}\fbox{\includegraphics[width=0.86\textwidth]{interface/fig_ui_01_policy_studio.png}}}
+  \caption{Policy Studio in \emph{History Policy Explorer} (\code{feature/policy-explorer}, commit \code{22518b6}) compiling canonical Retrospective Published Budget-30 ($\prefw = 1$, $\bar{B} = 30$). Calibration estimates (top cards, geometry plot) stay separate from the exact archived test match (\code{global\_budget\_30}); illustrates interactive compilation rather than a new serving benchmark.}
+  \label{fig:interactive_dashboard}
+\end{figure}
+
+\paragraph{Canonical Budget-30 demonstration.}
+\Cref{fig:interactive_dashboard} shows the default Retrospective Published Budget-30 preset ($\prefw = 1$, zero cost penalty, expected $\bar{B} = 30$). Compiling via \code{compile\_\allowbreak policy()} yields a deterministic two-budget mixture over $\Kbud \in \{0, 50\}$ with $p(50) \approx 61.26\%$, validation-calibrated expected read tokens $30.00$, logical payload $480$\,B, exact calibration-row linear MACs $212.8$\,k, and validation BCE $\approx 0.282325$. Directly beneath those estimates, the exact-match panel surfaces the archived retrospective test record (\code{global\_\allowbreak budget\_\allowbreak 30}: realized $29.93$ read tokens, test AUC $0.703636$, paired $\Delta\mathrm{AUC} = -0.004251$, 95\% CI $[-0.009217, +0.000729]$), reinforcing the distinction between validation-fit expectations and realized test performance while keeping archived quality--resource and scalability evidence one click away.

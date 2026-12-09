@@ -1,11 +1,11 @@
 % ============================================================================
 % appendices/E_supplementary_material.tex — Appendix E: Supplementary Literature
-% and Interface Material (created in Batch 05A)
+% and Interface Material (created in Batch 05A; §E.2 populated in Batch 09A)
 % ============================================================================
 \section{Supplementary Literature and Interface Material}
 \label{app:supplementary_material}
 
-This appendix provides the extended related-work comparison table relocated from \cref{sec:background}, together with space for supplementary interface material if justified in \cref{sec:visualization}. The generic conceptual serving diagram from earlier drafts (\code{fig\_bg\_03\_serving\_decomposition.pdf}) is superseded by the exact end-to-end architecture diagram in \cref{fig:ghp_serving_architecture}, while its editable vector source remains preserved in the report repository.
+This appendix provides the extended related-work comparison table relocated from \cref{sec:background} together with the reproducibility reference for the interactive explorer introduced in \cref{sec:visualization}. The generic conceptual serving diagram from earlier drafts (\code{fig\_\allowbreak bg\_\allowbreak 03\_\allowbreak serving\_\allowbreak decomposition.pdf}) is superseded by \cref{fig:ghp_serving_architecture}, while its editable vector source remains preserved in the report repository.
 
 \subsection{Extended Related-Work Comparison}
 \label{app:related_work_table}
@@ -14,8 +14,7 @@ This appendix provides the extended related-work comparison table relocated from
 
 \input{tables/background/tab_bg_related_work}
 
-\subsection{Supplementary Interface Material}
+\subsection{History Policy Explorer Reproducibility Reference}
 \label{app:interface_material}
 
-\skeletonnote{Reserved only if additional interactive interface views or operational workflow details are scientifically justified when drafting \cref{sec:visualization}.}
-
+The local \emph{History Policy Explorer} (\cref{sec:visualization}) resides on isolated branch \code{feature/\allowbreak policy-\allowbreak explorer} at commit \code{22518b6} (leaving \code{\EvidenceBranch} at \code{\EvidenceCommitShort} and \code{experiment/\allowbreak chronological-\allowbreak validation-\allowbreak v1} at \code{891dc1c} unmodified). Complete setup instructions, architecture notes, and additional verified desktop screenshots (\code{quality\_\allowbreak resource\_\allowbreak lab.png}, \code{scalability\_\allowbreak lab.png}, and \code{evidence\_\allowbreak methodology.png}) reside in \code{apps/\allowbreak policy\_\allowbreak explorer/\allowbreak README.md} and \code{apps/\allowbreak policy\_\allowbreak explorer/\allowbreak screenshots/}. The application launches locally on loopback via \code{python -m apps.policy\_explorer -\/-host 127.0.0.1 -\/-port 8785} using the existing research virtual environment (no CDN, checkpoints, or snapshots required) and passes 39 automated \code{pytest} tests covering exact parity across all 15 retrospective and 12 chronological archived plans, constraint bounds, allowlist integrity, and loopback HTTP endpoints.
