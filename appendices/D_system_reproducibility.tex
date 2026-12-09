@@ -22,9 +22,9 @@ Canonical experimental evidence originates from branch \code{\EvidenceBranch} at
   \centering
   \caption{Reproducibility reference for training, calibration, uncertainty, and serving protocols (full ledgers in \code{CANONICAL\_\allowbreak CONFIGURATIONS.md} and repository JSON artifacts).}
   \label{tab:repro_config}
-  \footnotesize
-  \setlength{\tabcolsep}{3.8pt}
-  \renewcommand{\arraystretch}{0.99}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{0.96}
   \begin{tabularx}{\textwidth}{@{}L{2.85cm}Y@{}}
     \toprule
     \textbf{Axis} & \textbf{Verified Configuration and Authoritative Provenance} \\
@@ -42,3 +42,10 @@ Canonical experimental evidence originates from branch \code{\EvidenceBranch} at
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\subsection{Supporting Measured System Telemetry}
+\label{app:systems_telemetry}
+
+\Cref{tab:app_systems_telemetry} consolidates non-duplicated supporting timings, sampled memory, sustained-run counts, and isolated build telemetry backing \cref{sec:scalability} (full CSVs in \code{scalability/} and \code{cloud\_\allowbreak sensitivity/}).
+
+\input{tables/scalability/tab_app_systems_telemetry}

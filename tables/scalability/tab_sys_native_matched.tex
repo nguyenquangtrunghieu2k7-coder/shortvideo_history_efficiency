@@ -1,0 +1,30 @@
+% ============================================================================
+% tables/scalability/tab_sys_native_matched.tex — Matched Native CPU Pilot
+% (Ch. 7, §7.1; TAB-SYS-01; verified from scalability/native_matched_summary.csv)
+% ============================================================================
+\begin{table}[htbp]
+  \centering
+  \caption{Matched native CPU serving pilot (\num{256} test keys, 1 HTTP client, 2 Torch threads, 3 repeats, \num{7680} measured requests; \code{native\_\allowbreak matched\_\allowbreak summary.csv}). AUC is computed from measured HTTP responses on those \num{256} keys (not full-cohort AUC); CPU ms/req includes client and server.}
+  \label{tab:sys_native_matched}
+  \footnotesize
+  \setlength{\tabcolsep}{4.2pt}
+  \renewcommand{\arraystretch}{0.98}
+  \begin{tabular}{@{}l r r r r r@{}}
+    \toprule
+    \textbf{Optimized Engine / Policy} & \tabheadr{256-Key AUC} & \tabheadr{p95 (ms)} & \tabheadr{Req/s} & \tabheadr{CPU ms/req} & \tabheadr{Logical B} \\
+    \midrule
+    GHP Budget-30                  & 0.7179 & 0.416 & 2,539.9 & 0.372 &   458 \\
+    GHP Budget-50                  & 0.7187 & 0.422 & 2,526.5 & 0.374 &   796 \\
+    Fixed-50                       & 0.7189 & 0.420 & 2,537.4 & 0.373 &   781 \\
+    Full History                   & 0.7255 & 1.173 & 1,538.1 & 0.664 & 9,033 \\
+    \midrule
+    Semantic-50                    & 0.7360 & 0.624 & 1,803.4 & 0.519 & 1,650 \\
+    Random-50                      & 0.7251 & 0.741 & 1,494.0 & 0.630 &   781 \\
+    Optimized Lazy Adaptive        & 0.7088 & 0.646 & 1,807.6 & 0.515 & 1,123 \\
+    Learned winner (\code{q0.9 cap50}) & 0.7014 & 0.925 & 1,250.6 & 0.755 & 1,297 \\
+    Learned FastPredictor (\code{q0.9}) & 0.7014 & 0.913 & 1,257.4 & 0.768 & 1,347 \\
+    Learned zero-quality shortcut  & 0.6977 & 0.411 & 2,631.0 & 0.361 &     0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+

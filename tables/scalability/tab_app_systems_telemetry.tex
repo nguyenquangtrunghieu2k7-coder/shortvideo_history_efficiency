@@ -1,0 +1,22 @@
+% ============================================================================
+% tables/scalability/tab_app_systems_telemetry.tex — Supporting Systems Telemetry
+% (Appendix D, §D.3; TAB-APP-D2; verified from scalability/*.csv & cloud comparison)
+% ============================================================================
+\begin{table}[htbp]
+  \centering
+  \caption{Non-duplicated supporting system telemetry backing \cref{sec:scalability} (commit \EvidenceCommitShort).}
+  \label{tab:app_systems_telemetry}
+  \scriptsize
+  \setlength{\tabcolsep}{3.4pt}
+  \renewcommand{\arraystretch}{0.95}
+  \begin{tabularx}{\textwidth}{@{}L{2.75cm}Y@{}}
+    \toprule
+    \textbf{System Dimension} & \textbf{Verified Supporting Measurements and Artifact Provenance} \\
+    \midrule
+    Native stage \& RSS (\code{native\_matched}) & Mean sel./sto.\ ms (full-process RSS): B30 $0.0217/0.0996$ ($591$\,MiB); Fixed-50 $0.0213/0.1035$ ($592$); Full $0.0222/0.1888$ ($592$); Semantic-50 $0.0240/0.2326$ ($829$); Lazy $0.0572/0.2181$ ($829$); Learned $0.2656/0.2241$ ($830$\,MiB). \\
+    Diversity 8w \& 32w (\code{diversity}, \code{concurrency}) & Diversity (\num{25820} reqs, 0 err, $\Delta \le 1.49{\times}10^{-7}$): B50 $180.39$\,req/s (p95 $47.02$, p99 $49.84$\,ms); B30 p99 $51.00$; Fixed-50 p99 $60.27$; Full p99 $64.26$\,ms. At 32w: peak mem $0.93$--$0.96$\,GB; Fixed-50 model/sto.\ $14.35/2.95$\,ms (p99 $78.00$); B30 $10.17/1.43$\,ms. \\
+    Sustained 300\,s (\code{sustained}) & Policy-specific presaturation rates (not matched; 0 err): Fixed-50 \num{133344} offered / \num{133265} done (79 / $0.0592\%$ drop, achieved $444.15$\,req/s); B30 \num{104199} offered / \num{104174} done (25 / $0.0240\%$ drop, achieved $347.25$\,req/s). \\
+    Storage builds \& RPC (\code{storage}, \code{cloud}) & Rebuilt vs.\ original (\num{153780948}\,B): 1x $145.76$\,MiB ($1.56$\,s build, $0.072$\,s reopen); 2x $389.81$\,MiB ($6.83$, $0.178$\,s); 5x $1{,}128.52$\,MiB ($20.05$, $0.503$\,s); 10x $2{,}358.15$\,MiB ($44.82$, $1.053$\,s). Remote 10ms/10M Fixed-50 p99: $64.04$\,ms. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
