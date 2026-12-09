@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History Policy Explorer — Resource-Efficient Short-Video Recommendation</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">History Policy Explorer</span>
+        <span class="brand-sub">Resource-Efficient Short-Video Recommendation</span>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Primary views">
+        <button class="nav-tab active" data-view="studio" role="tab" aria-selected="true">Policy Studio</button>
+        <button class="nav-tab" data-view="qr" role="tab" aria-selected="false">Quality–Resource Lab</button>
+        <button class="nav-tab" data-view="scalability" role="tab" aria-selected="false">Scalability Lab</button>
+        <button class="nav-tab" data-view="evidence" role="tab" aria-selected="false">Evidence &amp; Methodology</button>
+      </nav>
+      <div class="provenance-pill" title="Read-only research explorer backed by pinned Git evidence; never mutates serving runtime">
+        Read-Only | 8561ac6 / 891dc1c
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- =================================================================== -->
+    <!-- VIEW 1: POLICY STUDIO                                               -->
+    <!-- =================================================================== -->
+    <section id="view-studio" class="view-panel active">
+      <div class="scope-banner">
+        <div>
+          <strong>Live GHP Compiler</strong> (<span class="mono-inline">src.integration.global_policy.compile_policy</span>) over the 8-action original grid <span class="mono-inline">{0, 1, 5, 10, 20, 50, 100, 2048}</span>.
+          Output metrics below are <strong>Calibration estimates</strong> (validation-fit expectation), distinct from archived test evaluations and serving latency.
+        </div>
+        <span class="badge badge-navy" id="studio-cohort-badge">Retrospective · 4,366 val-fit reqs</span>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left Control Panel -->
+        <aside class="card">
+          <div class="control-section">
+            <div class="control-label">
+              <span>Calibration Cohort</span>
+              <span class="tip" title="Retrospective uses commit 8561ac6 (4,366 fit requests); Chronological uses commit 891dc1c (4,219 fit requests, 457 fit users).">?</span>
+            </div>
+            <div class="segmented" style="width:100%;">
+              <button id="cohort-retro-btn" class="active" style="flex:1;" data-studio-cohort="retrospective">Retrospective (4,366)</button>
+              <button id="cohort-chrono-btn" style="flex:1;" data-studio-cohort="chronological">Chronological (4,219)</button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">
+              <span>Archived Presets</span>
+              <span class="tip" title="Loaded directly from committed compiled_plans.json for the selected cohort. Published Budget-30/50 use alpha=1, cost_weight=0.">?</span>
+            </div>
+            <div id="preset-buttons" class="preset-grid"></div>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">
+              <span>Quality Weight (&alpha;)</span>
+              <span class="mono-inline" id="alpha-display">1.00 (cost = 0.00)</span>
+            </div>
+            <input type="range" id="ctrl-alpha-range" min="0" max="1" step="0.01" value="1">
+            <div class="input-row" style="margin-top:5px;">
+              <div>
+                <label class="card-subtitle" for="ctrl-alpha">Alpha (&alpha;)</label>
+                <input type="number" id="ctrl-alpha" min="0" max="1" step="0.01" value="1">
+              </div>
+              <div>
+                <label class="card-subtitle" for="ctrl-revision">Revision</label>
+                <input type="number" id="ctrl-revision" min="1" step="1" value="12">
+              </div>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">
+              <span>Resource Cost Weights</span>
+              <span class="tip" title="Finite nonnegative weights normalized by the compiler across read tokens, logical bytes, and linear MACs.">?</span>
+            </div>
+            <div class="input-row-3">
+              <div>
+                <label class="card-subtitle" for="ctrl-w-tok">Tokens</label>
+                <input type="number" id="ctrl-w-tok" min="0" step="0.1" value="1">
+              </div>
+              <div>
+                <label class="card-subtitle" for="ctrl-w-bytes">Bytes</label>
+                <input type="number" id="ctrl-w-bytes" min="0" step="0.1" value="1">
+              </div>
+              <div>
+                <label class="card-subtitle" for="ctrl-w-macs">MACs</label>
+                <input type="number" id="ctrl-w-macs" min="0" step="0.1" value="1">
+              </div>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">
+              <span>Hard Nominal Caps (Per-Request Bounds)</span>
+              <span class="tip" title="Applied to nominal budget K: read tokens <= max_read_tokens, 16K <= max_logical_bytes, 21696+6288*max(K,1) <= max_linear_macs.">?</span>
+            </div>
+            <div class="input-row" style="margin-bottom:6px;">
+              <div>
+                <label class="card-subtitle" for="ctrl-max-tokens">Max Read Tokens (0–2048)</label>
+                <input type="number" id="ctrl-max-tokens" min="0" max="2048" step="1" value="2048">
+              </div>
+              <div>
+                <label class="card-subtitle" for="ctrl-max-bytes">Max Logical Bytes (opt.)</label>
+                <input type="number" id="ctrl-max-bytes" min="0" step="16" placeholder="None">
+              </div>
+            </div>
+            <div>
+              <label class="card-subtitle" for="ctrl-max-macs">Max Linear MACs (opt.; min K=0 is 27,984)</label>
+              <input type="number" id="ctrl-max-macs" min="0" step="1000" placeholder="None">
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">
+              <span>Expected Average-Token Budget (opt.)</span>
+              <span class="tip" title="Constrains validation-calibrated expected read tokens (not a per-request cap or fleet SLA). Leave blank for unconstrained.">?</span>
+            </div>
+            <input type="number" id="ctrl-avg-tokens" min="0" max="2048" step="1" value="30" placeholder="None (unconstrained)">
+          </div>
+
+          <div class="control-section" style="display:flex; gap:8px;">
+            <button id="btn-compile" class="btn btn-primary" style="flex:1;">Compile Policy</button>
+            <button id="btn-reset-b30" class="btn">Reset Budget-30</button>
+          </div>
+          <div id="compile-error" class="error-box" role="alert"></div>
+
+          <div class="control-section">
+            <div class="control-label">
+              <span>Export Policy JSON (Read-Only)</span>
+              <span class="tip" title="Exports policy document or compiled plan for offline review. This local app never calls publish() or mutates serving state.">?</span>
+            </div>
+            <div class="input-row" style="margin-bottom:6px;">
+              <button id="btn-copy-doc" class="btn btn-sm">Copy Input Doc</button>
+              <button id="btn-dl-doc" class="btn btn-sm">Download Input</button>
+            </div>
+            <div class="input-row">
+              <button id="btn-copy-plan" class="btn btn-sm">Copy Compiled Plan</button>
+              <button id="btn-dl-plan" class="btn btn-sm">Download Plan</button>
+            </div>
+            <p class="card-subtitle" id="export-status" style="margin-top:6px;">
+              Exported input documents are for operator review and deliberate downstream publication under revision validation rules.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Right Output Workspace -->
+        <div>
+          <!-- KPI Strip: Calibration Estimates -->
+          <div class="kpi-grid" id="studio-kpis">
+            <div class="kpi-card">
+              <div class="kpi-label">Policy Plan <span class="badge badge-navy">Calibration</span></div>
+              <div class="kpi-value" id="kpi-plan">K &isin; {0, 50}</div>
+              <div class="kpi-sub" id="kpi-plan-sub">Mixture · p(50)=61.26%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Exp. Read Tokens</div>
+              <div class="kpi-value" id="kpi-tokens">30.00</div>
+              <div class="kpi-sub" id="kpi-tokens-sub">&minus;94.68% vs. Full</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Exp. Logical Bytes</div>
+              <div class="kpi-value" id="kpi-bytes">480 B</div>
+              <div class="kpi-sub" id="kpi-bytes-sub">16 &times; exp. tokens</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Exp. Linear MACs</div>
+              <div class="kpi-value" id="kpi-macs">211.7 k</div>
+              <div class="kpi-sub" id="kpi-macs-sub">Exact calibration rows</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Exp. Val. BCE</div>
+              <div class="kpi-value" id="kpi-bce">0.282325</div>
+              <div class="kpi-sub" id="kpi-bce-sub">&Delta; vs. Full +0.00159</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Norm. Cost / Obj.</div>
+              <div class="kpi-value" id="kpi-cost">0.6110</div>
+              <div class="kpi-sub" id="kpi-obj-sub">Obj: 0.159022</div>
+            </div>
+          </div>
+
+          <!-- Archived Exact Match vs Unmatched Card -->
+          <div class="card" id="archived-match-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Archived Test Evaluation Match</h2>
+                <p class="card-subtitle" id="archived-match-sub">Requires exact cohort, actions, mixture probability, and assignment semantics. Never interpolated.</p>
+              </div>
+              <span class="badge badge-ok" id="archived-match-badge">Exact Match</span>
+            </div>
+            <div id="archived-match-body"></div>
+          </div>
+
+          <!-- Compilation Geometry Plot -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Validation-Calibration Compilation Geometry</h2>
+                <p class="card-subtitle">All 8 original-grid actions plotted from calibration estimates; policy always originates from <span class="mono-inline">compile_policy()</span>.</p>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <label for="geom-x-axis" class="card-subtitle">X-axis:</label>
+                <select id="geom-x-axis" style="width:auto;">
+                  <option value="mean_tokens" selected>Mean Read Tokens</option>
+                  <option value="mean_logical_bytes">Mean Logical Bytes</option>
+                  <option value="mean_linear_macs">Mean Linear MACs</option>
+                  <option value="normalized_cost">Normalized Resource Cost</option>
+                </select>
+                <label class="card-subtitle" style="display:inline-flex;align-items:center;gap:4px;">
+                  <input type="checkbox" id="geom-zoom-100" checked> Zoom 0–100 tok
+                </label>
+              </div>
+            </div>
+            <div class="chart-box">
+              <svg id="svg-geometry" class="chart-svg" viewBox="0 0 880 280" aria-label="Validation calibration geometry scatter plot"></svg>
+            </div>
+            <div class="legend-inline" id="geom-legend"></div>
+            <div class="meta-foot">
+              <span id="geom-disclaimer"></span>
+              <span id="geom-provenance" class="mono-inline"></span>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <!-- Hard Caps vs Expected Constraints Panel -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Hard Caps vs. Expected Constraints</h2>
+                  <p class="card-subtitle" id="support-bounds-summary">Max support nominal bounds: K&le;50, 800 B, 336,096 MACs</p>
+                </div>
+              </div>
+              <div class="table-wrap" style="max-height:260px;">
+                <table id="tbl-constraints">
+                  <thead>
+                    <tr>
+                      <th>Nominal K</th>
+                      <th class="num">Nom. B</th>
+                      <th class="num">Nom. MACs</th>
+                      <th class="num">Mean Tok</th>
+                      <th>Hard Caps</th>
+                      <th>Mean &le; Avg</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="divider-note">
+                Hard caps restrict nominal <em>K</em> per request. An expected average budget constrains the validation-fit expectation only and permits an upper mixture arm above the target when paired with a lower arm.
+              </div>
+            </div>
+
+            <!-- Deterministic Synthetic-Key Assignment Demo -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Synthetic-Key Assignment Demonstration</h2>
+                  <p class="card-subtitle">Invokes actual <span class="mono-inline">select(plan, key)</span> (SHA-256). Deterministic illustration, not model inference.</p>
+                </div>
+                <span class="badge badge-slate">Synthetic Keys Only</span>
+              </div>
+              <div class="input-row" style="margin-bottom:8px;">
+                <div>
+                  <label class="card-subtitle" for="assign-key">Synthetic History Key</label>
+                  <input type="text" id="assign-key" value="demo-0001">
+                </div>
+                <div>
+                  <label class="card-subtitle" for="assign-avail">Sample History Length N (opt.)</label>
+                  <input type="number" id="assign-avail" min="0" max="2048" step="1" value="120" placeholder="None">
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
+                <button id="btn-assign" class="btn btn-sm btn-primary">Run select()</button>
+                <span id="assign-single-out" class="mono-inline" style="font-size:11.5px;"></span>
+              </div>
+              <div id="assign-batch-bars"></div>
+              <p class="card-subtitle" style="margin-top:8px;">
+                Keys <span class="mono-inline">demo-0001..demo-0100</span> are synthetic strings, not dataset users. Effective tokens are shown only when a sample history length <em>N</em> is explicitly supplied (<span class="mono-inline">min(K, N)</span>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: QUALITY-RESOURCE LAB                                        -->
+    <!-- =================================================================== -->
+    <section id="view-qr" class="view-panel">
+      <div class="scope-banner">
+        <div>
+          <strong>Archived Offline Quality–Resource Evidence</strong> — Keep retrospective (time-overlapping, 125 configs / 97 equivalence classes) and strict chronological (train-only vocab, 71.82% test history OOV) strictly separate.
+        </div>
+        <div class="segmented">
+          <button id="qr-retro-btn" class="active" data-qr-cohort="retrospective">Retrospective (8561ac6)</button>
+          <button id="qr-chrono-btn" data-qr-cohort="chronological">Chronological (891dc1c)</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- 14-Budget Fixed-K History Length Sensitivity -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">History-Length Sensitivity (14 Fixed-K Budgets)</h2>
+              <p class="card-subtitle" id="qr-fixed-sub">All 6,455 test examples evaluated on the frozen Shared Behavioral Ranker.</p>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <select id="qr-fixed-metric" style="width:auto;">
+                <option value="auc" selected>AUC (higher is better)</option>
+                <option value="gauc">gAUC (higher is better)</option>
+                <option value="logloss">Log Loss (lower is better)</option>
+                <option value="read_tokens">Mean Read Tokens (lower)</option>
+                <option value="logical_bytes">Mean Logical Bytes (lower)</option>
+                <option value="linear_macs">Mean Linear MACs (lower)</option>
+              </select>
+              <span class="badge badge-teal" id="qr-fixed-dir">Higher is better</span>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="svg-qr-fixed" class="chart-svg" viewBox="0 0 640 270" aria-label="14-budget Fixed-K sensitivity chart"></svg>
+          </div>
+          <div class="meta-foot">
+            <span id="qr-fixed-selected">Click any budget point to inspect exact test metrics and CI.</span>
+            <span id="qr-fixed-ci-note"></span>
+          </div>
+        </div>
+
+        <!-- Algorithmic Pareto Frontier Explorer -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Algorithmic Quality–Resource Frontier</h2>
+              <p class="card-subtitle" id="qr-pareto-sub">Authoritative archived frontier membership; preserves unfavorable GHP points.</p>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <select id="qr-pareto-q" style="width:auto;">
+                <option value="auc" selected>AUC</option>
+                <option value="gauc">gAUC</option>
+                <option value="logloss">Log Loss</option>
+              </select>
+              <select id="qr-pareto-r" style="width:auto;">
+                <option value="read_tokens" selected>Read Tokens</option>
+                <option value="model_tokens">Model Tokens</option>
+                <option value="logical_bytes">Logical Bytes</option>
+                <option value="linear_macs">Linear MACs</option>
+              </select>
+            </div>
+          </div>
+          <div id="qr-family-chips" class="chip-row"></div>
+          <div class="chart-box">
+            <svg id="svg-qr-pareto" class="chart-svg" viewBox="0 0 640 260" aria-label="Algorithmic Pareto frontier scatter plot"></svg>
+          </div>
+          <div class="meta-foot">
+            <span id="qr-pareto-status"></span>
+            <span class="mono-inline" id="qr-pareto-source"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Policy Comparison Table -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Archived Policy Comparison Explorer</h2>
+            <p class="card-subtitle" id="qr-table-sub">Click headers to sort. Equivalence classes mark policies with identical test scores and aggregate resources.</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="text" id="qr-search" placeholder="Filter policy or family..." style="width:210px;">
+            <span class="badge badge-slate" id="qr-count-badge">125 configs / 97 classes</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="tbl-qr-policies">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="policy">Policy</th>
+                <th class="sortable" data-sort="family">Family</th>
+                <th class="sortable num" data-sort="auc">AUC</th>
+                <th class="sortable num" data-sort="gauc">gAUC</th>
+                <th class="sortable num" data-sort="logloss">Log Loss</th>
+                <th class="sortable num" data-sort="read_tokens">Read Tok</th>
+                <th class="sortable num" data-sort="model_tokens">Model Tok</th>
+                <th class="sortable num" data-sort="logical_bytes">Logical B</th>
+                <th class="sortable num" data-sort="linear_macs">kMACs</th>
+                <th>Equiv. Class</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cross-Dataset Generalization Evidence -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Cross-Dataset Framework Evidence (Dataset-Specific Refits)</h2>
+            <p class="card-subtitle">Each dataset uses its own refitted ranker, vocabulary, and calibration (not zero-shot transfer). Absolute AUCs are not comparable across datasets.</p>
+          </div>
+          <div class="segmented">
+            <button id="xdata-q-btn" class="active" data-xdata-mode="quality">Quality (AUC &amp; Paired CI)</button>
+            <button id="xdata-r-btn" data-xdata-mode="resource">Resource (Tokens &amp; Logical Bytes)</button>
+          </div>
+        </div>
+        <div id="xdata-grid" class="three-col"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: SCALABILITY LAB                                             -->
+    <!-- =================================================================== -->
+    <section id="view-scalability" class="view-panel">
+      <div class="scope-banner">
+        <div id="scale-scope-banner">Archived canonical retrospective serving benchmarks (8561ac6). Not live monitoring; execution domains are never pooled.</div>
+        <span class="badge badge-orange">Archived Benchmarks · Not Live Telemetry</span>
+      </div>
+
+      <!-- 9.1 Matched Serving Efficiency -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Matched Serving Efficiency (Native CPU Pilot vs. Published Docker 8w — Strictly Separated)</h2>
+            <p class="card-subtitle">Native pilot: 256 frozen keys, 1 client, 2 Torch threads, 3 repeats (7,680 reqs). Docker: 8w, 2 CPUs / 6 GiB. 256-key AUC is workload-matched, not full-cohort AUC.</p>
+          </div>
+          <div class="segmented">
+            <button id="scale-dom-native" class="active" data-scale-domain="native">Native CPU Pilot (10 engines)</button>
+            <button id="scale-dom-docker" data-scale-domain="docker">Published Docker 8w (18 profiles)</button>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="chart-box">
+            <svg id="svg-scale-matched" class="chart-svg" viewBox="0 0 640 250" aria-label="Matched serving frontier scatter plot"></svg>
+          </div>
+          <div class="table-wrap" style="max-height:255px;">
+            <table id="tbl-scale-matched">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9.2 Closed-Loop Concurrency & 9.3 Open-Loop Offered Load -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Closed-Loop Concurrency Scaling (1–32 Workers, Docker 2 CPUs / 6 GiB)</h2>
+              <p class="card-subtitle">Full History saturation at 16–32 workers shown unclipped (log-scale latency toggle).</p>
+            </div>
+            <div class="segmented">
+              <button class="active" data-conc-metric="rps">Throughput (req/s)</button>
+              <button data-conc-metric="latency">p95 &amp; p99 (log ms)</button>
+              <button data-conc-metric="cpu">CPU % &amp; Mem</button>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="svg-scale-concurrency" class="chart-svg" viewBox="0 0 640 255" aria-label="Closed-loop concurrency chart"></svg>
+          </div>
+          <div class="meta-foot">
+            <span>256 matched keys, 3 repeats (11,520 reqs); median trial metrics.</span>
+            <span class="mono-inline">scalability/concurrency_summary.csv</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Open-Loop Offered Load (32 Workers, 64-Slot FIFO)</h2>
+              <p class="card-subtitle">Plotted vs. absolute offered rate. Queue p95 and response p95 are never summed.</p>
+            </div>
+            <div class="segmented">
+              <button class="active" data-offered-metric="achieved_rps">Achieved RPS</button>
+              <button data-offered-metric="drop_pct">Pre-Admit Drops %</button>
+              <button data-offered-metric="queue_p95_ms">Queue vs. Resp. p95</button>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="svg-scale-offered" class="chart-svg" viewBox="0 0 640 255" aria-label="Open-loop offered load chart"></svg>
+          </div>
+          <div id="offered-point-detail" class="divider-note">Click any measured operating point to inspect offered / admitted / completed / dropped counts.</div>
+        </div>
+      </div>
+
+      <!-- 9.3b Sustained 300s Windows & 9.4 Storage Cardinality Scaling -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Sustained 300-Second Runs (30 s Windows)</h2>
+              <p class="card-subtitle">Policy-specific presaturation rates: Fixed-50 at 444.48 req/s vs. Budget-30 at 347.33 req/s (not matched-load speed).</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="svg-scale-sustained" class="chart-svg" viewBox="0 0 640 230" aria-label="Sustained 300s 30-second window chart"></svg>
+          </div>
+          <div id="sustained-summary-strip" class="meta-foot"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Storage Cardinality Scaling (1&times;–10&times; Cloned Keys)</h2>
+              <p class="card-subtitle">Isolated snapshots cloning 12,909 stored histories up to 129,090 (2.30 GiB warm access; not 10&times; real users).</p>
+            </div>
+            <div class="segmented">
+              <button class="active" data-stor-ws="spanning">Spanning Keys</button>
+              <button data-stor-ws="fixed">Fixed Keys</button>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="svg-scale-storage" class="chart-svg" viewBox="0 0 640 230" aria-label="Storage cardinality scaling chart"></svg>
+          </div>
+          <div id="storage-build-strip" class="meta-foot"></div>
+        </div>
+      </div>
+
+      <!-- 9.5 Controlled Network Sensitivity + Theoretical Delay Calculator -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Controlled Storage Network Sensitivity (5 Measured Environments)</h2>
+              <p class="card-subtitle">Local direct issues zero RPCs; remote labs inject controlled per-flow delay via <span class="mono-inline">time.sleep</span> after response receipt.</p>
+            </div>
+            <div class="segmented">
+              <button data-net-w="1">1w</button>
+              <button data-net-w="4">4w</button>
+              <button class="active" data-net-w="8">8w</button>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="svg-scale-network" class="chart-svg" viewBox="0 0 640 245" aria-label="Controlled network sensitivity chart"></svg>
+          </div>
+          <div class="meta-foot">
+            <span id="net-selected-info">Measured 8-worker median trial p95 across five controlled environments.</span>
+            <span class="mono-inline">cloud_sensitivity/comparison.csv</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Theoretical Link-Delay Calculator (Separate from Measurements)</h2>
+              <p class="card-subtitle">Exact formula from <span class="mono-inline">global_cloud_storage.py</span>: <span class="mono-inline">base_ms + 8 * body_bytes / (Mbps * 1000)</span></p>
+            </div>
+            <span class="badge badge-slate">Analytical Only</span>
+          </div>
+          <div class="input-row-3" style="margin-bottom:10px;">
+            <div>
+              <label class="card-subtitle" for="calc-base-ms">Base Delay (ms)</label>
+              <input type="number" id="calc-base-ms" min="0" step="0.5" value="10">
+            </div>
+            <div>
+              <label class="card-subtitle" for="calc-mbps">Bandwidth (Mbps)</label>
+              <input type="number" id="calc-mbps" min="0.1" step="1" value="10">
+            </div>
+            <div>
+              <label class="card-subtitle" for="calc-bytes">RPC Body (bytes)</label>
+              <input type="number" id="calc-bytes" min="0" step="50" value="650">
+            </div>
+          </div>
+          <div class="two-col" style="margin-bottom:10px;">
+            <div class="kpi-card">
+              <div class="kpi-label">Analytical Injected Delay</div>
+              <div class="kpi-value" id="calc-out-ms">10.52 ms</div>
+              <div class="kpi-sub" id="calc-out-parts">Base 10.00 + Transfer 0.52 ms</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Compare Full (7,816 B)</div>
+              <div class="kpi-value" id="calc-full-ms">16.25 ms</div>
+              <div class="kpi-sub" id="calc-diff-ms">Modeled diff: &minus;5.73 ms</div>
+            </div>
+          </div>
+          <div class="divider-note">
+            This analytical calculator evaluates the injected per-flow delay term only. It does <strong>not</strong> predict end-to-end HTTP latency, queuing, serialization, or multi-region cloud congestion.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: EVIDENCE & METHODOLOGY                                      -->
+    <!-- =================================================================== -->
+    <section id="view-evidence" class="view-panel">
+      <div class="scope-banner">
+        <div>
+          <strong>Provenance &amp; Scientific Boundaries</strong> — Every dataset, calibration table, and system benchmark in this application is loaded read-only from SHA-256-verified pinned Git objects.
+        </div>
+        <span class="badge badge-ok" id="ev-artifact-count">17 Verified Pinned Artifacts</span>
+      </div>
+
+      <div id="ev-cohorts" class="two-col" style="margin-bottom:14px;"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Methodological &amp; Interpretation Boundaries</h2>
+        </div>
+        <ul id="ev-boundaries" style="margin:0; padding-left:18px; color:var(--ink-secondary); display:grid; gap:6px;"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Allowlisted Pinned Git Artifacts (<span class="mono-inline">evidence_manifest.json</span>)</h2>
+            <p class="card-subtitle">No raw user histories, labels, model checkpoints, private files, or signing keys are loaded or exposed via HTTP.</p>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:420px;">
+          <table id="tbl-ev-manifest">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Cohort</th>
+                <th>Revision</th>
+                <th>Repository Path</th>
+                <th>SHA-256 (prefix)</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="svg-tooltip" class="svg-tooltip"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

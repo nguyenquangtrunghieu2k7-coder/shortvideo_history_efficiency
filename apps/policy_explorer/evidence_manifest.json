@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "canonical_revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+  "chronological_revision": "891dc1cf6caf652a2b52569172499dee8f720922",
+  "artifacts": {
+    "retrospective_calibration": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/calibration.json",
+      "format": "json",
+      "cohort": "retrospective",
+      "bytes": 1406,
+      "sha256": "562517985c1fc7fdea5809b0655c5765b9990a1137ba5c8c0e2a09cfc3b543e6",
+      "purpose": "Validation calibration table for retrospective KuaiRand-1K (4,366 fit requests, 8 original K actions)"
+    },
+    "retrospective_compiled_plans": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/compiled_plans.json",
+      "format": "json",
+      "cohort": "retrospective",
+      "bytes": 8954,
+      "sha256": "bbf6ffc72bb2c693432932eb4483bfe14a4acf01c0f06d93a120d7f9e8714fc2",
+      "purpose": "Archived compiled GHP policy plans for retrospective KuaiRand-1K (15 plans)"
+    },
+    "chronological_calibration": {
+      "revision": "891dc1cf6caf652a2b52569172499dee8f720922",
+      "path": "reports/experiments/chronological_validation_v1/calibration.json",
+      "format": "json",
+      "cohort": "chronological",
+      "bytes": 1435,
+      "sha256": "abea908b714d88544bde6ca73b4132c06b4dad699902f928c02839f3979eca43",
+      "purpose": "Validation calibration table for strict chronological KuaiRand-1K (4,219 fit requests, 457 fit users)"
+    },
+    "chronological_compiled_plans": {
+      "revision": "891dc1cf6caf652a2b52569172499dee8f720922",
+      "path": "reports/experiments/chronological_validation_v1/compiled_plans.json",
+      "format": "json",
+      "cohort": "chronological",
+      "bytes": 7258,
+      "sha256": "37cd893fcf3984edf1b40006c12bdad1865e333df64bbd46ebe70f1190d39789",
+      "purpose": "Archived compiled GHP policy plans for strict chronological KuaiRand-1K (12 plans)"
+    },
+    "retrospective_unified_policies": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/scientific_evaluation/policy_comparison/unified_policies.csv",
+      "format": "csv",
+      "cohort": "retrospective",
+      "bytes": 70666,
+      "sha256": "febb1277fbcdd609bf5551c17e707b14e1849b1e440df5b846b681bea7f2458c",
+      "purpose": "Full 125-configuration (97 equivalence-class) retrospective test comparison"
+    },
+    "retrospective_algorithmic_pareto": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/scientific_evaluation/frontier/algorithmic_extended_pareto.csv",
+      "format": "csv",
+      "cohort": "retrospective",
+      "bytes": 315931,
+      "sha256": "a1c7bfec6800d580ccf4d358b873e6654067ed10eeda3b301db386f5d5ac3534",
+      "purpose": "Authoritative empirical Pareto frontier membership across retrospective policies"
+    },
+    "retrospective_measured_points": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/scientific_evaluation/frontier/measured_canonical_points.csv",
+      "format": "csv",
+      "cohort": "retrospective",
+      "bytes": 72934,
+      "sha256": "68b2c21774f1afbb54c531c68fb4dc7fabc53cf097a92351232e1845d5a17e64",
+      "purpose": "Measured canonical serving frontier points (native CPU pilot and Published Docker suites)"
+    },
+    "chronological_policy_results": {
+      "revision": "891dc1cf6caf652a2b52569172499dee8f720922",
+      "path": "reports/experiments/chronological_validation_v1/policy_results.csv",
+      "format": "csv",
+      "cohort": "chronological",
+      "bytes": 8280,
+      "sha256": "a1bc4ba049a32b177891c435d932c6f3e1129830d6715403ef214e1148a25432",
+      "purpose": "Strict chronological KuaiRand-1K test policy results (14 Fixed-K, 12 GHP, 2 offline ExtraTrees)"
+    },
+    "chronological_summary": {
+      "revision": "891dc1cf6caf652a2b52569172499dee8f720922",
+      "path": "reports/experiments/chronological_validation_v1/summary.json",
+      "format": "json",
+      "cohort": "chronological",
+      "bytes": 2752,
+      "sha256": "968ee4073febb0d61e395a4d4f23543c315611a46acbc06bb07eb490381c3d3d",
+      "purpose": "Strict chronological training, vocabulary OOV, and split provenance summary"
+    },
+    "cross_dataset_generalization": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/scientific_evaluation/scalability/framework_generalization.json",
+      "format": "json",
+      "cohort": "external",
+      "bytes": 13607,
+      "sha256": "b5f1d08abe97708a4e0963aace3f179c1b54f8735e725781b063f18376afa3ae",
+      "purpose": "Dataset-specific refits across KuaiRec 2.0, VK-LSVD, and WeChat D2Co"
+    },
+    "native_matched_summary": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/scientific_evaluation/scalability/native_matched_summary.csv",
+      "format": "csv",
+      "cohort": "retrospective",
+      "bytes": 4402,
+      "sha256": "003246f4711611554f94d229b8248a196badc060150fc7a84377c28a600f0287",
+      "purpose": "Matched native CPU serving pilot (10 optimized engines, 256 test keys, 1 client, 2 Torch threads)"
+    },
+    "concurrency_summary": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/scientific_evaluation/scalability/concurrency_summary.csv",
+      "format": "csv",
+      "cohort": "retrospective",
+      "bytes": 3990,
+      "sha256": "6b980e5bf0ed11ad8ef7aed7ed5a65197f9ab1419ed37763061bb88d1804884c",
+      "purpose": "Extended closed-loop Docker concurrency scaling (1-32 workers, 2 CPUs / 6 GiB)"
+    },
+    "offered_summary": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/scientific_evaluation/scalability/offered_summary.csv",
+      "format": "csv",
+      "cohort": "retrospective",
+      "bytes": 5003,
+      "sha256": "addc6afae1fba61b7f814791660e89d52fdaacf403ff73ffaab58c0f7ebe2ebb",
+      "purpose": "Open-loop offered-load sweep (32 persistent workers, 64-slot client FIFO)"
+    },
+    "sustained_summary": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/scientific_evaluation/scalability/sustained_summary.csv",
+      "format": "csv",
+      "cohort": "retrospective",
+      "bytes": 1243,
+      "sha256": "34dfd7bdbaa57de7475cb8abee6e038de04f63085323956bbf15f70ef8c0a509",
+      "purpose": "Two 300-second sustained-load runs at policy-specific presaturation rates"
+    },
+    "sustained_windows": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/scientific_evaluation/scalability/sustained_windows.csv",
+      "format": "csv",
+      "cohort": "retrospective",
+      "bytes": 7948,
+      "sha256": "6d83a51f0fd86600079b21f9a8647f3b1c57c4fb05d1b84b4073ad432a4b097c",
+      "purpose": "Per-30-second window telemetry for the 300-second sustained runs"
+    },
+    "storage_summary": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/scientific_evaluation/scalability/storage_summary.csv",
+      "format": "csv",
+      "cohort": "retrospective",
+      "bytes": 10894,
+      "sha256": "5bdb16876bcad6cb9c055b34c83426bd00a1ed0d6483fc1aad222b73190504bb",
+      "purpose": "Isolated 1x-10x cloned-key storage cardinality scaling (warm native lookup & 8w Docker)"
+    },
+    "network_comparison": {
+      "revision": "8561ac6790066b39171c30f026ad4118644eda8d",
+      "path": "reports/global_release_v1/cloud_sensitivity/comparison.csv",
+      "format": "csv",
+      "cohort": "retrospective",
+      "bytes": 30744,
+      "sha256": "0e0ad1e2ce88b80b3964d121c3c2c7f9ad124d2b36c8c85314547ba5753085d3",
+      "purpose": "Controlled 5-environment storage RPC network sensitivity (1, 4, 8 workers)"
+    }
+  }
+}
