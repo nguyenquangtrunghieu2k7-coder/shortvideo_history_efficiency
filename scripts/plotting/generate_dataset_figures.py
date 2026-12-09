@@ -88,11 +88,11 @@ def arrow(ax, x1, y1, x2, y2, color=SLATE, lw=1.05, ls="-", zorder=2):
     ax.add_patch(arr)
 
 
-def save_fig(fig, stem: str):
+def save_fig(fig, stem: str, pad_inches: float = 0.05):
     pdf_path = OUT_PDF / f"{stem}.pdf"
     svg_path = OUT_SVG / f"{stem}.svg"
-    fig.savefig(pdf_path, bbox_inches="tight", pad_inches=0.05)
-    fig.savefig(svg_path, bbox_inches="tight", pad_inches=0.05)
+    fig.savefig(pdf_path, bbox_inches="tight", pad_inches=pad_inches)
+    fig.savefig(svg_path, bbox_inches="tight", pad_inches=pad_inches)
     plt.close(fig)
     print(f"Saved {pdf_path.relative_to(ROOT)} and {svg_path.relative_to(ROOT)}")
 
@@ -102,8 +102,8 @@ def make_fig_data_01_02():
     fig, (ax1, ax2) = plt.subplots(
         2,
         1,
-        figsize=(8.6, 4.85),
-        gridspec_kw={"height_ratios": [1.36, 1.0], "hspace": 0.16},
+        figsize=(8.6, 5.05),
+        gridspec_kw={"height_ratios": [1.34, 1.06], "hspace": 0.16},
     )
 
     # ---- Panel A: Dataset construction and dual evaluation protocols ----
@@ -206,7 +206,7 @@ def make_fig_data_01_02():
 
     # ---- Panel B: Illustrative causal behavioral history window ----
     ax2.set_xlim(0, 15.6)
-    ax2.set_ylim(-0.08, 3.05)
+    ax2.set_ylim(-0.34, 3.08)
     ax2.axis("off")
     ax2.text(0.05, 2.90, "(b) Causal Behavioral History Window and Recent-$K$ Suffix Selection (Illustrative)", ha="left", va="center", fontsize=9.8, fontweight="bold", color=INK)
 
@@ -241,14 +241,14 @@ def make_fig_data_01_02():
     ax2.plot([x_cap + 0.08, x_cap + 0.08, x_t - 0.08, x_t - 0.08], [y_b1 + 0.14, y_b1, y_b1, y_b1 + 0.14], color=NAVY, lw=1.0)
     ax2.text((x_cap + x_t) / 2, y_b1 - 0.08, "Available causal history $H_u(t)$: $N = |H_u(t)| \\leq 2{,}048$", ha="center", va="top", fontsize=7.9, color=NAVY)
 
-    y_b2 = 0.28
+    y_b2 = 0.24
     ax2.plot([x_k + 0.08, x_k + 0.08, x_t - 0.08, x_t - 0.08], [y_b2 + 0.14, y_b2, y_b2, y_b2 + 0.14], color=TEAL, lw=1.1)
-    ax2.text((x_k + x_t) / 2 - 0.35, y_b2 - 0.07, "Effective length $K_{\\mathrm{eff}} = \\min(K, N)$", ha="center", va="top", fontsize=7.9, fontweight="bold", color=TEAL)
+    ax2.text((x_k + x_t) / 2 - 0.35, y_b2 - 0.08, "Effective length $K_{\\mathrm{eff}} = \\min(K, N)$", ha="center", va="top", fontsize=7.9, fontweight="bold", color=TEAL, clip_on=False)
 
     # Exclusion callout cleanly placed right of brackets, well separated
     ax2.text(13.78, 0.44, "Strict $t_i < t$ excluded\n216,223 exact-$t$ occurrences\nacross 43,027 windows", ha="center", va="center", fontsize=7.4, color=SLATE, linespacing=1.18)
 
-    save_fig(fig, "fig_data_01_02_pipeline_and_window")
+    save_fig(fig, "fig_data_01_02_pipeline_and_window", pad_inches=0.1)
 
 
 def make_fig_data_03():
@@ -256,8 +256,8 @@ def make_fig_data_03():
     fig, (ax1, ax2) = plt.subplots(
         1,
         2,
-        figsize=(8.6, 2.95),
-        gridspec_kw={"width_ratios": [1.50, 1.0], "wspace": 0.30},
+        figsize=(8.6, 3.08),
+        gridspec_kw={"width_ratios": [1.38, 1.08], "wspace": 0.28},
     )
 
     # ---- Panel A: Test history-length distribution across 6 cohorts ----
@@ -316,7 +316,7 @@ def make_fig_data_03():
         h = bar.get_height()
         ax2.text(bar.get_x() + bar.get_width() / 2, h + 1.8, txt, ha="center", va="bottom", fontsize=7.3, color=ORANGE, fontweight="bold", linespacing=1.06)
 
-    ax2.set_title("(b) Chronological OOV Rate (Train-Only Vocab.)", fontsize=8.9, fontweight="bold", color=INK, pad=8)
+    ax2.set_title("(b) Chronological OOV Rate\n(Train-Only Vocab.)", fontsize=8.9, fontweight="bold", color=INK, pad=6, linespacing=1.18)
     ax2.set_xticks(x2)
     ax2.set_xticklabels(splits, fontsize=8.4)
     ax2.set_xlabel("Chronological split", fontsize=8.4, color=INK)
@@ -328,7 +328,7 @@ def make_fig_data_03():
     ax2.spines["right"].set_visible(False)
     ax2.legend(frameon=True, facecolor="white", edgecolor=BORDER, fontsize=7.6, loc="upper left")
 
-    save_fig(fig, "fig_data_03_characterization")
+    save_fig(fig, "fig_data_03_characterization", pad_inches=0.1)
 
 
 if __name__ == "__main__":

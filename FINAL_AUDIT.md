@@ -117,11 +117,14 @@ On `feature/policy-explorer` @ `3dd436b9ab6fa9da6b2f539685c67d71b3fad760`:
 
 ## 11. Pending Optional Cover Metadata (Awaiting Author Confirmation)
 
-Omitted from the visible cover page per Task H1 (retained only in `main.tex` source comments):
+Omitted from the visible cover page (retained only in `main.tex` source comments):
 1. School / Department / Laboratory affiliation.
 2. Academic Supervisor name(s) and title(s).
 3. Research Partner / Organization (if applicable).
-4. Official submission month and year.
+
+Explicitly authorized visible cover metadata added in Final Polish Patch:
+- **Date:** `[Date]` (the sole remaining intentional visible placeholder pending final submission date).
+- **Repository:** Clickable verified HTTPS URL `https://github.com/nguyenquangtrunghieu2k7-coder/shortvideo_history_efficiency`.
 
 ---
 
@@ -141,3 +144,25 @@ Omitted from the visible cover page per Task H1 (retained only in `main.tex` sou
   cd ~/Documents/ShortVideo-Policy-Explorer
   ~/shortvideo_history_efficiency/.venv/bin/python -m pytest apps/policy_explorer/tests -v
   ```
+
+---
+
+## 13. Final Polish Patch Record (Presentation, Precision, and Figure Readability)
+
+- **Three Clipped Figures Regenerated (PDF + SVG, `bbox_inches="tight", pad_inches=0.1` targeted override; unaffected plots untouched):**
+  1. `Figure 2.1` (`fig_bg_02_history_mechanisms`): wrapped bottom italic note onto two centered lines inside `[0, 12.2]`, expanded bottom margin (`ylim=(-0.70, 5.12)`), `clip_on=False`.
+  2. `Figure 3.1` (`fig_data_01_02_pipeline_and_window`): extended panel (b) lower y-limit (`ylim=(-0.34, 3.08)`), repositioned `Effective length K_eff = min(K, N)` cleanly with `clip_on=False`.
+  3. `Figure A.1` (`fig_data_03_characterization`): widened panel (b) (`width_ratios=[1.38, 1.08]`) and wrapped title onto two lines `(b) Chronological OOV Rate / (Train-Only Vocab.)`.
+- **Typography & Editorial Fixes:**
+  - §4.2: replaced repetitive mode list with five unique modes (`recent`, `semantic`, `prune`, `merge`, `hybrid`) and explicit `2:2:1:1:1` sampling weights.
+  - §4.4: removed leaked LaTeX fragment filename `tab_arch_calibration.tex`, referencing `calibration.json` only.
+  - Table 7.1 (`tab_sys_native_matched.tex`): verified Fixed-50 displays `2,537.4` (comma thousands separator, consistent across all 10 throughput entries) in source, `pdftotext`, and rendered PDF.
+  - Appendix E.2: formatted launch command on a single clean indented monospace line (`python -m apps.policy_explorer --host 127.0.0.1 --port 8785`) verified via `pdftotext` and visual inspection.
+- **Numerical Precision & Over-Hedging Polish:**
+  - Standardized AUC, gAUC, Log Loss, paired differences, and 95% CI endpoints in Abstract and main-body prose (including Ch. 5–9) to 4 decimal places rounded from authoritative full-precision values; preserved 6-decimal precision in Appendix C.1 and worked calibration derivations in §4.4 / §8.
+  - Trimmed repetitive defensive parentheticals while keeping general boundaries in Section 5 and Section 9.2 and preserving all substantive caveats.
+- **Cover Metadata & Build Verification:**
+  - Added `Date: [Date]` and clickable wrapped `Repository` URL on p. 1 (`main.tex`).
+  - Verified `build/main.pdf`: **35 A4 pages**, **0 LaTeX errors, 0 warnings, 0 overfull/underfull hboxes, 0 Biber warnings**, visually inspected across all affected pages.
+  - Immutable research branches (`8561ac6`, `891dc1c`) and application branch (`3dd436b`) remain unmodified.
+

@@ -104,11 +104,11 @@ def arrow(ax, x1, y1, x2, y2, color=SLATE, lw=1.1, ls="-", rad=0.0):
     ax.add_patch(arr)
 
 
-def save_fig(fig, stem: str):
+def save_fig(fig, stem: str, pad_inches: float = 0.06):
     pdf_path = OUT_PDF / f"{stem}.pdf"
     svg_path = OUT_SVG / f"{stem}.svg"
-    fig.savefig(pdf_path, bbox_inches="tight", pad_inches=0.06)
-    fig.savefig(svg_path, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(pdf_path, bbox_inches="tight", pad_inches=pad_inches)
+    fig.savefig(svg_path, bbox_inches="tight", pad_inches=pad_inches)
     plt.close(fig)
     print(f"Saved {pdf_path.relative_to(ROOT)} and {svg_path.relative_to(ROOT)}")
 
@@ -248,9 +248,9 @@ def make_fig_bg_01():
 
 def make_fig_bg_02():
     """FIG-BG-02: Illustrative comparison of four history-management mechanisms."""
-    fig, ax = plt.subplots(figsize=(7.6, 3.05))
+    fig, ax = plt.subplots(figsize=(7.6, 3.32))
     ax.set_xlim(0, 12.2)
-    ax.set_ylim(-0.32, 5.10)
+    ax.set_ylim(-0.70, 5.12)
     ax.axis("off")
 
     # Non-overlapping column headers aligned strictly to each column span
@@ -381,16 +381,19 @@ def make_fig_bg_02():
 
     ax.text(
         6.10,
-        -0.24,
-        "Illustrative schematic (not to scale; evaluated histories reach 2,048 items). Selected raw tokens $i_k$ vs. aggregated representations $\\tilde{e}_m$.",
+        -0.34,
+        "Illustrative schematic (not to scale; evaluated histories reach 2,048 items).\n"
+        "Selected raw tokens $i_k$ vs. aggregated representations $\\tilde{e}_m$.",
         ha="center",
         va="center",
         fontsize=8.3,
         style="italic",
         color=MUTED,
+        linespacing=1.28,
+        clip_on=False,
     )
 
-    save_fig(fig, "fig_bg_02_history_mechanisms")
+    save_fig(fig, "fig_bg_02_history_mechanisms", pad_inches=0.1)
 
 
 def make_fig_bg_03():
